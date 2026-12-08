@@ -19,7 +19,7 @@
 
 ## 1. Instructor and Research Lab
 
-- **Instructor:** Prof. Shinhoo Kang, Department of Computer Science and Software Engineering
+- **Instructor:** Prof. Shinhoo Kang
 - **Office Hours:** Tuesday 13:00 ~ 14:00
 
 ---
@@ -28,10 +28,14 @@
 
 ## 2. Schedule and Class Format
 
-- **Intended Students:** Juniors (third-year students)
-- **Language of Instruction:** English
-- **In-Person Class Time:** Tuesday 11:00 ~ 11:50
-- **Class Format:** Each week consists of 2 hours of online lectures and 1 hour of in-person class. The online lectures are given as video lectures provided by the instructor, and announcements, lecture slides, and assignments are posted on the LMS.
+- **Course Description:** An overview of the fundamental numerical methods for solving scientific and engineering problems in fields such as data science, life science, finance, aerospace engineering, and mechanical engineering. The course covers error analysis, numerical differentiation and integration, solving linear systems and nonlinear equations, interpolation, regression, eigenvalues, optimization, and ordinary differential equations.
+- **Course Type:** Major elective
+- **Department:** Department of Computer Science and Software Engineering
+- **Intended For:** Third-year students
+- **Prerequisites:** Linear Algebra, Discrete Mathematics, Python (recommended)
+- **Class Times:** Tuesday 11:00 ~ 11:50 (in-person class)
+- **Class Format:** Lectures are given in English, and each week consists of 2 hours of online lectures and 1 hour of in-person class. The online lectures are given as video lectures provided by the instructor.
+- **Course Website:** LMS (announcements, lecture slides, and assignments)
 
 ---
 
@@ -46,9 +50,12 @@
 | Assignments | 24% |
 | Attendance | 6% |
 
-- Assessment scores are disclosed.
-- **Exams:** The midterm covers the topics taught up to the exam date, and the final exam focuses mainly on the material learned after the midterm. Students who have a conflict with an in-class exam must notify the instructor immediately.
-- **Assignments:** There are twelve weekly homework assignments that combine programming tasks and problem-solving exercises.
+- **Grading:** Assessment scores are disclosed.
+- **Assignments:** There are twelve weekly homework assignments that combine programming tasks and problem-solving exercises. Explanations of the assignments are in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held in person in week 8.
+- **Midterm Exam Scope:** the material taught up to the exam date, from the `N00_Orientation` deck through the `N14_Ch7-Optimization-2` deck, that is, Chapters 1-13.
+- **Final Exam:** Held in person in week 16.
+- **Final Exam Scope:** focuses on the material taught after the midterm, from the `N15_Ch14-Regression` deck through the `N28_Ch24-BVP` deck, that is, Chapters 14-24.
 
 ---
 
@@ -56,9 +63,10 @@
 
 ## 4. Course Policies
 
-- **Collaboration:** Students are encouraged to discuss class topics among themselves, but each student must complete the assignments independently. Any sharing of code or plagiarism is considered academic dishonesty and results in strict disciplinary action.
 - **Attendance:** Regular attendance is expected. No grade may be assigned for absences of 1/3 or more of the class days, except for unavoidable absences deemed necessary by the instructor, and even with excused absences the actual attendance must be at least 1/2 of the classes.
-- **AI Use:** This course encourages the use of AI agents. Students must uphold academic integrity and follow the university's AI guideline.
+- **Use of Generative AI:** This course encourages the use of AI agents.
+- **Plagiarism and Cheating:** Students are encouraged to discuss class topics among themselves, but each student must complete the assignments independently. Any sharing of code or plagiarism is considered academic dishonesty and results in strict disciplinary action.
+- **Exam Conflicts:** Students who have a conflict with an in-class exam must notify the instructor immediately.
 
 ---
 
