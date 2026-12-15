@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 6
 
@@ -413,6 +413,8 @@ def wegstein(g, x0, x1, tol=1e-6, max_iter=100):
 ```
 
 For example, applying it to $`g(x) = e^{-x}`$ with $`x_0 = 0`$ and $`x_1 = 1`$ converges to `x* = 0.567143` in 5 iterations, and applying it with $`x_0 = 0.5`$ and $`x_1 = 0.6`$ to $`g(x) = -\ln x`$, for which fixed-point iteration diverged, converges to the same root in 4 iterations.
+
+> **Note:** **Wegstein's method and library routines.** The method comes from a technique for accelerating the convergence of iterative processes that J. H. Wegstein published in 1958 [1]. The root finder of SciPy, `scipy.optimize.root_scalar`, has no Wegstein method [2], but as the note above shows, using `secant` on $`F(x) = x - g(x)`$ gives the same method.
 
 ---
 
@@ -923,7 +925,7 @@ Thanks to the test in step 3, the method converges superlinearly near a root whe
 
 ### 8.4 Comparing SciPy Root-Finding Functions
 
-`scipy.optimize.newton` uses the Newton-Raphson method when the derivative `fprime` is given and the secant method otherwise. `root_scalar` uses bracketing methods when a bracket (`bracket`) is given and open methods when initial guesses (`x0`, `x1`) are given, and the method can be named with `method` [1]. The following code finds the root of Section 5.7 with four methods and compares the numbers of iterations and function calls.
+`scipy.optimize.newton` uses the Newton-Raphson method when the derivative `fprime` is given and the secant method otherwise. `root_scalar` uses bracketing methods when a bracket (`bracket`) is given and open methods when initial guesses (`x0`, `x1`) are given, and the method can be named with `method` [2]. The following code finds the root of Section 5.7 with four methods and compares the numbers of iterations and function calls.
 
 ```python
 import numpy as np
@@ -987,7 +989,7 @@ By the fundamental theorem of algebra, a polynomial of degree $`n`$ has exactly 
 
 **One root at a time with deflation.** Find one root, divide the polynomial by the corresponding linear factor to reduce its degree by one (**deflation**), and find the next root in the reduced polynomial. For example, after finding the root 3 of $`x^3 - 6x^2 + 11x - 6`$, dividing by $`x - 3`$ gives $`x^2 - 3x + 2`$, and the remaining two roots follow from the quadratic formula. Repeated deflation accumulates the errors of the roots already found into the coefficients of the next polynomial, so roots obtained from deflated polynomials are polished with a few Newton-Raphson steps on the original polynomial. Finding complex roots as well requires methods that work in complex arithmetic (such as Muller's method, which uses quadratic interpolation).
 
-**Conversion to an eigenvalue problem.** Dividing by $`a_1 \neq 0`$ gives $`x^n = -\frac{a_2}{a_1}x^{n-1} - \cdots - \frac{a_{n+1}}{a_1}`$. The $`n \times n`$ matrix with $`-a_2/a_1, -a_3/a_1, \ldots, -a_{n+1}/a_1`$ in its first row, ones on the subdiagonal below it, and zeros elsewhere is called the **companion matrix**, and its eigenvalues equal the roots of the polynomial. All the roots can therefore be found at once with an eigenvalue algorithm (Chapter 13). NumPy's `np.roots` uses this approach [2].
+**Conversion to an eigenvalue problem.** Dividing by $`a_1 \neq 0`$ gives $`x^n = -\frac{a_2}{a_1}x^{n-1} - \cdots - \frac{a_{n+1}}{a_1}`$. The $`n \times n`$ matrix with $`-a_2/a_1, -a_3/a_1, \ldots, -a_{n+1}/a_1`$ in its first row, ones on the subdiagonal below it, and zeros elsewhere is called the **companion matrix**, and its eigenvalues equal the roots of the polynomial. All the roots can therefore be found at once with an eigenvalue algorithm (Chapter 13). NumPy's `np.roots` uses this approach [3].
 
 ```python
 import numpy as np
@@ -1125,5 +1127,6 @@ print(np.linalg.eigvals(C))
 
 ## References
 
-1. SciPy Developers, "scipy.optimize.root_scalar," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html
-2. NumPy Developers, "numpy.roots," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.roots.html
+1. J. H. Wegstein, "Accelerating convergence of iterative processes," *Communications of the ACM*, vol. 1, no. 6, pp. 9-13, 1958, doi: 10.1145/368861.368871.
+2. SciPy Developers, "scipy.optimize.root_scalar," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html
+3. NumPy Developers, "numpy.roots," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.roots.html

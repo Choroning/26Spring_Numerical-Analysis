@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 6
 
@@ -413,6 +413,8 @@ def wegstein(g, x0, x1, tol=1e-6, max_iter=100):
 ```
 
 예를 들어 $`g(x) = e^{-x}`$에 $`x_0 = 0`$, $`x_1 = 1`$로 적용하면 5번 반복에 `x* = 0.567143`으로 수렴하고, 고정점 반복이 발산했던 $`g(x) = -\ln x`$에도 $`x_0 = 0.5`$, $`x_1 = 0.6`$으로 적용하면 4번 반복에 같은 근으로 수렴한다.
+
+> **참고:** **Wegstein 방법과 라이브러리 함수.** 이 방법은 J. H. Wegstein이 1958년에 발표한 반복 과정의 수렴 가속 기법에서 왔다 [1]. SciPy의 근 찾기 함수 `scipy.optimize.root_scalar`에는 Wegstein 방법이 없지만 [2], 위 참고대로 $`F(x) = x - g(x)`$에 `secant`를 쓰면 같은 방법이 된다.
 
 ---
 
@@ -923,7 +925,7 @@ Brent 방법의 세부 규칙은 구현마다 조금씩 다르지만, 뼈대는 
 
 ### 8.4 SciPy의 근 찾기 함수 비교
 
-`scipy.optimize.newton`은 도함수 `fprime`을 주면 Newton-Raphson법을, 주지 않으면 할선법을 쓴다. `root_scalar`는 구간(`bracket`)을 주면 구간법을, 초기 추정값(`x0`, `x1`)을 주면 개방법을 쓰며, 방법 이름을 `method`로 지정할 수 있다 [1]. 다음 코드는 5.7절의 근을 네 가지 방법으로 구하고 반복 횟수와 함수 호출 횟수를 비교한다.
+`scipy.optimize.newton`은 도함수 `fprime`을 주면 Newton-Raphson법을, 주지 않으면 할선법을 쓴다. `root_scalar`는 구간(`bracket`)을 주면 구간법을, 초기 추정값(`x0`, `x1`)을 주면 개방법을 쓰며, 방법 이름을 `method`로 지정할 수 있다 [2]. 다음 코드는 5.7절의 근을 네 가지 방법으로 구하고 반복 횟수와 함수 호출 횟수를 비교한다.
 
 ```python
 import numpy as np
@@ -987,7 +989,7 @@ f_n(x) = a_1 x^n + a_2 x^{n-1} + \cdots + a_n x + a_{n+1}
 
 **근 하나와 감차.** 근 하나를 찾은 뒤 그 근에 해당하는 일차 인수로 다항식을 나누어 차수를 하나 줄이고(**감차(deflation)**), 줄어든 다항식에서 다음 근을 찾는다. 예를 들어 $`x^3 - 6x^2 + 11x - 6`$의 근 3을 찾았다면 $`x - 3`$으로 나누어 $`x^2 - 3x + 2`$를 얻고, 나머지 두 근은 근의 공식으로 구한다. 감차를 거듭하면 앞에서 찾은 근의 오차가 다음 다항식의 계수에 쌓이므로, 감차한 다항식에서 얻은 근은 원래 다항식에 Newton-Raphson법을 몇 번 적용하여 다듬는다. 복소근까지 찾으려면 복소수 산술에서 동작하는 방법(이차 보간을 쓰는 Muller 방법 등)이 필요하다.
 
-**고유값 문제로의 변환.** $`a_1 \neq 0`$으로 나누면 $`x^n = -\frac{a_2}{a_1}x^{n-1} - \cdots - \frac{a_{n+1}}{a_1}`$이다. 첫 행에 $`-a_2/a_1, -a_3/a_1, \ldots, -a_{n+1}/a_1`$을 놓고 그 아래 부대각선에 1을, 나머지에 0을 놓은 $`n \times n`$ 행렬을 **동반 행렬(companion matrix)** 이라고 하며, 그 고유값이 다항식의 근과 같다. 따라서 고유값 알고리즘(13장)으로 모든 근을 한꺼번에 구할 수 있다. NumPy의 `np.roots`가 이 방법을 쓴다 [2].
+**고유값 문제로의 변환.** $`a_1 \neq 0`$으로 나누면 $`x^n = -\frac{a_2}{a_1}x^{n-1} - \cdots - \frac{a_{n+1}}{a_1}`$이다. 첫 행에 $`-a_2/a_1, -a_3/a_1, \ldots, -a_{n+1}/a_1`$을 놓고 그 아래 부대각선에 1을, 나머지에 0을 놓은 $`n \times n`$ 행렬을 **동반 행렬(companion matrix)** 이라고 하며, 그 고유값이 다항식의 근과 같다. 따라서 고유값 알고리즘(13장)으로 모든 근을 한꺼번에 구할 수 있다. NumPy의 `np.roots`가 이 방법을 쓴다 [3].
 
 ```python
 import numpy as np
@@ -1125,5 +1127,6 @@ print(np.linalg.eigvals(C))
 
 ## 참고 문헌
 
-1. SciPy Developers, "scipy.optimize.root_scalar," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html
-2. NumPy Developers, "numpy.roots," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.roots.html
+1. J. H. Wegstein, "Accelerating convergence of iterative processes," *Communications of the ACM*, vol. 1, no. 6, pp. 9-13, 1958, doi: 10.1145/368861.368871.
+2. SciPy Developers, "scipy.optimize.root_scalar," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html
+3. NumPy Developers, "numpy.roots," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.roots.html
