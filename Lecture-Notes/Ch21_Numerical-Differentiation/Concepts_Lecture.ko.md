@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 21
 
@@ -420,7 +420,7 @@ f'(x_i) = \frac{f(x_{i+1}) - f(x_i)}{h} - \frac{f(x_{i+2}) - 2f(x_{i+1}) + f(x_i
 - 추가 점 하나를 포함하여 정확도가 $`O(h)`$에서 $`O(h^2)`$로 **향상된다**.
 - 2계도함수(확산) 보정항을 추가함으로써 정확도를 높인다.
 
-지금까지 유도한 공식이 사용하는 점을 정리하면 그림 2과 같다.
+지금까지 유도한 공식이 사용하는 점을 정리하면 그림 2와 같다.
 
 ```text
          x_{i-1}     x_i     x_{i+1}   x_{i+2}
@@ -560,7 +560,7 @@ $`16 \times (\text{첫 번째}) - (\text{두 번째})`$를 계산하면:
 
 > **참고:** **일반 패턴.** Richardson 외삽법은 수렴을 가속하는 체계적인 방법이다. 각 수준에서 서로 다른 스텝 크기의 추정값을 결합하여 주도적 오차항을 상쇄한다. 오차가 $`h`$의 짝수 거듭제곱으로만 이루어진 중심 차분에서는 $`n`$번째 수준에서 비율 $`4^n`$을 사용하며, 가중치는 $`\frac{4^n}{4^n - 1}`$과 $`\frac{-1}{4^n - 1}`$이다.
 
-스텝 크기 $`h`$, $`2h`$, $`4h`$의 중심 차분으로 두 수준의 외삽을 수행하는 과정은 그림 3와 같다. 10.2절의 `richardson_diff` 함수는 이 표를 계산한다.
+스텝 크기 $`h`$, $`2h`$, $`4h`$의 중심 차분으로 두 수준의 외삽을 수행하는 과정은 그림 3과 같다. 10.2절의 `richardson_diff` 함수는 이 표를 계산한다.
 
 ```mermaid
 flowchart LR
@@ -767,7 +767,7 @@ x = 1.0: estimate = 0.621346, exact cos x = 0.540302, error = +0.081044
 \boxed{\frac{\partial^2 f}{\partial x \,\partial y} \approx \frac{f(x+\Delta x,\, y+\Delta y) - f(x+\Delta x,\, y-\Delta y) - f(x-\Delta x,\, y+\Delta y) + f(x-\Delta x,\, y-\Delta y)}{4\,\Delta x\,\Delta y}}
 ```
 
-이 근사는 $`(x, y)`$를 둘러싼 대각선 위치의 네 점 $`(x \pm \Delta x, y \pm \Delta y)`$에서 함수를 평가해야 하며, 각 점의 가중치 부호는 그림 4과 같다.
+이 근사는 $`(x, y)`$를 둘러싼 대각선 위치의 네 점 $`(x \pm \Delta x, y \pm \Delta y)`$에서 함수를 평가해야 하며, 각 점의 가중치 부호는 그림 4와 같다.
 
 ```text
             x - Δx          x           x + Δx
