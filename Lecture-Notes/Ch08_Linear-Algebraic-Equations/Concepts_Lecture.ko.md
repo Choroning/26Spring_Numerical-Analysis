@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 8, 9
 
@@ -60,6 +60,7 @@
 - [9. 단순 Gauss 소거법의 함정](#9-단순-gauss-소거법의-함정)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -581,6 +582,8 @@ x_2 = -\frac{a_{21}}{a_{22}}x_1 + \frac{b_2}{a_{22}}
 
 두 직선의 기울기는 $`-a_{11}/a_{12}`$와 $`-a_{21}/a_{22}`$이며, 해 $`(x_1, x_2)`$는 두 직선의 교점이다.
 
+> **참고:** **그래프의 역할.** 5장 3.2절의 근 찾기에서와 같이, 그래프는 해의 값을 정밀하게 구하는 수단이 아니라 해의 개수와 두 직선이 거의 평행한지(4.2절의 악조건)를 확인하는 수단이다. 미지수가 넷 이상이면 그릴 수도 없으므로, 해의 값은 6절의 소거법이나 `np.linalg.solve`(2.12절)로 구한다.
+
 ### 3.2 세 가지 가능성
 
 2차원에서 두 직선의 기하학적 배치에는 정확히 세 가지 경우가 있다:
@@ -797,6 +800,8 @@ Cramer 법칙은 $`n + 1`$개의 행렬식을 계산해야 하며, 여인수 전
 *표 2. 행렬식 하나를 여인수 전개로 계산할 때의 연산 횟수*
 
 $`n > 3`$인 경우 Cramer 법칙은 계산적으로 비실용적이다. 초당 $`10^9`$회의 연산을 수행하는 컴퓨터로도 $`20 \times 20`$ 행렬식 하나($`20! \approx 2.4 \times 10^{18}`$회)를 계산하는 데 약 **77년**이 걸리며, Cramer 법칙은 이런 행렬식을 21개 계산해야 한다. 이것이 더 효율적인 알고리즘이 필요한 이유이다.
+
+> **참고:** **부동 소수점 계산에서의 Cramer 법칙.** 위의 계승 비용은 여인수 전개를 가정한 값이다. 행렬식을 소거법으로 계산하면(9장 7절) 하나에 약 $`\frac{2}{3}n^3`$회이므로 $`n + 1`$개에 약 $`\frac{2}{3}n^4`$회가 들지만, 이것도 Gauss 소거법 한 번의 $`\frac{2}{3}n^3`$회(7절)보다 $`n`$배 많다. 둘째 결함은 수치적 불안정성이며 $`n = 2`$에서도 나타난다. 조건수가 약 $`10^{13}`$인 $`2 \times 2`$ 시스템에서 Cramer 법칙으로 구한 해의 잔차는 부분 피봇팅을 적용한 Gauss 소거법으로 구한 해의 잔차보다 약 $`10^{10}`$배 컸고, 일반적인 $`n`$에 대해서는 만족스러운 오차 한계가 알려져 있지 않다 [1]. `np.linalg.solve`는 Cramer 법칙이 아니라 LAPACK 루틴 `gesv`를 호출하며, `gesv`는 부분 피봇팅을 적용한 LU 분해(10장)로 $`[A]`$를 분해한다 [2], [3].
 
 ---
 
@@ -1193,3 +1198,13 @@ x_1 = 3.00000, \quad x_2 = -2.50000, \quad x_3 = 7.00003
    셋째 행은 둘째 행의 2배에서 첫째 행을 뺀 것($`2(4, 5, 6) - (1, 2, 3) = (7, 8, 9)`$)이므로 행들이 선형종속이고, 랭크는 2, 행렬식은 0이어서 특이하다. 우변 $`(6, 15, 24)`$는 같은 관계 $`2 \times 15 - 6 = 24`$를 만족하므로 시스템이 비일관이 아니며, $`(1, 1, 1)`$이 해이고 해가 무한히 많다. 우변 $`(6, 15, 25)`$는 $`2 \times 15 - 6 = 24 \neq 25`$이므로 셋째 방정식이 앞의 두 방정식과 모순되어 해가 없다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed. Philadelphia, PA, USA: SIAM, 2002, pp. 13-14.
+2. NumPy Developers, "numpy.linalg.solve," *NumPy Documentation*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html
+3. LAPACK, "dgesv," *LAPACK Documentation*, Netlib. [Online]. Available: https://www.netlib.org/lapack/explore-html/d8/da6/group__gesv_ga831ce6a40e7fd16295752d18aed2d541.html

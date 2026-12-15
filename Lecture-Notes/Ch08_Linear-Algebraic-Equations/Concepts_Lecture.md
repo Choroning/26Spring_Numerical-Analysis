@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 8, 9
 
@@ -60,6 +60,7 @@
 - [9. Pitfalls of Naive Gauss Elimination](#9-pitfalls-of-naive-gauss-elimination)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -581,6 +582,8 @@ x_2 = -\frac{a_{21}}{a_{22}}x_1 + \frac{b_2}{a_{22}}
 
 The two lines have the slopes $`-a_{11}/a_{12}`$ and $`-a_{21}/a_{22}`$, and the solution $`(x_1, x_2)`$ is their point of intersection.
 
+> **Note:** **Role of the graph.** As in the root finding of Chapter 5, Section 3.2, the graph is not a means of computing the solution precisely but a means of seeing the number of solutions and whether the two lines are nearly parallel (the ill-conditioning of Section 4.2). With four or more unknowns it cannot even be drawn, so the solution is computed by the elimination of Section 6 or by `np.linalg.solve` (Section 2.12).
+
 ### 3.2 Three Possibilities
 
 There are exactly three possible geometric configurations for two lines in 2D:
@@ -797,6 +800,8 @@ Cramer's rule requires evaluating $`n + 1`$ determinants, and computing each one
 *Table 2. Operation count for one determinant by cofactor expansion*
 
 For $`n > 3`$, Cramer's rule is computationally impractical. Even a computer performing $`10^9`$ operations per second would need approximately **77 years** to evaluate a single $`20 \times 20`$ determinant ($`20! \approx 2.4 \times 10^{18}`$ operations), and Cramer's rule needs 21 such determinants. This motivates the development of more efficient algorithms.
+
+> **Note:** **Cramer's rule in floating-point computation.** The factorial cost above assumes cofactor expansion. Computing each determinant by elimination (Chapter 9, Section 7) takes about $`\frac{2}{3}n^3`$ operations, so the $`n + 1`$ determinants take about $`\frac{2}{3}n^4`$, which is still $`n`$ times the $`\frac{2}{3}n^3`$ of one Gauss elimination (Section 7). The second flaw is numerical instability, which appears even for $`n = 2`$. On a $`2 \times 2`$ system with a condition number of about $`10^{13}`$, the residual of the solution from Cramer's rule was about $`10^{10}`$ times that of the solution from Gauss elimination with partial pivoting, and for general $`n`$ no satisfactory error bounds are known [1]. `np.linalg.solve` does not use Cramer's rule but calls the LAPACK routine `gesv`, which factors $`[A]`$ by LU factorization with partial pivoting (Chapter 10) [2], [3].
 
 ---
 
@@ -1193,3 +1198,13 @@ These three pitfalls all stem from the same root cause: **the pivot element is t
    The third row is twice the second row minus the first ($`2(4, 5, 6) - (1, 2, 3) = (7, 8, 9)`$), so the rows are linearly dependent, the rank is 2, and the determinant is 0: the matrix is singular. The right side $`(6, 15, 24)`$ satisfies the same relation, $`2 \times 15 - 6 = 24`$, so the system is not inconsistent; $`(1, 1, 1)`$ is a solution and there are infinitely many. The right side $`(6, 15, 25)`$ has $`2 \times 15 - 6 = 24 \neq 25`$, so the third equation contradicts the first two and there is no solution.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed. Philadelphia, PA, USA: SIAM, 2002, pp. 13-14.
+2. NumPy Developers, "numpy.linalg.solve," *NumPy Documentation*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html
+3. LAPACK, "dgesv," *LAPACK Documentation*, Netlib. [Online]. Available: https://www.netlib.org/lapack/explore-html/d8/da6/group__gesv_ga831ce6a40e7fd16295752d18aed2d541.html
