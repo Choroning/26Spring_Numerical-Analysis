@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 14
 
@@ -45,7 +45,6 @@
   - [4.5 Example: Step-by-Step Straight-Line Regression](#45-example-step-by-step-straight-line-regression)
   - [4.6 Statistical Meaning of Least Squares](#46-statistical-meaning-of-least-squares)
   - [4.7 Matrix Form of the Normal Equations](#47-matrix-form-of-the-normal-equations)
-  - [4.8 A Median Method for Sketching a Line by Hand](#48-a-median-method-for-sketching-a-line-by-hand)
 - [5. Quantifying the Fit Quality](#5-quantifying-the-fit-quality)
   - [5.1 SST, SSE, and SSR Decomposition](#51-sst-sse-and-ssr-decomposition)
   - [5.2 Proof that SST = SSE + SSR](#52-proof-that-sst--sse--ssr)
@@ -670,19 +669,6 @@ print(np.linalg.solve(Z.T @ Z, Z.T @ y))
 ```
 
 `np.column_stack` builds $`\mathbf{Z}`$, and `Z.T @ Z` and `Z.T @ y` reproduce the sums of Table 1 in Section 4.5. The advantage of this form is that the equation does not change when the model gains terms. Merely adding a column of $`x_i^2`$ or of another variable to $`\mathbf{Z}`$ gives the polynomial and multiple linear regression of Chapter 15, and Chapter 15, Section 5 treats this general form.
-
-### 4.8 A Median Method for Sketching a Line by Hand
-
-The textbook also introduces a way to sketch a rough line through data in the field without computational aids. It uses only medians, without computing sums, and proceeds as follows.
-
-1. Divide the data, in order of $`x`$, into three groups of roughly equal size.
-2. In the left and right groups, mark the point formed by the median of $`x`$ and the median of $`y`$.
-3. Draw the line connecting the two points.
-4. Shift the line parallel toward the median point of the middle group by one third of the difference.
-
-Dividing the six data points of Section 4.5 into three groups of two gives the median points $`(0.5,\ 2.5)`$ for the left group, $`(4.5,\ 6.6)`$ for the right, and $`(2.5,\ 4.5)`$ for the middle. The line through the two end points has slope $`(6.6 - 2.5)/(4.5 - 0.5) = 1.025`$ and passes through $`2.5 + 1.025 \times 2 = 4.55`$ at $`x = 2.5`$. Lowering it by one third of the difference $`-0.05`$ from the middle median 4.5 makes it pass through 4.5333 at $`x = 2.5`$, so the intercept is $`4.5333 - 1.025 \times 2.5 = 1.9708`$. The result $`y = 1.9708 + 1.025x`$ is close to the least-squares line $`y = 2.0476 + 0.9943x`$.
-
-Because this method uses medians instead of means, it resists outliers like the MAD of Section 2.4. For example, if one point of the right group were recorded wrongly as a very large value, only the median of two points would move slightly, whereas the least-squares line would be pulled strongly toward that point because of the squared errors. In return, least squares is better in precision and statistical properties (such as the confidence intervals of Section 5.7).
 
 <br>
 
