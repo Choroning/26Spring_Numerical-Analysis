@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4
 
@@ -241,7 +241,9 @@ This gives us a practical way to choose the tolerance $`\varepsilon_s`$.
 
 For example, if we need our result to be correct to **3 significant figures**, we set $`\varepsilon_s = 0.05\%`$ and iterate until $`|\varepsilon_a| < 0.05\%`$.
 
-> **Note:** The Scarborough criterion provides a sufficient (but not necessary) condition. Meeting the criterion guarantees at least $`n`$ significant figures, but the result may actually be more accurate than the criterion suggests.
+> **Note:** The Scarborough criterion provides a sufficient (but not necessary) condition. A true relative error that meets the criterion guarantees at least $`n`$ significant figures, but the result may actually be more accurate than the criterion suggests.
+
+> **Note:** **Assumption behind the Scarborough criterion, and library stopping tests.** Scarborough's theorem concerns the true relative error: a number whose relative error does not exceed $`1/(2 \times 10^n)`$ is correct to $`n`$ significant figures [1]. An iteration does not know the true error and substitutes $`\varepsilon_a`$, which is safe only when $`\varepsilon_a`$ is not smaller than the true error, as in the example below. The slowly converging sum $`\sum 1/k^2 = \pi^2/6 \approx 1.6449`$ passes the three-figure test at $`k = 36`$ with $`\varepsilon_a = 0.0477\%`$, yet the partial sum 1.6175 has a true error of 1.67% and only two correct figures. Numerical libraries such as SciPy do not count significant figures. `brentq` takes an absolute tolerance `xtol` and a relative tolerance `rtol` and returns a root `x0` that satisfies `abs(x - x0) <= xtol + rtol * abs(x0)` for the exact root `x` [2].
 
 As an example of using the Scarborough criterion as the stopping criterion of an iterative computation, estimate $`e^{0.5}`$ with the Maclaurin series $`e^x = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + \cdots`$. The approximation becomes more accurate as more terms are added, so start from $`e^{0.5} \approx 1`$, add the terms one by one, and compute the true percent relative error $`\varepsilon_t`$ and the approximate percent relative error $`\varepsilon_a`$ each time. The true value is $`e^{0.5} = 1.648721270700128\ldots`$. For three significant figures, the Scarborough criterion sets $`\varepsilon_s = (0.5 \times 10^{2-3})\% = 0.05\%`$.
 
@@ -420,9 +422,9 @@ print(np.finfo(float).eps)
 2.220446049250313e-16
 ```
 
-`np.finfo(float)` reports the parameters of double-precision numbers. `max` is the largest number, `min` is the smallest number (that is, $`-\text{max}`$), and `eps` is the machine epsilon; the smallest positive normalized and subnormal numbers are obtained with `tiny` and `smallest_subnormal` [1].
+`np.finfo(float)` reports the parameters of double-precision numbers. `max` is the largest number, `min` is the smallest number (that is, $`-\text{max}`$), and `eps` is the machine epsilon; the smallest positive normalized and subnormal numbers are obtained with `tiny` and `smallest_subnormal` [3].
 
-The structure can be seen in the bit pattern of a concrete number. The 64 bits of 0.1 stored in double precision, written in hexadecimal, are `0x3fb999999999999a`. The sign bit is 0, the exponent field is $`01111111011_2 = 1019`$, so $`e = 1019 - 1023 = -4`$, and the fraction is $`1001\,1001 \cdots 1001\,1010_2`$. That is, $`0.1 \approx 1.6 \times 2^{-4}`$. In binary, $`1/10`$ repeats forever as $`0.0\overline{0011}_2`$, so it is rounded at 53 bits, and the value actually stored is $`3602879701896397/2^{55} = 0.1000000000000000055511\ldots`$, slightly larger than $`1/10`$ [2]. This is why `0.1 + 0.2` is not exactly `0.3`. Code that prints the binary representation of decimal fractions is covered in the Chapter 4 lab.
+The structure can be seen in the bit pattern of a concrete number. The 64 bits of 0.1 stored in double precision, written in hexadecimal, are `0x3fb999999999999a`. The sign bit is 0, the exponent field is $`01111111011_2 = 1019`$, so $`e = 1019 - 1023 = -4`$, and the fraction is $`1001\,1001 \cdots 1001\,1010_2`$. That is, $`0.1 \approx 1.6 \times 2^{-4}`$. In binary, $`1/10`$ repeats forever as $`0.0\overline{0011}_2`$, so it is rounded at 53 bits, and the value actually stored is $`3602879701896397/2^{55} = 0.1000000000000000055511\ldots`$, slightly larger than $`1/10`$ [4]. This is why `0.1 + 0.2` is not exactly `0.3`. Code that prints the binary representation of decimal fractions is covered in the Chapter 4 lab.
 
 ### 5.9 Rounding Methods and the Bound on Relative Error
 
@@ -436,7 +438,7 @@ Because the spacing is proportional to the magnitude (Section 5.7), the relative
 
 The default mode of IEEE 754 is round to nearest, and when a value lies exactly halfway between two candidates, it chooses the one whose last bit is 0 (even), which is called round half to even. The relative error of representing a number in double precision is therefore at most $`u = \varepsilon/2 = 2^{-53} \approx 1.11 \times 10^{-16}`$, and this $`u`$ is called the **unit roundoff**. As a formula, $`\text{fl}(x) = x(1 + \delta)`$ with $`|\delta| \leq u`$. In Section 5.4, $`1 + 2^{-53}`$ becomes 1 because a value exactly halfway is rounded to the even side.
 
-The IEEE 754 standard requires the result of each basic operation to be the exact result rounded in the same way [3]. Therefore, when the result lies in the normalized range without overflow or underflow, for an operation $`\circ \in \lbrace +, -, \times, \div \rbrace`$, $`\text{fl}(x \circ y) = (x \circ y)(1 + \delta)`$ with $`|\delta| \leq u`$. The relative error of a single operation is this small, but as Section 6 shows, subtractive cancellation turns small errors already present in the inputs into a large relative error in the result, and errors accumulate over many operations.
+The IEEE 754 standard requires the result of each basic operation to be the exact result rounded in the same way [5]. Therefore, when the result lies in the normalized range without overflow or underflow, for an operation $`\circ \in \lbrace +, -, \times, \div \rbrace`$, $`\text{fl}(x \circ y) = (x \circ y)(1 + \delta)`$ with $`|\delta| \leq u`$. The relative error of a single operation is this small, but as Section 6 shows, subtractive cancellation turns small errors already present in the inputs into a large relative error in the result, and errors accumulate over many operations.
 
 ---
 
@@ -1363,6 +1365,8 @@ Running this code prints `Optimal h ≈ 1.00e-08, min error ≈ 8.89e-09`. Among
 
 ## References
 
-1. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
-2. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
-3. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+1. J. B. Scarborough, *Numerical Mathematical Analysis*, 6th ed. Calcutta, India: Oxford & IBH, n.d. [Online]. Available: https://archive.org/details/in.ernet.dli.2015.125781
+2. SciPy Developers, "scipy.optimize.brentq," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html
+3. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
+4. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
+5. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4
 
@@ -241,7 +241,9 @@ $`|E_t|`$를 **절대 오차(absolute error)** 라고 하며, 같은 절대 오�
 
 예를 들어 결과가 **3개의 유효 숫자**까지 정확해야 한다면 $`\varepsilon_s = 0.05\%`$로 두고 $`|\varepsilon_a| < 0.05\%`$가 될 때까지 반복한다.
 
-> **참고:** Scarborough 기준은 충분 조건(필요 조건은 아님)을 제공한다. 기준을 충족하면 최소 $`n`$개의 유효 숫자를 보장하지만, 실제 결과는 기준이 제시하는 것보다 더 정확할 수 있다.
+> **참고:** Scarborough 기준은 충분 조건(필요 조건은 아님)을 제공한다. 참 상대 오차가 기준을 충족하면 최소 $`n`$개의 유효 숫자를 보장하지만, 실제 결과는 기준이 제시하는 것보다 더 정확할 수 있다.
+
+> **참고:** **Scarborough 기준의 전제와 라이브러리의 중지 기준.** Scarborough의 정리는 참 상대 오차에 관한 것으로, 상대 오차가 $`1/(2 \times 10^n)`$ 이하인 수는 유효 숫자 $`n`$자리까지 맞는다는 내용이다 [1]. 반복 계산은 참 오차를 모르므로 $`\varepsilon_a`$를 대신 쓰는데, 이 대체는 아래 예제처럼 $`\varepsilon_a`$가 참 오차보다 작지 않을 때만 안전하다. 느리게 수렴하는 합 $`\sum 1/k^2 = \pi^2/6 \approx 1.6449`$는 $`k = 36`$에서 $`\varepsilon_a = 0.0477\%`$로 3자리 기준을 통과하지만, 그때의 부분합 1.6175는 참 오차가 1.67%이고 2자리만 맞는다. SciPy 같은 수치 라이브러리는 유효 숫자 개수를 세지 않는다. `brentq`는 절대 허용 오차 `xtol`과 상대 허용 오차 `rtol`을 받아, 정확한 근 `x`에 대해 `abs(x - x0) <= xtol + rtol * abs(x0)`를 만족하는 근 `x0`을 돌려준다 [2].
 
 Scarborough 기준을 반복 계산의 중지 기준으로 쓰는 예로, Maclaurin 급수 $`e^x = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!} + \cdots`$로 $`e^{0.5}`$를 추정한다. 항을 더할수록 근사가 정확해지므로, $`e^{0.5} \approx 1`$에서 출발하여 항을 하나씩 더하고 매번 참 백분율 상대 오차 $`\varepsilon_t`$와 근사 백분율 상대 오차 $`\varepsilon_a`$를 계산한다. 참값은 $`e^{0.5} = 1.648721270700128\ldots`$이다. 유효 숫자 3자리를 원하면 Scarborough 기준에 따라 $`\varepsilon_s = (0.5 \times 10^{2-3})\% = 0.05\%`$로 둔다.
 
@@ -420,9 +422,9 @@ print(np.finfo(float).eps)
 2.220446049250313e-16
 ```
 
-`np.finfo(float)`는 배정밀도 수의 매개변수를 알려 준다. `max`는 가장 큰 수, `min`은 가장 작은 수(즉 $`-\text{max}`$), `eps`는 머신 엡실론이며, 가장 작은 양의 정규화 수와 비정규화 수는 각각 `tiny`와 `smallest_subnormal`로 얻는다 [1].
+`np.finfo(float)`는 배정밀도 수의 매개변수를 알려 준다. `max`는 가장 큰 수, `min`은 가장 작은 수(즉 $`-\text{max}`$), `eps`는 머신 엡실론이며, 가장 작은 양의 정규화 수와 비정규화 수는 각각 `tiny`와 `smallest_subnormal`로 얻는다 [3].
 
-구체적인 수의 비트 패턴에서 이 구조를 확인할 수 있다. 0.1을 배정밀도로 저장한 64비트를 16진수로 쓰면 `0x3fb999999999999a`이다. 부호 비트는 0이고, 지수 필드는 $`01111111011_2 = 1019`$이므로 $`e = 1019 - 1023 = -4`$이며, 소수 부분은 $`1001\,1001 \cdots 1001\,1010_2`$이다. 즉 $`0.1 \approx 1.6 \times 2^{-4}`$이다. $`1/10`$은 이진수로 $`0.0\overline{0011}_2`$처럼 끝없이 반복되므로 53비트에서 반올림되며, 실제로 저장되는 값은 $`3602879701896397/2^{55} = 0.1000000000000000055511\ldots`$로 $`1/10`$보다 조금 크다 [2]. `0.1 + 0.2`가 정확히 `0.3`이 되지 않는 이유가 여기에 있다. 소수의 이진 표현을 출력하는 코드는 4장 실습에서 다룬다.
+구체적인 수의 비트 패턴에서 이 구조를 확인할 수 있다. 0.1을 배정밀도로 저장한 64비트를 16진수로 쓰면 `0x3fb999999999999a`이다. 부호 비트는 0이고, 지수 필드는 $`01111111011_2 = 1019`$이므로 $`e = 1019 - 1023 = -4`$이며, 소수 부분은 $`1001\,1001 \cdots 1001\,1010_2`$이다. 즉 $`0.1 \approx 1.6 \times 2^{-4}`$이다. $`1/10`$은 이진수로 $`0.0\overline{0011}_2`$처럼 끝없이 반복되므로 53비트에서 반올림되며, 실제로 저장되는 값은 $`3602879701896397/2^{55} = 0.1000000000000000055511\ldots`$로 $`1/10`$보다 조금 크다 [4]. `0.1 + 0.2`가 정확히 `0.3`이 되지 않는 이유가 여기에 있다. 소수의 이진 표현을 출력하는 코드는 4장 실습에서 다룬다.
 
 ### 5.9 반올림 방식과 상대 오차의 한계
 
@@ -436,7 +438,7 @@ print(np.finfo(float).eps)
 
 IEEE 754의 기본 방식은 최근접 반올림이며, 두 후보의 정확히 중간이면 마지막 비트가 0(짝수)인 쪽을 고르는 최근접 짝수 반올림이다. 그래서 배정밀도로 수를 표현할 때의 상대 오차는 $`u = \varepsilon/2 = 2^{-53} \approx 1.11 \times 10^{-16}`$ 이하이며, 이 $`u`$를 **단위 반올림(unit roundoff)** 이라고 한다. 식으로 쓰면 $`\text{fl}(x) = x(1 + \delta)`$, $`|\delta| \leq u`$이다. 5.4절에서 $`1 + 2^{-53}`$이 1이 되는 것은 정확히 중간인 값을 짝수 쪽으로 반올림한 결과이다.
 
-IEEE 754 표준은 사칙 연산의 결과가 정확한 결과를 같은 방식으로 반올림한 값이 되도록 요구한다 [3]. 따라서 결과가 오버플로나 언더플로 없이 정규화 수의 범위에 있으면 연산 $`\circ \in \lbrace +, -, \times, \div \rbrace`$에 대해 $`\text{fl}(x \circ y) = (x \circ y)(1 + \delta)`$, $`|\delta| \leq u`$이다. 연산 하나의 상대 오차는 이처럼 작지만, 6절에서 보듯 뺄셈 소거는 입력에 이미 들어 있던 작은 오차를 결과의 큰 상대 오차로 바꾸고, 많은 연산을 거치면 오차가 쌓인다.
+IEEE 754 표준은 사칙 연산의 결과가 정확한 결과를 같은 방식으로 반올림한 값이 되도록 요구한다 [5]. 따라서 결과가 오버플로나 언더플로 없이 정규화 수의 범위에 있으면 연산 $`\circ \in \lbrace +, -, \times, \div \rbrace`$에 대해 $`\text{fl}(x \circ y) = (x \circ y)(1 + \delta)`$, $`|\delta| \leq u`$이다. 연산 하나의 상대 오차는 이처럼 작지만, 6절에서 보듯 뺄셈 소거는 입력에 이미 들어 있던 작은 오차를 결과의 큰 상대 오차로 바꾸고, 많은 연산을 거치면 오차가 쌓인다.
 
 ---
 
@@ -1363,6 +1365,8 @@ h_vals, errors = step_size_analysis(f, df_true, 0.5)
 
 ## 참고 문헌
 
-1. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
-2. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
-3. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+1. J. B. Scarborough, *Numerical Mathematical Analysis*, 6th ed. Calcutta, India: Oxford & IBH, n.d. [Online]. Available: https://archive.org/details/in.ernet.dli.2015.125781
+2. SciPy Developers, "scipy.optimize.brentq," *SciPy Reference Guide*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html
+3. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
+4. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
+5. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
