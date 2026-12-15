@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 5
 
@@ -179,7 +179,7 @@ g = partial(func, duration=duration, deposit=deposit, target=target)
 
 이분법으로 정밀하게 구하면 이 예제의 근은 $`r \approx 0.042361`$(약 $`4.236\%`$)이다.
 
-> **참고:** **그래프 방법의 역할.** 그래프 방법은 대략적인 초기 추정값을 주지만 정밀하지 않다. 보통 더 체계적인 수치 방법의 출발점으로 쓰인다.
+> **참고:** **그래프 방법의 역할.** 그래프 방법은 대략적인 초기 추정값을 주지만 정밀하지 않다. 보통 더 체계적인 수치 방법의 출발점으로 쓰인다. 그래프는 부호가 바뀌는 구간, 근의 개수, 함수의 모양을 확인하는 데 쓰고, 근의 값은 5~9절의 구간법, 6장의 개방법, 또는 `scipy.optimize.brentq`와 `root_scalar` 같은 라이브러리 함수(6.4절)로 구한다.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-16
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 5
 
@@ -179,7 +179,7 @@ Plotting over progressively narrower intervals gives the following.
 
 Computed precisely with the bisection method, the root of this example is $`r \approx 0.042361`$ (about $`4.236\%`$).
 
-> **Note:** **Role of graphical methods.** Graphical methods provide a rough initial estimate but are imprecise. They are typically used as a starting point for more systematic numerical methods.
+> **Note:** **Role of graphical methods.** Graphical methods provide a rough initial estimate but are imprecise. They are typically used as a starting point for more systematic numerical methods. The plot serves to locate an interval with a sign change and to show the number of roots and the shape of the function, and the root itself is computed with the bracketing methods of Sections 5 to 9, the open methods of Chapter 6, or library routines such as `scipy.optimize.brentq` and `root_scalar` (Section 6.4).
 
 ---
 
