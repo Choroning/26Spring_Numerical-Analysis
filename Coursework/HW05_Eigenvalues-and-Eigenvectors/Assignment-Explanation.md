@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 13
 
@@ -39,8 +39,6 @@
   - [7.1 Approach](#71-approach)
   - [7.2 Code Written](#72-code-written)
   - [7.3 Results and Verification](#73-results-and-verification)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -292,70 +290,3 @@ The output matches the output of the distributed notebook. The results are check
 - **Time constants and stiffness ratio:** $`1/3.9899 = 0.2506`$ s and $`1/302.01 = 0.003311`$ s, and the ratio 75.7 between the two time constants shows a stiff system whose fast and slow modes have very different time scales.
 
 > **Note:** An eigenvector is free in its length and sign, so the values of the modal constants $`c_i`$ depend on how the eigenvectors are normalized. `np.linalg.eig` returns eigenvectors of 2-norm 1, and another normalization changes $`c_i`$ but leaves the products $`c_i \mathbf{v}_i`$ and the solution $`\mathbf{y}(t)`$ unchanged.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Computing eigenpairs | `np.linalg.eig` returns the eigenvalue array and the matrix whose columns are the eigenvectors, and the residuals and the trace and determinant identities verify the result. |
-| Power method | The component with the largest magnitude, with its sign, serves as the eigenvalue estimate and as the normalization divisor, and the error shrinks by about $`\vert\lambda_2/\lambda_1\vert`$ per iteration. |
-| Stopping criterion and actual error | When the error shrinks at rate $`r`$, the actual error is about $`r/(1-r)`$ times the change between successive estimates. |
-| Shifted power method | It LU-factors $`A - \sigma I`$ once and performs only substitution in each iteration, recovering the eigenvalue closest to $`\sigma`$ as $`\lambda = \sigma + 1/\mu`$. |
-| Shift and convergence rate | The convergence rate is the ratio of the distances from $`\sigma`$ to the closest and the second closest eigenvalues, so a shift closer to the target converges faster. |
-| Natural frequencies | From the generalized eigenvalue $`\lambda = \omega^2`$ one obtains $`\omega_n = \sqrt{\lambda}`$, $`f = \omega_n/(2\pi)`$, and $`T = 1/f`$. |
-| Modal constants and stability | The modal constants come from solving $`V\mathbf{c} = \mathbf{y}_0`$, and the system is asymptotically stable when all eigenvalues have negative real parts. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Signed eigenvalue estimate:** In Problem 2, what happens for a matrix with a negative dominant eigenvalue if the code uses `lam = np.max(np.abs(y))`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The estimate is always positive, so the negative eigenvalue can never be obtained. Moreover, the sign of $`\mathbf{y} = A\mathbf{x}`$ flips at every iteration while the division is always by a positive number, so $`\mathbf{x}`$ also alternates in sign and does not converge. Only division by the signed component `y[np.argmax(np.abs(y))]` keeps $`\mathbf{x}`$ fixed and lets the estimate converge to the negative eigenvalue.
-
-   </details>
-
-2. **Placement of the LU factorization:** In Problem 3, calling `lu_factor` inside the loop gives the same result. Why place it outside the loop anyway?
-
-   <details>
-   <summary>Answer</summary>
-
-   $`B = A - \sigma I`$ does not change during the iterations, so one factorization suffices. The factorization costs $`O(n^3)`$ and the substitution using it costs $`O(n^2)`$, so factoring once outside the loop costs only $`O(n^2)`$ per iteration, while factoring inside the loop costs $`O(n^3)`$ per iteration.
-
-   </details>
-
-3. **Choosing the shift:** For the matrix of Problem 3, how should the shift be chosen to find the middle eigenvalue 13.18 faster than with $`\sigma = 10`$? Compute the convergence rate for $`\sigma = 13`$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Place the shift closer to 13.18. With $`\sigma = 13`$, the distance to the closest eigenvalue 13.18 is 0.18 and the distance to the second closest, 6.09, is 6.91, so the convergence rate is $`0.18/6.91 \approx 0.026`$, far smaller than the 0.814 of $`\sigma = 10`$, and the method converges in a few iterations.
-
-   </details>
-
-4. **Computing the period:** For the second mode of Problem 4 with $`\omega^2 = 32.3636`$, compute the frequency and the period by hand.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`\omega = \sqrt{32.3636} = 5.6889`$ rad/s, $`f = 5.6889/(2\pi) = 0.9054`$ Hz, and $`T = 1/0.9054 = 1.1045`$ s.
-
-   </details>
-
-5. **Stability check:** If $`a_{22} = -301`$ in the matrix of Problem 5 is changed to $`+301`$, is the system stable?
-
-   <details>
-   <summary>Answer</summary>
-
-   The determinant becomes $`(-5)(301) - 3 \cdot 100 = -1805 < 0`$, so the product of the two eigenvalues is negative. One eigenvalue is therefore positive, and its mode grows exponentially, so the system is unstable.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4
 
@@ -38,8 +38,6 @@
   - [7.1 Approach](#71-approach)
   - [7.2 Code Written](#72-code-written)
   - [7.3 Results and Verification](#73-results-and-verification)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -301,69 +299,3 @@ The central-difference column equals the errors printed by `step_size_analysis` 
 - **Region dominated by truncation error:** The forward-difference error is close to $`|f''(0.5)| h / 2 = 0.875h`$ and shrinks by 10 when $`h`$ shrinks by 10 (slope 1), while the central-difference error equals $`|f'''(0.5)| h^2 / 6 = 0.35h^2`$ and shrinks by 100 (slope 2). The reference lines $`0.5h`$ and $`0.05h^2`$ in the plot are guides that show these slopes.
 - **Step size with the smallest error:** The central difference reaches its minimum at $`h = 10^{-6}`$, close to the value $`\varepsilon_{\text{mach}}^{1/3} \approx 6.06 \times 10^{-6}`$ given in the notebook. The forward difference reaches its minimum at $`h = 10^{-8}`$; because its truncation error is first order in $`h`$, the balance point moves down to around $`\varepsilon_{\text{mach}}^{1/2} \approx 1.49 \times 10^{-8}`$.
 - **Region dominated by roundoff error:** For smaller $`h`$ the roundoff error in the values of $`f`$ is divided by $`h`$, so the error grows again. For $`h \le 10^{-10}`$ the two methods show the same error values, and the truncation advantage of the central difference disappears.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Maclaurin partial sums | The partial sums build up as $`S_k = S_{k-1} + x^k / k!`$, and the true percent relative error of $`e^{0.5}`$ after six terms is about 0.0014%, within the bounds of the Taylor remainder. |
-| Stopping criterion | Each iteration adds a new term, and the loop stops at $`k = 6`$ when $`\varepsilon_a`$ falls below the Scarborough criterion $`\varepsilon_s = 0.005\%`$, at which point the partial sum contains seven terms. |
-| Catastrophic cancellation | When $`b^2 \gg 4ac`$, the small root from the standard formula subtracts two nearly equal numbers and its relative error grows, reaching 100% at $`b = 10^{10}`$ where it becomes 0. |
-| Stable root computation | Computing the cancellation-free large root first and then the small root from the relation $`x_2 = c/(a x_1)`$ preserves accuracy. |
-| Order of finite differences | The truncation error is $`O(h)`$ for the forward and backward differences and $`O(h^2)`$ for the central difference, which is the average of the forward and backward differences. |
-| Optimal step size | Shrinking the step size reduces the truncation error but increases the roundoff error, and the smallest error occurred at $`h = 10^{-6}`$ for the central difference and $`10^{-8}`$ for the forward difference. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Terms in the output:** In the output of Problem 2, how many terms does `Terms  : 6` mean were added?
-
-   <details>
-   <summary>Answer</summary>
-
-   Seven terms, from order 0 through order 6. The function starts from the order-0 term `sol = 1.0`, and the loop variable `k` is the order of the last term added, so stopping at `k = 6` means seven terms.
-
-   </details>
-
-2. **Positive b:** If $`b`$ had been positive in the cell of Problem 3, how should `x1_s` change to avoid cancellation?
-
-   <details>
-   <summary>Answer</summary>
-
-   If $`b > 0`$, then $`-b`$ is negative, so the cancellation-free root is $`(-b - \sqrt{b^2 - 4ac})/(2a)`$. Compute this root first and obtain the other root as $`c/(a x_1)`$. In general, the square root is added with the same sign as $`-b`$.
-
-   </details>
-
-3. **Central difference as an average:** Show with a formula why the central difference in Problem 4 equals the average of the forward and backward differences.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`\frac{1}{2}\left(\frac{f(x+h) - f(x)}{h} + \frac{f(x) - f(x-h)}{h}\right) = \frac{f(x+h) - f(x-h)}{2h}`$. The $`f(x)`$ terms cancel and the central difference formula remains.
-
-   </details>
-
-4. **Different optimal step sizes:** In Problem 5, explain why the step size with the smallest forward-difference error is smaller than that of the central difference.
-
-   <details>
-   <summary>Answer</summary>
-
-   Treating the total error as truncation plus roundoff, the forward difference behaves like $`Ch + \varepsilon/h`$ and the central difference like $`Ch^2 + \varepsilon/h`$. The first is minimized at $`h \sim \varepsilon^{1/2}`$ and the second at $`h \sim \varepsilon^{1/3}`$, and for $`\varepsilon \approx 2.2 \times 10^{-16}`$ the value $`\varepsilon^{1/2}`$ is smaller. The minima actually appeared at $`10^{-8}`$ and $`10^{-6}`$.
-
-   </details>
-
-5. **Bounds from the remainder:** In Problem 1, why must the truncation error of $`S_5`$ be larger than $`2.17 \times 10^{-5}`$ and smaller than $`3.58 \times 10^{-5}`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   The Taylor remainder is $`R_5 = e^{\xi} (0.5)^6 / 6!`$ $`(0 < \xi < 0.5)`$, and since $`1 < e^{\xi} < e^{0.5}`$, it lies between $`(0.5)^6 / 720 = 2.17 \times 10^{-5}`$ and $`e^{0.5} (0.5)^6 / 720 = 3.58 \times 10^{-5}`$. The actual error is $`2.34 \times 10^{-5}`$.
-
-   </details>

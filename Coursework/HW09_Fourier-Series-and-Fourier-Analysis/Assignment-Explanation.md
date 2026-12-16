@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 16
 
@@ -23,8 +23,6 @@
   - [3.2 Code Written](#32-code-written)
   - [3.3 Results and Verification](#33-results-and-verification)
   - [3.4 Results Used by Later Cells](#34-results-used-by-later-cells)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -136,59 +134,3 @@ Dominant frequency: 25.4 Hz  ->  1523 RPM
 The rotation component of the signal is 25 Hz, yet the result is 25.4 Hz. The frequency resolution is $`\Delta f = 500/512 = 0.977`$ Hz, so 25 Hz falls between the neighboring frequencies 24.41 Hz and 25.39 Hz. Repeating the computation gives powers of 0.250 and 0.557 at these two frequencies: the power of the 25 Hz component is split between the neighboring frequencies, and the larger one, 25.39 Hz, is selected.
 
 > **Note:** The noisy-signal cell of Section 5 of the notebook uses 64 samples on $`t \in [0, 2\pi)`$, so the unit of `freq` is cycles per unit time. The two peaks of the signal $`\cos(10t) + \sin(3t)`$ therefore appear in `fP` at $`3/(2\pi) = 0.477`$ and $`10/(2\pi) = 1.592`$. The values 3 and 10 mentioned by the axis label (cycles per 2pi) and the printed sentence are not these values but the DFT indices $`k`$.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| One-sided power spectrum | Only the frequencies and powers $`P_k = \vert Y_k \vert^2`$ for $`k = 1, \ldots, N/2`$ are kept, and the DC component and the mirrored half are excluded. |
-| Index alignment | `freq` starts at $`k = 1`$, so `fP = freq[:n2]`, while `Y` starts at $`k = 0`$, so `Pyy` comes from `Y[1:n2+1]`. |
-| Amplitude and power | A sinusoid of amplitude $`A`$ appears as $`A/2`$ in both $`Y_k`$ and $`Y_{N-k}`$, so its power under this definition is $`A^2/4`$. |
-| Frequency resolution | $`\Delta f = 1/(N \Delta t)`$, and when a signal frequency is not an integer multiple of this spacing its power is split between neighboring frequencies and the peak location shifts. |
-| Nyquist frequency | For even $`N`$ the last frequency of the one-sided spectrum is $`f_s/2`$, and components above it cannot be distinguished by the sampling. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Number of entries:** In Example 16.3 ($`N = 8`$, $`\Delta t = 0.02`$ s), how many entries does `fP` have, and what are their frequencies in Hz?
-
-   <details>
-   <summary>Answer</summary>
-
-   There are $`n_2 = 8 // 2 = 4`$ entries, the multiples of $`\Delta f = 1/0.16 = 6.25`$ Hz: 6.25, 12.5, 18.75, and 25 Hz. The 25 Hz entry is the Nyquist frequency.
-
-   </details>
-
-2. **Off-by-one index:** How would the output of Example 16.3 change if `fP = freq[1:n2+1]` were written by mistake?
-
-   <details>
-   <summary>Answer</summary>
-
-   The frequencies would shift by one position to 12.5, 18.75, 25, and 31.25 Hz, so the two peaks actually at 12.5 Hz and 18.75 Hz would be printed as if they were at 18.75 Hz and 25 Hz. The power values stay the same, and only the frequency labels are off by $`\Delta f`$.
-
-   </details>
-
-3. **Power of 0.25:** The two components of Example 16.3 have amplitude 1, so why is the power 0.25 rather than 1?
-
-   <details>
-   <summary>Answer</summary>
-
-   A real sinusoid splits equally between the positive and negative frequencies, so in the normalized DFT both $`Y_k`$ and the mirror $`Y_{N-k}`$ have magnitude $`A/2 = 0.5`$. The notebook defines the one-sided power as $`|Y_k|^2`$ without doubling, which gives $`0.5^2 = 0.25`$.
-
-   </details>
-
-4. **25.4 Hz:** In the vibration analysis the rotation frequency is 25 Hz, yet the result is 25.4 Hz. Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   With $`N = 512`$ and $`f_s = 500`$ Hz, the frequency resolution is $`500/512 = 0.977`$ Hz, and the frequencies of the spectrum are its integer multiples. 25 Hz falls between 24.41 Hz and 25.39 Hz, its power is split between these two frequencies, and the one with the larger power, 25.39 Hz, is printed.
-
-   </details>

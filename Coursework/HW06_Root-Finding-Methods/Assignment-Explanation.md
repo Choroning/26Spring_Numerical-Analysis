@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 5, 6
 
@@ -38,8 +38,6 @@
   - [7.1 Approach](#71-approach)
   - [7.2 Code Written](#72-code-written)
   - [7.3 Results and Verification](#73-results-and-verification)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -269,69 +267,3 @@ scipy brentq          142.73763311     0.000e+00     3.311e-05       9  Hybrid
 ```
 
 The iteration counts, 28 for bisection, 34 for false position, 4 for Newton-Raphson, and 7 for the secant method, follow the order of the convergence orders. The Error column of about $`3.3 \times 10^{-5}`$ is the rounding error of the reference `m_true` seen in Section 5.3, and the open methods agree on the root itself to eight decimal places.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Incremental search | A subinterval whose end values have a negative product is recorded as a bracket, and two close roots are missed when they fall into one subinterval, so the number of brackets found is not monotone in the spacing. |
-| Bisection | The bracket is halved at the midpoint, the error after $`n`$ iterations is at most $`(x_u - x_l)/2^n`$, and the bungee jumper problem stopped after 31 iterations at a relative error of $`10^{-9}`$. |
-| False position | It uses the x-intercept of the line through the two endpoints, and when the curve is concave one endpoint stays fixed, which can make it slower than bisection. |
-| Newton-Raphson | It updates with the tangent intercept $`x_i - f(x_i)/f'(x_i)`$ and shows quadratic convergence, with the error shrinking as $`e_{i+1} \approx C e_i^2`$. |
-| Secant method | It replaces the derivative with the slope of the secant through the two previous points, needs no bracket, and converges superlinearly with order about 1.618. |
-| Reference value for the error | An error measured against a rounded true value cannot fall below the rounding error of that reference, so the accuracy of the reference must be checked when judging convergence. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Missed roots:** In Problem 1, why did $`n_s = 50`$ find fewer brackets than $`n_s = 20`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   When two close roots fall into one subinterval, the function values at its two ends have the same sign and both roots are missed. Which pairs of roots fall into one subinterval depends on where the grid points lie, so more pairs can be grouped together at $`n_s = 50`$ even though its spacing is smaller.
-
-   </details>
-
-2. **Bisection iterations:** For the bracket $`[50, 250]`$ of Problem 2, how many iterations guarantee an absolute error of $`10^{-6}`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   From $`200/2^n \le 10^{-6}`$, $`n \ge \log_2(2 \times 10^8) = 27.6`$, so 28 iterations. The following cell of the notebook also prints 28.
-
-   </details>
-
-3. **One-sidedness:** In Problem 3, if $`f`$ were an increasing convex function, which endpoint would stay fixed in false position?
-
-   <details>
-   <summary>Answer</summary>
-
-   If $`f`$ is convex, the line connecting the endpoints lies above the curve, so the x-intercept always falls to the left of the root. Then only `xl` changes, and the right end `xu` stays fixed.
-
-   </details>
-
-4. **Checking quadratic convergence:** In Problem 4, given $`e_2 = 8.3 \times 10^{-4}`$, predict $`e_3`$ with the quadratic convergence coefficient 0.181 and compare it with the actual value.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`e_3 \approx 0.181 \times (8.3 \times 10^{-4})^2 = 1.25 \times 10^{-7}`$. This agrees with the actual error $`|0.567143165035 - 0.567143290410| = 1.25 \times 10^{-7}`$.
-
-   </details>
-
-5. **Secant method and false position:** The update formulas of the two methods have the same form. Why does the secant method converge faster?
-
-   <details>
-   <summary>Answer</summary>
-
-   False position chooses endpoints by the sign test so that the root stays bracketed, which can leave an old endpoint fixed. The secant method always uses the two most recent points, so the secant quickly approaches the tangent near the root and the method converges superlinearly. In exchange, there is no guarantee that the root stays bracketed, and the method can diverge.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 10, 11
 
@@ -43,8 +43,6 @@
   - [8.1 Approach](#81-approach)
   - [8.2 Code Written](#82-code-written)
   - [8.3 Results and Verification](#83-results-and-verification)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -354,70 +352,3 @@ The remedies can be summarized as follows.
 - **Scaling:** Multiplying the third equation by $`10^8`$ to balance its size reduces the condition number to the block's value of about $`2 \times 10^6`$. This removes only the part that comes from the size difference with the third degree of freedom, and the ill-conditioning of the block itself remains.
 
 > **Note:** Of the condition number $`2 \times 10^8`$, a factor of 100 comes from the small stiffness 0.01 of the unconnected third degree of freedom. The solution $`x_3 = 0.1`$ of the third degree of freedom comes from an independent scalar equation and is accurate; what is actually unreliable is, as the notebook's diagnosis says, the first two degrees of freedom, and in particular their difference $`x_1 - x_2`$.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Doolittle's algorithm | Each step computes the row of $`U`$ first and the column of $`L`$ second, and the sums in the formulas are computed as inner products of entries already found. |
-| Comparison with pivoting | If each pivot is already the largest in its column, partial pivoting swaps no rows, so Doolittle's factorization without pivoting and SciPy's factorization coincide. |
-| Forward and backward substitution | $`L\mathbf{d} = P^T\mathbf{b}`$ is solved from the top and $`U\mathbf{x} = \mathbf{d}`$ from the bottom, and a triangular matrix whose diagonal entries are not 1 must be divided by them. |
-| Multiple right-hand sides | One factorization with `lu_factor` is followed by an $`O(n^2)`$ `lu_solve` for each right-hand side, and because the system is linear the solutions satisfy the principle of superposition. |
-| Solving with the Cholesky factorization | With $`A = LL^T`$ two triangular systems are solved, but the diagonal entries of the Cholesky factor are not 1, so forward substitution that assumes a unit diagonal gives a wrong solution. |
-| Matrix inverse via LU | After one factorization, each column of the identity matrix is solved as a right-hand side to give a column of the inverse, and when solving a system it is better not to form the inverse. |
-| Condition number diagnosis | If $`\kappa(A) \approx 10^k`$, about $`k`$ digits are lost, and two nearly identical rows leave the difference of two unknowns almost undetermined. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Empty slices:** In Problem 1, what value does `L[k, :k] @ U[:k, j]` take when $`k = 0`$, and why does it agree with the formula?
-
-   <details>
-   <summary>Answer</summary>
-
-   Both slices become arrays of length 0, and their inner product is 0. The sum $`\sum_{m=0}^{-1}`$ in the formula is also an empty sum equal to 0, so $`u_{0j} = a_{0j}`$ and the two agree.
-
-   </details>
-
-2. **Transpose of P:** Why does `lu_solve` in Problem 2 replace the right-hand side with `P.T @ b` rather than `P @ b`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `sc.linalg.lu` returns a $`P`$ that satisfies $`A = PLU`$. Then $`LU\mathbf{x} = P^{-1}\mathbf{b}`$, and a permutation matrix is orthogonal, so $`P^{-1} = P^T`$ and the right-hand side is $`P^T\mathbf{b}`$.
-
-   </details>
-
-3. **Error in the Cholesky solve:** Explain the cause of the wrong result in Problem 4 and how to fix it.
-
-   <details>
-   <summary>Answer</summary>
-
-   `forward_sub` assumes a unit lower triangular matrix and does not divide by the diagonal entries, but the diagonal entries of the Cholesky factor $`L`$ are $`141.42, 122.47, 115.47, 50`$. Dividing by `L[i, i]` in forward substitution or using `sc.linalg.solve_triangular(L, b, lower=True)` gives the correct displacements $`[150, 300, 450, 550]`$ mm.
-
-   </details>
-
-4. **Where to factor:** In Problem 5, how would the result and the cost change if `sc.linalg.lu_factor(A)` were placed inside the loop?
-
-   <details>
-   <summary>Answer</summary>
-
-   The result would be the same, but the $`O(n^3)`$ factorization would be repeated for every column, so the total cost would grow from $`O(n^3) + nO(n^2)`$ to $`nO(n^3) = O(n^4)`$.
-
-   </details>
-
-5. **Composition of the condition number:** The condition number $`2 \times 10^8`$ in Problem 6 is the ratio of which two values, and why does scaling the third equation reduce it to $`2 \times 10^6`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   The 2-norm condition number of a symmetric matrix is the ratio of the largest to the smallest absolute eigenvalue, here the block's $`2 \times 10^6 - 1`$ to the third degree of freedom's $`0.01`$. Multiplying the third equation by $`10^8`$ makes that eigenvalue $`10^6`$, so the smallest eigenvalue becomes the block's 1 and the condition number becomes about $`2 \times 10^6`$.
-
-   </details>

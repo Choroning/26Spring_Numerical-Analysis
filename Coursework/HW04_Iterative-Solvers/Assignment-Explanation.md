@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 12
 
@@ -43,8 +43,6 @@
   - [8.1 Approach](#81-approach)
   - [8.2 Code Written](#82-code-written)
   - [8.3 Results and Verification](#83-results-and-verification)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -344,80 +342,3 @@ For this model problem the spectral radius of the Jacobi iteration matrix is $`\
 - **Growth with grid size:** $`\rho(T_{GS}) = \cos^2(\pi h)`$ approaches 1 as $`0.921, 0.978, 0.990, 0.996`$ for $`n = 10, 20, 30, 50`$, so the Gauss-Seidel iteration count grows quickly from 157 to 2553.
 - **Fixed weighting factor:** The optimum $`2/(1 + \sin(\pi h))`$ is $`1.560, 1.741, 1.816, 1.884`$ for the same $`n`$. The fixed $`\omega = 1.7`$ is closest to the optimum for $`n = 20`$, where the speedup is largest at 5.6 times.
 - **Difference between the GS and SOR results:** Both methods stop when a single update becomes smaller than $`10^{-6}`$, but when convergence is slow the remaining error is much larger than the update. The error is roughly $`\rho/(1-\rho)`$ times the update, about 97 times for $`\rho(T_{GS}) \approx 0.990`$. Compared with a solution computed to a very small tolerance, the error of the Gauss-Seidel result is $`9.6 \times 10^{-5}`$ and that of the SOR ($`\omega = 1.7`$) result is $`1.4 \times 10^{-5}`$, so the printed difference of $`8.22 \times 10^{-5}`$ is mostly the error remaining on the Gauss-Seidel side.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Matrix splitting | `np.tril(A, -1)` and `np.triu(A, 1)` give the strictly lower and strictly upper triangular parts, and the $`L`$ and $`U`$ of $`A = D + L + U`$ are different objects from the factors of the LU factorization. |
-| Jacobi iteration | One iteration divides $`(\mathbf{b} - (L+U)\mathbf{x})`$ componentwise by the diagonal entries, and because every component uses old values the result goes into a new array. |
-| Gauss-Seidel method | In-place updates make the components for $`j < i`$ use the new values of this iteration, and using `x_old[:i]` turns it into Jacobi iteration. |
-| Convergence test | The relative approximate error is computed as a percentage and the loop stops when it falls below the tolerance, and the first iteration always gives 100% because the previous iterate is the zero vector. |
-| Spectral radius and iteration count | The number of iterations needed is roughly proportional to $`1/(-\log\rho(T))`$, and for a tridiagonal matrix $`\rho(T_{GS}) = \rho(T_J)^2`$, so Gauss-Seidel converges in about half as many iterations. |
-| Diagonal dominance check | For each row the margin is the absolute diagonal entry minus the sum of the absolute off-diagonal entries, and strict diagonal dominance is only a sufficient condition for convergence. |
-| Successive over-relaxation (SOR) | The Gauss-Seidel value and the old value are blended as $`(1-\omega)x^{(k)} + \omega\tilde{x}`$, $`\omega = 1`$ is the Gauss-Seidel method, and the optimal $`\omega`$ is $`2/(1 + \sqrt{1 - \rho(T_J)^2})`$. |
-| Grid SOR | An in-place sweep over the grid performs SOR without a matrix, and the finer the grid, the closer $`\rho(T_{GS})`$ gets to 1, so the optimal $`\omega`$ and the advantage of SOR both grow. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Two kinds of L and U:** How does the $`L`$ of the matrix splitting $`A = D + L + U`$ differ from the $`L`$ of the LU factorization $`A = LU`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   The $`L`$ of the matrix splitting copies the entries of $`A`$ below the diagonal and has zeros on the diagonal. The $`L`$ of the LU factorization is a unit lower triangular matrix made of elimination factors, with 1s on the diagonal, and in general its entries are not those of $`A`$.
-
-   </details>
-
-2. **Meaning of the division:** In `(b - R @ x) / d` of Problem 2, what matrix operation does `/ d` correspond to?
-
-   <details>
-   <summary>Answer</summary>
-
-   `d` is the vector of diagonal entries and `/` is componentwise division, so it is the same as multiplying the vector by $`D^{-1}`$. The inverse of a diagonal matrix is the diagonal matrix of the reciprocals of its diagonal entries.
-
-   </details>
-
-3. **x and x_old:** In Problem 3, does the result change if the right part of `sigma` is replaced with `A[i, i+1:] @ x_old[i+1:]`? What if the left part is replaced with `x_old[:i]`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The right part does not change the result, because when component $`i`$ is computed, `x[i+1:]` has not yet been updated and equals `x_old[i+1:]`. Replacing the left part with `x_old[:i]` stops using the new values of this iteration, which turns the method into Jacobi iteration.
-
-   </details>
-
-4. **Ratio of iteration counts:** For the heat network, Jacobi iteration took 23 iterations and the Gauss-Seidel method 13. Explain this ratio with the spectral radius.
-
-   <details>
-   <summary>Answer</summary>
-
-   The number of iterations is roughly proportional to $`1/(-\log\rho)`$. For this tridiagonal matrix $`\rho(T_J) = 0.3536`$ and $`\rho(T_{GS}) = 0.125 = \rho(T_J)^2`$, so $`\log\rho(T_{GS}) = 2\log\rho(T_J)`$ and Gauss-Seidel needs about half as many iterations. The ratio $`13/23 \approx 0.57`$ agrees with this.
-
-   </details>
-
-5. **Effect of the weighting factor:** On the heat network $`\omega = 1.7`$ was slower than Gauss-Seidel (67 iterations against 13), but on the 2D grid it was much faster (243 iterations against 1267). Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   The optimal $`\omega`$ is $`2/(1 + \sqrt{1 - \rho(T_J)^2})`$ and depends on $`\rho(T_J)`$. The heat network has a small $`\rho(T_J) = 0.354`$, so its optimum is 1.033 and 1.7 is far too large. The grid with $`n = 30`$ has $`\rho(T_J) = \cos(\pi/31) \approx 0.995`$, close to 1, so its optimum is about 1.816, and 1.7, being close to it, reduces the iterations greatly.
-
-   </details>
-
-6. **Tolerance and actual error:** In Problem 6 both methods stopped when the update became smaller than $`10^{-6}`$, so why do their results differ by $`8.22 \times 10^{-5}`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   A small update does not mean that convergence is complete. The error remains at roughly $`\rho/(1-\rho)`$ times the update, about 97 times for the Gauss-Seidel value $`\rho \approx 0.990`$. In fact the error of the Gauss-Seidel result is $`9.6 \times 10^{-5}`$, which accounts for most of the printed difference.
-
-   </details>

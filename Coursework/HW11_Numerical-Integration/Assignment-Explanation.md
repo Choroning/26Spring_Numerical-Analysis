@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 19, 20
 
@@ -24,8 +24,6 @@
   - [3.2 Code Written](#32-code-written)
   - [3.3 Results and Verification](#33-results-and-verification)
   - [3.4 Results Used by Later Cells](#34-results-used-by-later-cells)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -153,68 +151,3 @@ Error                  = 2.89e-15
 - **Third column:** From `R[2,2]` on, the exact value 1.6405333333 appears. As the note in Section 3.3 shows, the trapezoidal error of this function has only an $`h^2`$ term and an $`h^4`$ term, so two extrapolations remove both.
 
 The function also serves as the reference method in the convergence plot of Section 2 of the notebook, the comparison with Simpson's rules in Section 3, the comparison with Gauss-Legendre quadrature in Section 5, and the heat-flux, arc-length, and thrust-integral applications of Section 8.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Composite trapezoidal rule | Applying the trapezoidal rule to $`n`$ sub-intervals and adding gives $`\frac{h}{2}(f_0 + 2\sum_{i=1}^{n-1} f_i + f_n)`$, in which interior nodes are added twice and the end nodes once. |
-| Array implementation | The ends are `y[0]` and `y[-1]`, the interior sum is `np.sum(y[1:-1])`, and for $`n = 1`$ the interior sum is 0, so the single-segment formula results. |
-| Order of convergence | The error ratio approaches 4 when $`n`$ doubles, so the error is proportional to $`h^2`$, and the log-log slope for the benchmark function was $`-1.98`$. |
-| Error estimate | Substituting $`\overline{f''} = -60`$ into $`E_a \approx -\frac{b-a}{12}\overline{f''}h^2`$ gives $`4h^2`$, which approaches the actual error as $`n`$ grows. |
-| Romberg integration | The first column of the Romberg table holds composite trapezoidal values, the once-extrapolated column holds composite Simpson's 1/3 values, and for the benchmark function the twice-extrapolated values are exact. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Coefficient of interior nodes:** Why are the function values at interior nodes multiplied by 2 in the composite trapezoidal rule?
-
-   <details>
-   <summary>Answer</summary>
-
-   An interior node $`x_i`$ $`(1 \le i \le n-1)`$ is the right end of the left sub-interval $`[x_{i-1}, x_i]`$ and the left end of the right sub-interval $`[x_i, x_{i+1}]`$, so it is used once by each of the two trapezoids. Each end node belongs to only one sub-interval and is added once.
-
-   </details>
-
-2. **One sub-interval:** In the code written, what happens for $`n = 1`$, and what does the result equal?
-
-   <details>
-   <summary>Answer</summary>
-
-   `x` holds the two points of $`[a, b]`$ and `y[1:-1]` is an empty array, so `np.sum(y[1:-1])` is 0. Hence $`I = \frac{h}{2}(f(a) + f(b))`$ with $`h = b - a`$, which is the single-segment trapezoidal rule. For the benchmark function it is 0.1728.
-
-   </details>
-
-3. **Error ratio:** If the error is proportional to $`h^2`$, by what factor does it shrink when $`n`$ doubles? Why was the ratio only 2.57 when $`n`$ went from 1 to 2 in Table 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   Halving $`h`$ shrinks the error to $`(1/2)^2 = 1/4`$, so the ratio is 4. When $`n`$ is small and $`h`$ is large, the $`h^4`$ term of the error expansion carries more weight, so the ratio deviates from the prediction of the leading $`h^2`$ term alone. For the benchmark function the $`h^4`$ term has the opposite sign, so the ratio is below 4.
-
-   </details>
-
-4. **Error estimate:** The error estimate $`E_a \approx -\frac{b-a}{12}\overline{f''}h^2`$ gives 2.56 at $`n = 1`$, while the actual error is 1.468. Why does the estimate become more accurate as $`n`$ grows?
-
-   <details>
-   <summary>Answer</summary>
-
-   The estimate keeps only the leading $`h^2`$ term of the error expansion. When $`h`$ is large the neglected $`h^4`$ term ($`-\frac{8}{3}h^4 \approx -1.09`$) is large, but as $`h`$ shrinks this term decreases much faster than the $`h^2`$ term, so the estimate approaches the actual error.
-
-   </details>
-
-5. **First column of the Romberg table:** Write the first extrapolation `R[1,1]` of Romberg integration in terms of the trapezoidal values `R[0,0]` and `R[1,0]`, and compute its value for the benchmark function.
-
-   <details>
-   <summary>Answer</summary>
-
-   `R[1,1]` $`= (4R_{1,0} - R_{0,0})/3 = (4 \times 1.0688 - 0.1728)/3 = 1.3674667`$. This value equals the composite Simpson's 1/3 value for two sub-intervals.
-
-   </details>

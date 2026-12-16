@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4, 21
 
@@ -24,8 +24,6 @@
   - [3.2 Code Written](#32-code-written)
   - [3.3 Results and Verification](#33-results-and-verification)
   - [3.4 Results Used by Later Cells](#34-results-used-by-later-cells)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -156,68 +154,3 @@ $$
 $$
 
 The function is also used in the convergence plot of Section 2.1 of the notebook, the estimate of $`f'(1.5)`$ in Exercise 2.1, the comparison of higher-order formulas in Section 3, and the step-size analysis and comparison with the complex-step method in Section 5. The cells of Section 5 print the optimal step size of the central difference as $`2.24 \times 10^{-6}`$ and show a central-difference error of $`2.78 \times 10^{-10}`$ at $`h = 10^{-5}`$.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Central difference formula | Subtracting the Taylor expansions of $`f(x+h)`$ and $`f(x-h)`$ cancels the even-order terms and gives $`f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}`$, whose denominator is the distance $`2h`$ between the two points. |
-| Relation to forward and backward differences | The central difference is the average of the forward and backward differences, and averaging cancels the odd-order error terms of opposite sign. |
-| Order of convergence | Halving the step size shrinks the central-difference error by about 4 and the forward and backward errors by about 2, and the measured orders were 2.00 and 1.00. |
-| Error for the benchmark function | For the quintic benchmark function, the central-difference error at $`x_0 = 0.5`$ is exactly $`2.85h^2 + 0.1h^4`$. |
-| Richardson extrapolation | $`\frac{4D(h/2) - D(h)}{3}`$ removes the $`h^2`$ term so that the error becomes $`O(h^4)`$, and it equals the five-point central difference with step size $`h/2`$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Size of the denominator:** Why is the denominator of the central difference formula $`2h`$ rather than $`h`$, and what happens if one divides by $`h`$?
-
-   <details>
-   <summary>Answer</summary>
-
-   The two points $`x - h`$ and $`x + h`$ are a distance $`2h`$ apart. Dividing by $`h`$ gives about $`2f'(x)`$, twice the slope. For the benchmark function with $`h = 0.5`$, the result would be 7.8 instead of 3.9.
-
-   </details>
-
-2. **Average and central difference:** Show with a formula that the average of the forward and backward differences equals the central difference, and explain how this relates to the order of the error.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`\frac{1}{2}\left(\frac{f(x+h) - f(x)}{h} + \frac{f(x) - f(x-h)}{h}\right) = \frac{f(x+h) - f(x-h)}{2h}`$. The error of the forward difference is $`\frac{f''}{2}h + \cdots`$ and that of the backward difference is $`-\frac{f''}{2}h + \cdots`$, so their first-order terms have opposite signs, and averaging removes the $`O(h)`$ term and leaves the $`O(h^2)`$ term.
-
-   </details>
-
-3. **Error ratio:** In Table 2, why is the error ratio of the central difference 4.03 rather than exactly 4 when $`h`$ goes from 0.5 to 0.25?
-
-   <details>
-   <summary>Answer</summary>
-
-   The error is $`2.85h^2 + 0.1h^4`$, which includes an $`h^4`$ term. Halving $`h`$ shrinks the $`h^4`$ term by a factor of 16, faster than the $`h^2`$ term, so the ratio is slightly above 4. As $`h`$ shrinks, this term carries less weight and the ratio approaches 4.
-
-   </details>
-
-4. **Sign of the error:** In Table 2, explain why the central estimate exceeds the true value for every $`h`$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The central-difference error is $`\frac{f'''(x_0)}{6}h^2 + \frac{f^{(5)}}{120}h^4`$, and both $`f'''(0.5) = 17.1`$ and $`f^{(5)} = 12`$ are positive, so the error is always positive.
-
-   </details>
-
-5. **Error of Richardson extrapolation:** If the central-difference error is $`c_2 h^2 + c_4 h^4`$, find the error of $`\frac{4D(h/2) - D(h)}{3}`$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`\frac{4(c_2 h^2/4 + c_4 h^4/16) - (c_2 h^2 + c_4 h^4)}{3} = \frac{c_4 h^4/4 - c_4 h^4}{3} = -\frac{c_4}{4}h^4`$. For the benchmark function $`c_4 = 0.1`$, so the error is $`-0.025h^4`$.
-
-   </details>

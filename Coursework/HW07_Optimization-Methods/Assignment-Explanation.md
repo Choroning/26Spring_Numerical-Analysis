@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-17
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 7
 
@@ -33,8 +33,6 @@
 - [6. Additional Exercises in the Notebook](#6-additional-exercises-in-the-notebook)
   - [6.1 Exercise A: Local Minimum](#61-exercise-a-local-minimum)
   - [6.2 Exercise B: Steepest Descent with a Fixed Step Size](#62-exercise-b-steepest-descent-with-a-fixed-step-size)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -233,69 +231,3 @@ $`f`$ is quadratic with the Hessian $`H = \begin{bmatrix} 4 & 2 \\ 2 & 2 \end{bm
 *Table 2. Error reduction ratio for each fixed step size*
 
 A fixed step size converges only when $`\alpha < 2/\lambda_{\max} = 0.382`$. Too small a step is slow and too large a step diverges, which is why a line search that chooses the step size at each iteration, such as backtracking, is needed.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Golden-section search | Only one new interior point is computed in the updated bracket, and because $`r = \varphi - 1`$ satisfies $`r^2 = 1 - r`$, an old interior point becomes a new one as it is, so the function is evaluated once per iteration. |
-| Accuracy limit of a minimum | Near a minimum, differences of function values are proportional to the square of the distance, so methods that compare function values can locate the minimum only to about $`\sqrt{\varepsilon_{\text{mach}}}`$. |
-| Parabolic interpolation | It jumps to the vertex $`x_2 - \frac{1}{2}\text{num}/\text{den}`$ of the parabola through three points, and because it uses curvature, it stopped after 9 iterations in the example instead of the 49 of golden-section search. |
-| Steepest descent | It updates with $`\mathbf{x} - \alpha\mathbf{g}`$ using the $`\alpha`$ chosen by backtracking, and when the improvement in the function value falls below the roundoff, the line search fails and the loop runs to the maximum iteration count. |
-| Local minimum | A bracketing search finds only the minimum inside the given interval, so on $`[5, 8]`$ it finds the local minimum $`f(7.0689) = 3.582`$, larger than the global minimum. |
-| Fixed step size | For a quadratic, the error reduction ratio is $`\max_i \vert 1 - \alpha\lambda_i \vert`$, and the method converges only when $`\alpha < 2/\lambda_{\max}`$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Order of updates:** In the branch of Problem 1 with $`f(x_1) < f(x_2)`$, what happens if `x1 = xl + (phi - 1) * (xu - xl)` is computed before `xl = x2`?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is computed in the old bracket $`[x_l, x_u]`$, so the new `x1` becomes the old $`x_1`$, which is also the new `x2`, and the two interior points coincide. The comparison in the next iteration then loses its meaning and the ratio between the bracket and the interior points breaks, so neither the reuse property nor the convergence rate 0.618 holds.
-
-   </details>
-
-2. **Property of the golden ratio:** Verify with $`\varphi = (1 + \sqrt{5})/2`$ that $`r = \varphi - 1`$ satisfies $`r^2 = 1 - r`$.
-
-   <details>
-   <summary>Answer</summary>
-
-   $`r = (\sqrt{5} - 1)/2`$, so $`r^2 = (6 - 2\sqrt{5})/4 = (3 - \sqrt{5})/2`$, and $`1 - r = (2 - \sqrt{5} + 1)/2 = (3 - \sqrt{5})/2`$. The two values are equal.
-
-   </details>
-
-3. **Risk of parabolic interpolation:** What problem arises in parabolic interpolation when the three points are nearly collinear?
-
-   <details>
-   <summary>Answer</summary>
-
-   The denominator `den` approaches 0, so the vertex jumps very far away or cannot be computed. A parabola that is nearly a straight line has almost no curvature, so its vertex is not well defined. The notebook's function stops iterating when `abs(den) < 1e-30`.
-
-   </details>
-
-4. **An iteration that does not stop:** If the tolerance in Problem 3 had been `tol=1e-6`, around which iteration would the loop end?
-
-   <details>
-   <summary>Answer</summary>
-
-   The gradient norm was $`3.1 \times 10^{-5}`$ at iteration 30 and shrank by about 0.7 per iteration, so it falls below $`10^{-6}`$ around iteration 40. This is before iteration 50, where the roundoff limit is reached, so the loop stops normally instead of running to the maximum. Running it indeed stops at iteration 40.
-
-   </details>
-
-5. **Upper limit of a fixed step size:** For the function of Exercise B, does $`\alpha = 0.3`$ converge?
-
-   <details>
-   <summary>Answer</summary>
-
-   $`|1 - 0.3 \times 0.764| = 0.771`$ and $`|1 - 0.3 \times 5.236| = 0.571`$, so the reduction ratio is 0.771, smaller than 1, and the method converges. This is because 0.3 is below the limit $`2/\lambda_{\max} = 0.382`$.
-
-   </details>
