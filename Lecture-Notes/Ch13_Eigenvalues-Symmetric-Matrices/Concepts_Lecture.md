@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 13
 
@@ -45,10 +45,6 @@
   - [6.2 Proposed Periodic Solution](#62-proposed-periodic-solution)
   - [6.3 Characteristic Equation for 2nd-Order Systems](#63-characteristic-equation-for-2nd-order-systems)
 - [7. Example 13.3: Behavior of a Coupled System](#7-example-133-behavior-of-a-coupled-system)
-  - [7.1 Eigenvalue Computation](#71-eigenvalue-computation)
-  - [7.2 Eigenvector Computation](#72-eigenvector-computation)
-  - [7.3 Frequencies and General Solution](#73-frequencies-and-general-solution)
-  - [7.4 Applying Initial Conditions](#74-applying-initial-conditions)
 - [8. Physical Settings: Mass-Spring Systems](#8-physical-settings-mass-spring-systems)
   - [8.1 Two-Mass, Three-Spring System](#81-two-mass-three-spring-system)
   - [8.2 Eigenvalue Formula for the Mass-Spring System](#82-eigenvalue-formula-for-the-mass-spring-system)
@@ -642,125 +638,27 @@ Equivalently, in terms of $`\omega^2 = -\lambda`$:
 
 ## 7. Example 13.3: Behavior of a Coupled System
 
-### 7.1 Eigenvalue Computation
-
-Given:
+Find the behavior of the following coupled system.
 
 ```math
-\frac{d^2 y_1}{dt^2} = -5y_1 + 2y_2, \qquad \frac{d^2 y_2}{dt^2} = 2y_1 - 2y_2
+\frac{d^2 y_1}{dt^2} = -5y_1 + 2y_2, \qquad \frac{d^2 y_2}{dt^2} = 2y_1 - 2y_2, \qquad A = \begin{bmatrix} -5 & 2 \\ 2 & -2 \end{bmatrix}
 ```
 
-Matrix form:
+Following the procedure of Section 2.3, the characteristic equation $`(5 + \lambda)(2 + \lambda) - 4 = \lambda^2 + 7\lambda + 6 = (\lambda + 6)(\lambda + 1) = 0`$ gives the eigenvalues $`\lambda_1 = -1`$ and $`\lambda_2 = -6`$. The equation $`(A - \lambda I)\{x\} = \{0\}`$ becomes $`2x_1 - x_2 = 0`$ for $`\lambda_1 = -1`$ and $`x_1 + 2x_2 = 0`$ for $`\lambda_2 = -6`$, so the eigenvectors are $`\{x\}_1 = \{1,\ 2\}^T`$ and $`\{x\}_2 = \{2,\ -1\}^T`$. From $`\omega^2 = -\lambda`$ of Section 6.2, the angular frequencies are $`\omega_1 = 1`$ and $`\omega_2 = \sqrt{6}`$.
 
-```math
-\frac{d^2}{dt^2}\begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix} = \underbrace{\begin{bmatrix} -5 & 2 \\ 2 & -2 \end{bmatrix}}_{A}\begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix}
-```
-
-Characteristic equation:
-
-```math
-\begin{vmatrix} -5 - \lambda & 2 \\ 2 & -2 - \lambda \end{vmatrix} = (5 + \lambda)(2 + \lambda) - 4 = \lambda^2 + 7\lambda + 6 = (\lambda + 6)(\lambda + 1) = 0
-```
-
-```math
-\therefore \lambda_1 = -1, \quad \lambda_2 = -6
-```
-
-### 7.2 Eigenvector Computation
-
-**For $`\lambda_1 = -1`$:**
-
-```math
-\begin{bmatrix} -5 + 1 & 2 \\ 2 & -2 + 1 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix} \quad \Rightarrow \quad -4x_1 + 2x_2 = 0 \quad \Rightarrow \quad 2x_1 - x_2 = 0
-```
-
-Take $`x_1 = 1`$, $`x_2 = 2`$; the eigenvector is:
-
-```math
-\{x\}_1 = \begin{Bmatrix} 1 \\ 2 \end{Bmatrix}
-```
-
-**For $`\lambda_2 = -6`$:**
-
-```math
-\begin{bmatrix} -5 + 6 & 2 \\ 2 & -2 + 6 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix} \quad \Rightarrow \quad x_1 + 2x_2 = 0
-```
-
-Take $`x_2 = -1`$, $`x_1 = 2`$; the eigenvector is:
-
-```math
-\{x\}_2 = \begin{Bmatrix} 2 \\ -1 \end{Bmatrix}
-```
-
-### 7.3 Frequencies and General Solution
-
-From the eigenvalues, $`\omega^2 = -\lambda`$:
-
-```math
-\omega_1^2 = 1 \quad \Rightarrow \quad \omega_1 = \pm 1
-```
-
-```math
-\omega_2^2 = 6 \quad \Rightarrow \quad \omega_2 = \pm \sqrt{6}
-```
-
-The solution behaves as:
-
-```math
-\{x\}_1 e^{\pm it} = \{x\}_1 (\cos t \pm i\sin t)
-```
-
-```math
-\{x\}_2 e^{\pm i\sqrt{6}t} = \{x\}_2 (\cos\sqrt{6}t \pm i\sin\sqrt{6}t)
-```
-
-General solution:
+The solution combines the two modes $`\{x\}_1 e^{\pm it}`$ and $`\{x\}_2 e^{\pm i\sqrt{6}t}`$, so the general solution is the following.
 
 ```math
 \mathbf{y} = C_1 \{x\}_1 e^{+it} + C_2 \{x\}_2 e^{+i\sqrt{6}t} + C_3 \{x\}_1 e^{-it} + C_4 \{x\}_2 e^{-i\sqrt{6}t}
 ```
 
-Its time derivative:
-
-```math
-\dot{\mathbf{y}} = iC_1 \{x\}_1 e^{+it} + i\sqrt{6}C_2 \{x\}_2 e^{+i\sqrt{6}t} - iC_3 \{x\}_1 e^{-it} - i\sqrt{6}C_4 \{x\}_2 e^{-i\sqrt{6}t}
-```
-
-### 7.4 Applying Initial Conditions
-
-Given initial conditions:
-
-```math
-\mathbf{y}(t=0) = \begin{Bmatrix} 1 \\ -1 \end{Bmatrix}, \quad \dot{\mathbf{y}}(t=0) = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-At $`t = 0`$, the velocity is $`i(C_1 - C_3)\{x\}_1 + i\sqrt{6}(C_2 - C_4)\{x\}_2 = \{0\}`$, and the two eigenvectors are linearly independent, so we require $`C_1 = C_3`$ and $`C_2 = C_4`$. Let $`\tilde{C}_1 = C_1 = C_3`$ and $`\tilde{C}_2 = C_2 = C_4`$.
-
-Substituting $`t = 0`$ into the position equations gives $`\mathbf{y}(0) = 2\tilde{C}_1\{x\}_1 + 2\tilde{C}_2\{x\}_2`$.
-
-From $`y_1`$: $`1 = 2\tilde{C}_1 + 4\tilde{C}_2`$
-
-From $`y_2`$: $`-1 = 4\tilde{C}_1 - 2\tilde{C}_2`$
-
-Multiplying the second equation by 2 and writing it alongside the first:
-
-```math
--2 = 8\tilde{C}_1 - 4\tilde{C}_2
-```
-
-```math
-1 = 2\tilde{C}_1 + 4\tilde{C}_2
-```
-
-Adding the two equations: $`-1 = 10\tilde{C}_1 \Rightarrow \tilde{C}_1 = -\frac{1}{10}`$
-
-Substituting into $`1 = 2(-\frac{1}{10}) + 4\tilde{C}_2`$ gives $`\tilde{C}_2 = \frac{1}{4}(1 + \frac{1}{5}) = \frac{3}{10}`$.
-
-**Final solution:** Using $`e^{it} + e^{-it} = 2\cos t`$:
+Apply the initial conditions $`\mathbf{y}(0) = \{1,\ -1\}^T`$ and $`\dot{\mathbf{y}}(0) = \{0,\ 0\}^T`$. The initial velocity $`i(C_1 - C_3)\{x\}_1 + i\sqrt{6}(C_2 - C_4)\{x\}_2`$ is zero and the two eigenvectors are linearly independent, so $`C_1 = C_3`$ and $`C_2 = C_4`$, and by $`e^{it} + e^{-it} = 2\cos t`$ only cosines remain, with no sine components. Solving the initial position $`2C_1\{x\}_1 + 2C_2\{x\}_2 = \{1,\ -1\}^T`$ gives $`C_1 = -\frac{1}{10}`$ and $`C_2 = \frac{3}{10}`$, and the final solution is the following.
 
 ```math
 \begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix} = -\frac{1}{5}\begin{Bmatrix} 1 \\ 2 \end{Bmatrix}\cos(t) + \frac{3}{5}\begin{Bmatrix} 2 \\ -1 \end{Bmatrix}\cos(\sqrt{6}\,t)
 ```
+
+Because the initial position $`\{1,\ -1\}^T`$ is the linear combination $`-\frac{1}{5}\{x\}_1 + \frac{3}{5}\{x\}_2`$ of the two eigenvectors with both coefficients nonzero, the motion is a superposition of a slow oscillation ($`\omega = 1`$) and a fast oscillation ($`\omega = \sqrt{6}`$). Had the initial position been a multiple of one eigenvector, only that mode would appear.
 
 ---
 
@@ -842,81 +740,24 @@ The characteristic equation $`\lambda^2 - 30\lambda + 150 = 0`$ gives $`\omega^2
 
 ## 9. Example 13.4: Mass-Spring System
 
-Given: $`m_1 = m_2 = 40`$ kg, $`k = 200`$ N/m.
-
-**Eigenvalue computation:**
+Given: $`m_1 = m_2 = 40`$ kg, $`k = 200`$ N/m. The matrix of Section 8.1 is $`A = \begin{bmatrix} -10 & 5 \\ 5 & -10 \end{bmatrix}`$, and substituting into the formula of Section 8.2 gives the following eigenvalues.
 
 ```math
-\lambda = -\frac{k}{m_1 m_2}(m_1 + m_2) \pm \frac{k}{m_1 m_2}\sqrt{m_2^2 + m_1^2 - m_1 m_2}
+\lambda = -\frac{200}{1600}(80) \pm \frac{1}{8}\sqrt{1600} = -10 \pm 5, \qquad \lambda_1 = -5, \quad \lambda_2 = -15
 ```
 
-```math
-= -\frac{200}{1600}(80) \pm \frac{1}{8}\sqrt{1600}
-```
+Since $`\omega^2 = -\lambda`$, we have $`\omega_1 = \sqrt{5}`$ and $`\omega_2 = \sqrt{15}`$, and from $`\omega = 2\pi f`$ the frequencies are $`f_1 = \sqrt{5}/(2\pi)`$ and $`f_2 = \sqrt{15}/(2\pi)`$. The equation $`(A - \lambda I)\{x\} = \{0\}`$ becomes $`-x_1 + x_2 = 0`$ for $`\lambda_1 = -5`$ and $`x_1 + x_2 = 0`$ for $`\lambda_2 = -15`$, so the eigenvectors are the following.
 
-```math
-= -10 \pm 5
-```
+- $`\{x\}_1 = \{1,\ 1\}^T`$: the two masses move in the **same direction** (in-phase mode).
+- $`\{x\}_2 = \{1,\ -1\}^T`$: the two masses move in **opposite directions** (out-of-phase mode).
 
-```math
-\therefore \lambda_1 = -5, \quad \lambda_2 = -15
-```
-
-**Frequencies:**
-
-```math
-\omega^2 = -\lambda \quad \Rightarrow \quad \omega_1 = \sqrt{5}, \quad f_1 = \frac{\sqrt{5}}{2\pi}
-```
-
-```math
-\omega_2 = \sqrt{15}, \quad f_2 = \frac{\sqrt{15}}{2\pi}
-```
-
-Here $`\omega = 2\pi f`$.
-
-**Eigenvectors:**
-
-For $`\lambda_1 = -5`$, with $`A = \begin{bmatrix} -10 & 5 \\ 5 & -10 \end{bmatrix}`$:
-
-```math
-\begin{bmatrix} -10 - (-5) & 5 \\ 5 & -10 - (-5) \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{bmatrix} -5 & 5 \\ 5 & -5 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-```math
--x_1 + x_2 = 0 \quad \Rightarrow \quad \{x\}_1 = \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}
-```
-
-Both masses move **in the same direction** (in-phase mode).
-
-For $`\lambda_2 = -15`$:
-
-```math
-\begin{bmatrix} -10 + 15 & 5 \\ 5 & -10 + 15 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{bmatrix} 5 & 5 \\ 5 & 5 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-```math
-x_1 + x_2 = 0 \quad \Rightarrow \quad \{x\}_2 = \begin{Bmatrix} 1 \\ -1 \end{Bmatrix}
-```
-
-The masses move in **opposite directions** (out-of-phase mode).
-
-**General solution:**
+The general solution is the following, and the coefficients $`C_1, C_2, C_3, C_4`$ are determined by the initial conditions.
 
 ```math
 \mathbf{y} = C_1 \{x\}_1 \cos\sqrt{5}\,t + C_2 \{x\}_1 \sin\sqrt{5}\,t + C_3 \{x\}_2 \cos\sqrt{15}\,t + C_4 \{x\}_2 \sin\sqrt{15}\,t
 ```
 
-The coefficients $`C_1, C_2, C_3, C_4`$ are determined by the initial conditions.
-
-Expanding for each component:
-
-```math
-y_1 = C_1 \cdot 1 \cdot \cos\sqrt{5}\,t + C_2 \cdot 1 \cdot \sin\sqrt{5}\,t + C_3 \cdot 1 \cdot \cos\sqrt{15}\,t + C_4 \cdot 1 \cdot \sin\sqrt{15}\,t
-```
-
-```math
-y_2 = C_1 \cdot 1 \cdot \cos\sqrt{5}\,t + C_2 \cdot 1 \cdot \sin\sqrt{5}\,t + C_3 \cdot (-1) \cdot \cos\sqrt{15}\,t + C_4 \cdot (-1) \cdot \sin\sqrt{15}\,t
-```
+In the in-phase mode the middle spring neither stretches nor compresses, so only the two end springs supply a restoring force and the frequency is low, $`\omega^2 = k/m = 5`$. In the out-of-phase mode the middle spring deforms twice as much and the restoring force grows, so the frequency is high, $`\omega^2 = 3k/m = 15`$.
 
 ---
 

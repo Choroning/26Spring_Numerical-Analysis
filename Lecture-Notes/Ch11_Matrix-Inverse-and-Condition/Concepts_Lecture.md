@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 11
 
@@ -24,8 +24,7 @@
 - [2. Computing the Inverse via LU Decomposition](#2-computing-the-inverse-via-lu-decomposition)
   - [2.1 The Column-by-Column Method](#21-the-column-by-column-method)
   - [2.2 Example 11.1: 3x3 Inverse](#22-example-111-3x3-inverse)
-  - [2.3 Computing the Remaining Two Columns](#23-computing-the-remaining-two-columns)
-  - [2.4 Cost of Computing the Inverse and Why Not to Solve with It](#24-cost-of-computing-the-inverse-and-why-not-to-solve-with-it)
+  - [2.3 Cost of Computing the Inverse and Why Not to Solve with It](#23-cost-of-computing-the-inverse-and-why-not-to-solve-with-it)
 - [3. Physical Interpretation: Mass-Spring System](#3-physical-interpretation-mass-spring-system)
 - [4. Error Analysis: Three Checks for Ill-Conditioning](#4-error-analysis-three-checks-for-ill-conditioning)
 - [5. Vector Norms](#5-vector-norms)
@@ -94,63 +93,21 @@ The key advantage of using LU decomposition for this task is that the decomposit
 
 ### 2.2 Example 11.1: 3x3 Inverse
 
-Consider the matrix from the textbook:
+Consider the textbook matrix of Example 10.1 in Chapter 10.
 
 ```math
 [A] = \begin{bmatrix} 3 & -0.1 & -0.2 \\ 0.1 & 7 & -0.3 \\ 0.3 & -0.2 & 10 \end{bmatrix}
 ```
 
-Using the LU decomposition obtained in Chapter 10, we solve for each column of the inverse.
-
-**Column 1**: Solve $`[L]\{d\} = \{1, 0, 0\}^T`$, then $`[U]\{x_1\} = \{d\}`$.
-
-Forward substitution ($`[L]\{d\} = \{1, 0, 0\}^T`$):
-
-```math
-d_1 = 1, \quad d_2 = 0 - (0.033333)(1) = -0.033333, \quad d_3 = 0 - (0.1)(1) - (-0.02713)(-0.033333) = -0.1009
-```
-
-Back substitution ($`[U]\{x_1\} = \{d\}`$):
-
-```math
-x_3 = \frac{-0.1009}{10.012} = -0.010078, \quad x_2 = \frac{-0.033333 - (-0.29333)(-0.010078)}{7.00333} = -0.005182
-```
-
-```math
-x_1 = \frac{1 - (-0.1)(-0.005182) - (-0.2)(-0.010078)}{3} = 0.3325
-```
-
-**Column 2**: Repeating the same procedure with $`\{e_2\} = \{0, 1, 0\}^T`$ yields the second column.
-
-**Column 3**: Repeating the same procedure with $`\{e_3\} = \{0, 0, 1\}^T`$ yields the third column.
-
-**Result:**
+Apply the column-by-column method of Section 2.1 three times with the $`[L]`$ and $`[U]`$ obtained in Chapter 10. For column 1, forward substitution on $`[L]\{d\} = \{1, 0, 0\}^T`$ gives $`\{d\} = \{1,\ -0.033333,\ -0.1009\}^T`$, and back substitution on $`[U]\{x_1\} = \{d\}`$ gives $`\{x_1\} = \{0.3325,\ -0.005182,\ -0.010078\}^T`$. Columns 2 and 3 use the same $`[L]`$ and $`[U]`$, and because the right-hand side is a unit vector, the leading entries of forward substitution are zero without any computation. Forward substitution for $`\{e_2\}`$ starts from $`d_1 = 0`$, and forward substitution for $`\{e_3\}`$ ends at once with $`\{d\} = \{0,\ 0,\ 1\}^T`$. This property is used in the cost count of Section 2.3. Collecting the three columns gives the following.
 
 ```math
 [A]^{-1} = \begin{bmatrix} 0.3325 & 0.0049 & 0.0068 \\ -0.0052 & 0.1429 & 0.0042 \\ -0.0101 & 0.0027 & 0.0999 \end{bmatrix}
 ```
 
-The result can be verified by checking that $`[A][A]^{-1} \approx [I]`$ within rounding error.
+Checking that $`[A][A]^{-1} \approx [I]`$ verifies the result within roundoff. The diagonal entries $`0.3325`$, $`0.1429`$, and $`0.0999`$ are roughly $`1/3`$, $`1/7`$, and $`1/10`$ because $`[A]`$ is a diagonally dominant matrix with large diagonal entries, so its inverse is also close to the inverse of a diagonal matrix.
 
-### 2.3 Computing the Remaining Two Columns
-
-Columns 2 and 3 are computed with the same $`[L]`$ and $`[U]`$ as column 1. Because the right-hand side is a unit vector, the leading entries of forward substitution become zero without any computation.
-
-**Column 2** ($`\{e_2\} = \{0, 1, 0\}^T`$): forward substitution gives $`d_1 = 0`$, $`d_2 = 1`$, and $`d_3 = 0 - (0.1)(0) - (-0.02713)(1) = 0.02713`$. Back substitution is as follows.
-
-```math
-x_3 = \frac{0.02713}{10.012} = 0.00271, \quad x_2 = \frac{1 - (-0.29333)(0.00271)}{7.00333} = 0.142903, \quad x_1 = \frac{0 - (-0.1)(0.142903) - (-0.2)(0.00271)}{3} = 0.004944
-```
-
-**Column 3** ($`\{e_3\} = \{0, 0, 1\}^T`$): forward substitution ends immediately with $`d = (0,\ 0,\ 1)`$. Back substitution is as follows.
-
-```math
-x_3 = \frac{1}{10.012} = 0.09988, \quad x_2 = \frac{0 - (-0.29333)(0.09988)}{7.00333} = 0.004183, \quad x_1 = \frac{0 - (-0.1)(0.004183) - (-0.2)(0.09988)}{3} = 0.006798
-```
-
-Collecting the three columns gives the $`[A]^{-1}`$ of Section 2.2. The diagonal entries $`0.3325`$, $`0.1429`$, and $`0.0999`$ are roughly $`1/3`$, $`1/7`$, and $`1/10`$ because $`[A]`$ is a diagonally dominant matrix with large diagonal entries, so its inverse is also close to the inverse of a diagonal matrix.
-
-### 2.4 Cost of Computing the Inverse and Why Not to Solve with It
+### 2.3 Cost of Computing the Inverse and Why Not to Solve with It
 
 Chapter 10 showed that LU factorization costs about $`\frac{2}{3}n^3`$ operations and that forward plus back substitution for one right-hand side costs about $`2n^2`$. Solving the $`n`$ right-hand sides as they are would cost $`\frac{2}{3}n^3 + 2n^3 = \frac{8}{3}n^3`$, but exploiting the fact that the first $`k-1`$ entries of the unit vector $`\{e_k\}`$ are zero lets forward substitution start at row $`k`$, which reduces its total to about $`\frac{1}{3}n^3`$. Back substitution cannot be shortened and costs $`n \times n^2 = n^3`$. The cost of the whole inverse is therefore the following.
 
@@ -530,7 +487,7 @@ for n in range(3, 13):
 
 *Figure 1. Condition number of the Hilbert matrix and errors of the two solution methods versus size n*
 
-The condition number grows by a factor of about 30 each time $`n`$ increases by one, close to the $`e^{3.5} \approx 33`$ mentioned above. The error grows roughly at the level of $`\text{Cond} \times 10^{-16}`$, so the precision rule of Section 9 holds well in practice. At $`n = 12`$ the condition number exceeds $`10^{16}`$, the reciprocal of double precision, no significant digits remain, and indeed the error of `solve` reaches 0.22 and the error through `inv` reaches 12.6. That the solution through `inv` is less accurate for every $`n`$ also agrees with Section 2.4.
+The condition number grows by a factor of about 30 each time $`n`$ increases by one, close to the $`e^{3.5} \approx 33`$ mentioned above. The error grows roughly at the level of $`\text{Cond} \times 10^{-16}`$, so the precision rule of Section 9 holds well in practice. At $`n = 12`$ the condition number exceeds $`10^{16}`$, the reciprocal of double precision, no significant digits remain, and indeed the error of `solve` reaches 0.22 and the error through `inv` reaches 12.6. That the solution through `inv` is less accurate for every $`n`$ also agrees with Section 2.3.
 
 ---
 
@@ -596,7 +553,7 @@ The condition number of the first matrix, about 3.61, is small, so the matrix is
 
 The following mistakes are common when working with inverses and condition numbers.
 
-1. **Computing the solution through the inverse.** As shown in Section 2.4, $`x = A^{-1}b`$ is about three times as expensive as solving directly by LU factorization and less accurate.
+1. **Computing the solution through the inverse.** As shown in Section 2.3, $`x = A^{-1}b`$ is about three times as expensive as solving directly by LU factorization and less accurate.
 2. **Judging conditioning by the size of the determinant.** Some matrices, such as $`0.1I`$, have a very small determinant and a condition number of 1. Conditioning is judged by the condition number.
 3. **Mixing different norms.** The two norms in $`\text{Cond}[A] = \|A\|\,\|A^{-1}\|`$ must be of the same kind, and the vector norm used in the error bound must be the norm that induces that matrix norm.
 4. **Swapping column sums and row sums.** $`\|A\|_1`$ is the largest absolute column sum and $`\|A\|_\infty`$ is the largest absolute row sum.

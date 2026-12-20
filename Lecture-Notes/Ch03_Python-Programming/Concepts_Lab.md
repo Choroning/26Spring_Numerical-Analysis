@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 3
 
@@ -40,7 +40,7 @@
   - [6.1 Lambda Functions](#61-lambda-functions)
   - [6.2 Closures and Higher-Order Functions](#62-closures-and-higher-order-functions)
   - [6.3 functools.partial](#63-functoolspartial)
-  - [6.4 zip, filter, and Comprehensions](#64-zip-filter-and-comprehensions)
+  - [6.4 Comprehensions](#64-comprehensions)
 - [7. Exception Handling](#7-exception-handling)
 - [8. Decorators](#8-decorators)
 - [9. OOP Basics](#9-oop-basics)
@@ -53,6 +53,7 @@
   - [11.3 Batch Generator for Large Data](#113-batch-generator-for-large-data)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -89,7 +90,7 @@ v = math.sqrt(m * g / cd) * math.tanh(math.sqrt(cd * g / m) * t)
 print(f'velocity = {v:.4f} m/s')  # velocity = 33.1022 m/s
 ```
 
-> **Note:** `scipy.constants` provides physical constants with full precision. `pc.g` gives the standard acceleration due to gravity ($`9.80665`$ m/s$`^2`$), which is slightly different from the commonly used approximation $`9.81`$ m/s$`^2`$.
+`scipy.constants` provides physical constants with full precision. `pc.g` gives the standard acceleration due to gravity ($`9.80665`$ m/s$`^2`$), which is slightly different from the commonly used approximation $`9.81`$ m/s$`^2`$.
 
 ### 1.2 Refactoring as a Function
 
@@ -147,7 +148,7 @@ print(f'n={count}, mean={mean:.2f}, std={std:.2f}')
 # n=5, mean=3.38, std=1.61
 ```
 
-> **Note:** The standard deviation formula uses $`n-1`$ in the denominator (Bessel's correction) because we are computing the **sample** standard deviation, not the population standard deviation. Using the sample mean instead of the true population mean makes the sum of squared deviations smaller, and dividing by $`n-1`$ corrects this bias in the variance estimate so that the sample variance becomes an unbiased estimator. Its square root, the sample standard deviation, still carries a small bias.
+The standard deviation formula uses $`n-1`$ in the denominator (Bessel's correction) because we are computing the **sample** standard deviation, not the population standard deviation. Using the sample mean instead of the true population mean makes the sum of squared deviations smaller, and dividing by $`n-1`$ corrects this bias in the variance estimate so that the sample variance becomes an unbiased estimator. Its square root, the sample standard deviation, still carries a small bias.
 
 ---
 
@@ -257,7 +258,7 @@ def outer():
 outer()
 ```
 
-> **Note:** Excessive use of `global` and `nonlocal` makes code harder to reason about and debug. Prefer passing values as arguments and returning results instead.
+Excessive use of `global` and `nonlocal` makes code harder to reason about and debug. Prefer passing values as arguments and returning results instead.
 
 ---
 
@@ -403,7 +404,7 @@ print(data['time'])        # access by name
 print(data['temperature'])
 ```
 
-> **Note:** Binary files (`.npy`, `.npz`) are not human-readable, but they are significantly faster and more compact than text files. Use text formats when you need interoperability with other tools (Excel, R, etc.) and binary formats for intermediate results within a Python workflow.
+Binary files (`.npy`, `.npz`) are not human-readable, but they are significantly faster and more compact than text files. Use text formats when you need interoperability with other tools (Excel, R, etc.) and binary formats for intermediate results within a Python workflow.
 
 ---
 
@@ -526,13 +527,7 @@ f1 = lambda x, y: x ** 2 + y ** 2
 print(f1(3, 4))  # 25
 ```
 
-Lambdas are most useful as short, throwaway functions passed directly to other functions:
-
-```python
-data = [(1, 'b'), (3, 'a'), (2, 'c')]
-sorted_data = sorted(data, key=lambda item: item[1])
-print(sorted_data)  # [(3, 'a'), (1, 'b'), (2, 'c')]
-```
+Lambdas are most useful as short, throwaway functions passed directly to other functions, as in `sorted(data, key=lambda item: item[1])`. This expression sorts a list of tuples `data` by the second element of each tuple.
 
 ### 6.2 Closures and Higher-Order Functions
 
@@ -585,49 +580,17 @@ print(cube(5))    # 125
 
 This is useful when you need to adapt a function's signature to match what another function expects. For example, an ODE solver might expect `f(t, y)`, but your function has extra parameters; `partial` can fix those extra parameters.
 
-### 6.4 zip, filter, and Comprehensions
+### 6.4 Comprehensions
 
-**`zip`** pairs elements from multiple iterables:
-
-```python
-names = ['Alice', 'Bob']
-scores = [95, 87]
-
-for name, score in zip(names, scores):
-    print(f'{name}: {score}')
-# Alice: 95
-# Bob: 87
-```
-
-**`filter`** selects elements that satisfy a predicate:
+**Comprehensions** build a list, dictionary, or set from an iterable in a single expression and are a concise alternative to `map` and `filter`. They are often used with `zip`, which pairs up the elements of several sequences:
 
 ```python
-def even(x):
-    return x % 2 == 0
-
-print(list(filter(even, range(10))))  # [0, 2, 4, 6, 8]
+squares = [x ** 2 for x in range(10)]           # map
+evens = [x for x in range(10) if x % 2 == 0]    # filter
+d = {n: s for n, s in zip(['Alice', 'Bob'], [95, 87])}
+print(evens)  # [0, 2, 4, 6, 8]
+print(d)      # {'Alice': 95, 'Bob': 87}
 ```
-
-**Comprehensions** are concise, Pythonic alternatives to `map` and `filter`:
-
-```python
-# List comprehension (replaces map + filter)
-squares = [x ** 2 for x in range(10)]
-# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
-
-evens = [x for x in range(10) if x % 2 == 0]
-# [0, 2, 4, 6, 8]
-
-# Dictionary comprehension
-d = {name: score for name, score in zip(names, scores)}
-# {'Alice': 95, 'Bob': 87}
-
-# Set comprehension
-unique_remainders = {x % 3 for x in range(10)}
-# {0, 1, 2}
-```
-
-> **Note:** Comprehensions are generally preferred over `map` and `filter` in modern Python because they are more readable. However, `map` can be marginally faster when it applies a built-in function, as in `map(str, data)`, while passing a lambda usually makes it slower than a comprehension because of the function call overhead.
 
 ---
 
@@ -686,37 +649,7 @@ finally:
 
 ## 8. Decorators
 
-A **decorator** is a function that takes another function, extends its behavior, and returns the modified function. Decorators use the `@` syntax:
-
-```python
-def simple_decorator(func):
-    def wrapper(*args, **kwargs):
-        print(f'Calling {func.__name__}...')
-        result = func(*args, **kwargs)
-        print(f'{func.__name__} finished.')
-        return result
-    return wrapper
-
-@simple_decorator
-def greet(name):
-    print(f'Hello, {name}!')
-
-greet('Alice')
-# Output:
-# Calling greet...
-# Hello, Alice!
-# greet finished.
-```
-
-The `@simple_decorator` syntax above `greet` is equivalent to writing:
-
-```python
-greet = simple_decorator(greet)
-```
-
-> **[Programming Languages]** **Syntactic sugar** is syntax that lets existing constructs be written more briefly without adding to what the language can express. A decorator lets `func = decorator(func)`, which passes a function to a higher-order function and rebinds the name to the result, be written as one line `@decorator` above the function definition, so decorators are widely used where the same behavior is added to many functions, as in web frameworks (Flask routes), testing, and logging.
-
-As a practical example, a decorator that measures execution time looks like this:
+A **decorator** is a function that takes another function, extends its behavior, and returns the modified function. Decorators use the `@` syntax. As a practical example, a decorator that measures execution time looks like this:
 
 ```python
 import time
@@ -737,6 +670,14 @@ def slow_function():
 
 slow_function()  # slow_function took 1.00XXs
 ```
+
+The `@timer` syntax above `slow_function` is equivalent to writing:
+
+```python
+slow_function = timer(slow_function)
+```
+
+> **[Programming Languages]** **Syntactic sugar** is syntax that lets existing constructs be written more briefly without adding to what the language can express. A decorator lets `func = decorator(func)`, which passes a function to a higher-order function and rebinds the name to the result, be written as one line `@decorator` above the function definition, so decorators are widely used where the same behavior is added to many functions, as in web frameworks (Flask routes), testing, and logging.
 
 ---
 
@@ -777,7 +718,7 @@ The key special methods (dunder methods) are:
 
 ### 9.2 Dataclasses
 
-The `@dataclass` decorator (Python 3.7+) eliminates boilerplate by automatically generating `__init__`, `__repr__`, and the equality method `__eq__`. Ordering methods are generated only when requested with `@dataclass(order=True)`:
+The `@dataclass` decorator (Python 3.7+) eliminates boilerplate by automatically generating `__init__`, `__repr__`, and the equality method `__eq__`. Ordering methods are generated only when requested with `@dataclass(order=True)`. The `@property` decorator turns a method into a read-only attribute, so it can be accessed without parentheses:
 
 ```python
 from dataclasses import dataclass
@@ -791,40 +732,10 @@ class Student:
     def average(self):
         return sum(self.scores) / len(self.scores)
 
-    @property
-    def grade(self):
-        avg = self.average
-        if avg >= 90:
-            return 'A'
-        elif avg >= 80:
-            return 'B'
-        elif avg >= 70:
-            return 'C'
-        else:
-            return 'F'
+s = Student('Alice', [95, 88, 92])
+print(s)  # Student(name='Alice', scores=[95, 88, 92])
+print(f'{s.average:.1f}')  # 91.7
 ```
-
-The `@property` decorator turns a method into a read-only attribute, so you can access it without parentheses:
-
-```python
-students = [
-    Student('Alice', [95, 88, 92]),
-    Student('Bob', [72, 85, 68]),
-]
-
-for s in students:
-    print(f'{s.name}: avg={s.average:.1f}, grade={s.grade}')
-# Alice: avg=91.7, grade=A
-# Bob: avg=75.0, grade=C
-
-# Sort by average (descending)
-ranked = sorted(students, key=lambda s: s.average, reverse=True)
-print(ranked)
-# [Student(name='Alice', scores=[95, 88, 92]),
-#  Student(name='Bob', scores=[72, 85, 68])]
-```
-
-> **Note:** Dataclasses are the preferred way to create simple data-holding classes in modern Python. They reduce boilerplate and make the code cleaner and less error-prone compared to writing `__init__` manually.
 
 ---
 
@@ -832,57 +743,39 @@ print(ranked)
 
 ## 10. Type Hints
 
-**Type hints** (PEP 484) document the expected types of function parameters and return values. They do not enforce types at runtime but enable better IDE support, documentation, and static analysis:
+**Type hints** (PEP 484) document the expected types of function parameters and return values. They do not enforce types at runtime but help IDE support, documentation, and static analysis. From Python 3.9 the element types are written directly on built-in types, as in `list[int]`, and from 3.10 several types are combined with `|`, as in `int | None` [1]:
 
 ```python
-from typing import List, Optional, Tuple
+import random
 
-def train_test_split_idx(
-    n: int,
-    train_ratio: float = 0.8,
-    seed: Optional[int] = None
-) -> Tuple[List[int], List[int]]:
-    """Split indices into train and test sets.
+def split_idx(n: int, ratio: float = 0.8,
+              seed: int | None = None
+              ) -> tuple[list[int], list[int]]:
+    """Shuffle 0..n-1 and split into train and test indices."""
+    rng = random.Random(seed)
+    idx = list(range(n))
+    rng.shuffle(idx)
+    k = int(n * ratio)
+    return idx[:k], idx[k:]
 
-    Parameters:
-        n: total number of samples
-        train_ratio: fraction of data for training (default 0.8)
-        seed: random seed for reproducibility (None = no seed)
-
-    Returns:
-        Tuple of (train_indices, test_indices)
-    """
-    import random
-    if seed is not None:
-        random.seed(seed)
-    indices = list(range(n))
-    random.shuffle(indices)
-    split = int(n * train_ratio)
-    return indices[:split], indices[split:]
+train_idx, test_idx = split_idx(100, ratio=0.7, seed=42)
+print(len(train_idx), len(test_idx))  # 70 30
 ```
 
-Usage:
-
-```python
-train_idx, test_idx = train_test_split_idx(100, train_ratio=0.7, seed=42)
-print(f'Train: {len(train_idx)} samples, Test: {len(test_idx)} samples')
-# Train: 70 samples, Test: 30 samples
-```
-
-Common type hints:
+Common type hints are:
 
 | Hint | Meaning |
 |:-----|:--------|
 | `int`, `float`, `str` | Basic types |
-| `List[int]` | List of integers |
-| `Tuple[int, float]` | Tuple with specific element types |
-| `Optional[int]` | `int` or `None` |
-| `Dict[str, float]` | Dictionary with string keys and float values |
-| `Callable[[int], float]` | Function taking `int`, returning `float` |
+| `list[int]` | List of integers |
+| `tuple[int, float]` | Tuple with specific element types |
+| `int \| None` | `int` or `None` |
+| `dict[str, float]` | Dictionary with string keys and float values |
+| `Callable[[int], float]` | Function taking `int`, returning `float` (imported from `collections.abc`) |
 
 *Table 4. Common type hints and their meanings*
 
-> **Note:** From Python 3.9+, you can use built-in types directly (`list[int]`, `tuple[int, float]`) instead of importing from `typing`. From Python 3.10+, `X | None` replaces `Optional[X]`.
+In older code, `List[int]`, `Tuple[int, float]`, `Dict[str, float]`, `Optional[int]`, and `typing.Callable` mean the same as the notation in the table above. Of these, `List`, `Tuple`, `Dict`, and `typing.Callable` were deprecated in Python 3.9, but they keep working without warnings and no removal date has been set [1].
 
 ---
 
@@ -953,20 +846,6 @@ for batch in batch_generator(data, 30):
 
 > **[Programming Languages]** **Lazy evaluation** is an evaluation strategy that does not compute the value of an expression until it is actually needed. A generator applies this strategy to iteration, suspending at `yield` and keeping only the state needed for the next value, so even a dataset larger than available RAM can be processed one part at a time.
 
-Another practical example is a generator that reads a large file line by line without loading it all into memory:
-
-```python
-def read_large_file(filepath):
-    """Yield lines from a large file one at a time."""
-    with open(filepath, 'r') as f:
-        for line in f:
-            yield line.strip()
-
-# Process a 10GB file without running out of memory
-# for line in read_large_file('huge_data.txt'):
-#     process(line)
-```
-
 ---
 
 <br>
@@ -984,7 +863,7 @@ def read_large_file(filepath):
 | Exceptions | `try`/`except`/`else`/`finally` handles errors. |
 | Decorators | `@decorator` is syntactic sugar for `func = decorator(func)`. |
 | OOP | `__init__` initializes an object, and `@dataclass` and `@property` reduce boilerplate. |
-| Type Hints | `int`, `List[int]`, `Optional[...]`, and `Tuple[...]` document expected types, which are not enforced at runtime. |
+| Type Hints | `int`, `list[int]`, `int \| None`, and `tuple[...]` document expected types, which are not enforced at runtime. |
 | Generators | `yield` provides memory-efficient iteration through lazy evaluation. |
 
 ---
@@ -1037,3 +916,11 @@ def read_large_file(filepath):
    The sizes are 4, 4, and 2. The start indices are 0, 4, and 8, so `data[0:4]`, `data[4:8]`, and `data[8:12]` are produced, and the last slice is cut off at the end of the array and holds 2 elements.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. Python Software Foundation, "typing: Support for type hints," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/library/typing.html

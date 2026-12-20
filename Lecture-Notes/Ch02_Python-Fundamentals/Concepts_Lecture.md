@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 2
 
@@ -543,31 +543,7 @@ The NumPy documentation recommends regular arrays instead of `np.matrix`, even f
 
 ## 4. Useful NumPy/SciPy Functions
 
-The following functions are used frequently throughout the numerical computations that follow.
-
-**Array creation:**
-
-| Function | Description | Example |
-|:---------|:-----------|:--------|
-| `np.linspace(start, stop, num)` | Evenly spaced points | `np.linspace(0, 1, 5)` $`\to`$ `[0, 0.25, 0.5, 0.75, 1]` |
-| `np.arange(start, stop, step)` | Evenly spaced by step size | `np.arange(0, 1, 0.2)` $`\to`$ `[0, 0.2, 0.4, 0.6, 0.8]` |
-| `np.zeros(n)` | Array of zeros | `np.zeros(3)` $`\to`$ `[0, 0, 0]` |
-| `np.ones(n)` | Array of ones | `np.ones(3)` $`\to`$ `[1, 1, 1]` |
-| `np.eye(n)` | $`n \times n`$ identity matrix | `np.eye(3)` $`\to`$ $`I_3`$ |
-
-*Table 8. NumPy array creation functions*
-
-**Linear algebra (`np.linalg`):**
-
-| Function | Description |
-|:---------|:-----------|
-| `np.linalg.solve(A, b)` | Solve $`Ax = b`$ for $`x`$ |
-| `np.linalg.inv(A)` | Compute $`A^{-1}`$ (matrix inverse) |
-| `np.linalg.det(A)` | Compute $`\det(A)`$ (determinant) |
-| `np.linalg.norm(x)` | Compute vector/matrix norm |
-| `np.linalg.eig(A)` | Compute eigenvalues and eigenvectors |
-
-*Table 9. Linear algebra functions in np.linalg*
+The following functions are used frequently throughout the numerical computations that follow. Arrays are created with `np.linspace`, `np.arange`, `np.zeros`, `np.ones`, and `np.eye`, and linear algebra is done with `solve` (the solution of $`Ax = b`$), `inv` (inverse), `det` (determinant), `norm` (norm), and `eig` (eigenvalues and eigenvectors) of `np.linalg`.
 
 ```python
 A = np.array([[2, 1],
@@ -618,7 +594,7 @@ SciPy is divided into subpackages by function, and it has functions correspondin
 | `scipy.fft` | Fast Fourier transform | Chapter 16 |
 | `scipy.constants` | Physical constants (`g`, `c`, etc.) | Throughout |
 
-*Table 10. Main subpackages of SciPy*
+*Table 8. Main subpackages of SciPy*
 
 The functions of `math` do not accept arrays. Using `math.tanh(t)` to apply the bungee jumper velocity formula to an array of times at once raises `TypeError`, so arrays require NumPy universal functions such as `np.tanh` (Section 3.4). Functions for angles and logarithms also need care.
 
@@ -651,37 +627,7 @@ TypeError: only length-1 arrays can be converted to Python scalars
 
 ## 5. Plotting with Matplotlib
 
-Matplotlib is the standard plotting library for Python. The `pyplot` interface provides MATLAB-like plotting commands:
-
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-
-x = np.linspace(0, 2 * np.pi, 100)
-y = np.sin(x)
-
-plt.plot(x, y)
-plt.xlabel('x')
-plt.ylabel('sin(x)')
-plt.title('Sine Function')
-plt.grid(True)
-plt.show()
-```
-
-Multiple curves can be plotted on the same figure:
-
-```python
-plt.plot(x, np.sin(x), label='sin(x)')
-plt.plot(x, np.cos(x), label='cos(x)')
-plt.xlabel('x')
-plt.ylabel('y')
-plt.title('Trigonometric Functions')
-plt.legend()
-plt.grid(True)
-plt.show()
-```
-
-Common customizations include line styles (`'-'`, `'--'`, `':'`), colors (`'r'`, `'b'`, `'g'`), and markers (`'o'`, `'s'`, `'^'`).
+Matplotlib is the standard plotting library for Python. The `pyplot` interface provides MATLAB-like plotting commands (`plt.plot`, `plt.xlabel`, `plt.title`, `plt.legend`, `plt.grid`, `plt.show`), and the basic use for drawing line plots with a legend is covered in Section 5 of the Chapter 2 lab.
 
 When a figure has several axes (plot areas), the **object-oriented interface** is clearer. `fig, ax = plt.subplots()` creates a figure object `fig` and an axes object `ax`, and later commands state which axes to draw on, as in `ax.plot` and `ax.set_xlabel`. Numerical analysis often plots errors, and errors vary over many orders of magnitude, so the axis scales must be changed to logarithmic. The following code plots two cases, errors proportional to $`h`$ and to $`h^2`$, on three kinds of axes.
 

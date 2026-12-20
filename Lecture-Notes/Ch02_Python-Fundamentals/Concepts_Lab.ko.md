@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 2
 
@@ -33,8 +33,6 @@
   - [4.2 은행원 반올림](#42-은행원-반올림)
   - [4.3 응용: 번지 점프 속도](#43-응용-번지-점프-속도)
 - [5. Matplotlib을 이용한 시각화](#5-matplotlib을-이용한-시각화)
-  - [5.1 기본 선 그래프](#51-기본-선-그래프)
-  - [5.2 범례가 있는 다중 곡선](#52-범례가-있는-다중-곡선)
 - [6. NumPy에서의 뷰와 복사본](#6-numpy에서의-뷰와-복사본)
   - [6.1 뷰 (슬라이싱)](#61-뷰-슬라이싱)
   - [6.2 복사본 (팬시 인덱싱)](#62-복사본-팬시-인덱싱)
@@ -113,13 +111,10 @@ NumPy는 배열을 생성하는 여러 함수를 제공한다:
 | `np.zeros(shape)` | 0으로 채워진 배열 | `np.zeros((3, 4))` |
 | `np.ones(shape)` | 1로 채워진 배열 | `np.ones((2, 3))` |
 | `np.eye(n)` | 단위 행렬 ($`n \times n`$) | `np.eye(3)` |
-| `np.arange(start, stop, step)` | 균등 간격 값 (stop 미포함) | `np.arange(0, 1, 0.1)` |
-| `np.linspace(start, stop, n)` | $`n`$개의 균등 간격 값 (stop 포함) | `np.linspace(0, 1, 11)` |
-| `np.logspace(start, stop, n)` | $`10^{\text{start}}`$에서 $`10^{\text{stop}}`$까지 로그 간격 값 | `np.logspace(-1, 2, 4)` |
 
 *표 1. NumPy의 배열 생성 함수*
 
-> **참고:** `np.matrix`는 더 이상 권장되지 않으며(deprecated), 항상 `np.array`를 대신 사용해야 한다. 2D 배열은 `@` 연산자로 행렬 곱셈을 수행하고, 그 밖의 행렬 연산은 `np.linalg`의 함수로 수행한다.
+`np.matrix`는 더 이상 권장되지 않으며(deprecated), 항상 `np.array`를 대신 사용해야 한다. 2D 배열은 `@` 연산자로 행렬 곱셈을 수행하고, 그 밖의 행렬 연산은 `np.linalg`의 함수로 수행한다.
 
 ```python
 import numpy as np
@@ -185,20 +180,7 @@ x = np.logspace(1, 6, 6, base=2.0)  # [2, 4, 8, 16, 32, 64]
 
 ### 3.1 산술 연산자와 우선순위
 
-Python은 다음과 같은 산술 연산자를 제공한다:
-
-| 연산자 | 설명 | 예시 | 결과 |
-|:---------|:-----------|:--------|:-------|
-| `+` | 덧셈 | `3 + 2` | `5` |
-| `-` | 뺄셈 | `3 - 2` | `1` |
-| `*` | 곱셈 (배열은 요소별) | `3 * 2` | `6` |
-| `/` | 나눗셈 | `7 / 2` | `3.5` |
-| `//` | 정수 나눗셈(Floor Division) | `7 // 2` | `3` |
-| `%` | 나머지(Modulus) | `7 % 2` | `1` |
-| `**` | 거듭제곱 | `2 ** 3` | `8` |
-| `@` | 행렬 곱셈 | `A @ B` | 행렬 곱 |
-
-*표 2. Python의 산술 연산자*
+Python의 산술 연산자는 `+`, `-`, `*`(배열은 요소별 곱), `/`(나눗셈, `7 / 2`는 `3.5`), `//`(정수 나눗셈, `7 // 2`는 `3`), `%`(나머지), `**`(거듭제곱), `@`(행렬 곱셈)이다.
 
 **연산자 우선순위**는 표준 수학 규칙(PEMDAS)을 따른다. 중요한 미묘한 점은 **거듭제곱이 오른쪽에서 왼쪽으로 결합한다**는 것이다:
 
@@ -260,21 +242,7 @@ print(A.T)
 
 ### 4.1 주요 내장 함수
 
-Python은 일상적인 계산에 필수적인 여러 내장 함수를 제공한다:
-
-| 함수 | 설명 | 예시 |
-|:---------|:-----------|:--------|
-| `abs(x)` | 절댓값 (복소수의 경우 크기) | `abs(-6 + 4j)` → `7.211...` |
-| `round(x, n)` | 소수점 이하 $`n`$자리로 반올림 | `round(3.14159, 2)` → `3.14` |
-| `min(...)` | 최솟값 | `min(3, 1, 4)` → `1` |
-| `max(...)` | 최댓값 | `max(3, 1, 4)` → `4` |
-| `len(x)` | 시퀀스의 길이 | `len([1, 2, 3])` → `3` |
-| `type(x)` | 객체의 타입 | `type(3.14)` → `<class 'float'>` |
-| `float(x)` | 실수로 변환 | `float('3.14')` → `3.14` |
-| `int(x)` | 정수로 변환 (절단) | `int(3.7)` → `3` |
-| `help(x)` | 문서 표시 | `help(abs)` |
-
-*표 3. Python의 주요 내장 함수*
+Python은 일상적인 계산에 쓰는 내장 함수 `abs`, `round`, `min`, `max`, `len`, `type`, `float`, `int`, `help`를 제공한다. `int`는 정수로 변환하면서 소수 부분을 절단하므로 `int(3.7)`은 `3`이 되고, `abs`는 복소수에 대해 크기를 돌려준다:
 
 ```python
 print(abs(-6 + 4j))  # 7.211102550927978 (magnitude: sqrt(36 + 16))
@@ -293,7 +261,7 @@ print(round(2.5))     # 2 (rounds to nearest even)
 print(round(3.5))     # 4 (rounds to nearest even)
 ```
 
-> **참고:** Python은 은행원 반올림(짝수 반올림)을 사용하므로 `round(0.5) = 0`, `round(1.5) = 2`이다. 이는 통계 계산에서 누적 반올림 편향을 최소화한다.
+Python은 은행원 반올림(짝수 반올림)을 사용하므로 `round(0.5) = 0`, `round(1.5) = 2`이다. 이는 통계 계산에서 누적 반올림 편향을 최소화한다.
 
 ### 4.3 응용: 번지 점프 속도
 
@@ -324,28 +292,7 @@ print(v)
 
 ## 5. Matplotlib을 이용한 시각화
 
-### 5.1 기본 선 그래프
-
-**Matplotlib**은 Python의 표준 그래프 라이브러리이다. `pyplot` 모듈은 MATLAB과 유사한 인터페이스를 제공한다:
-
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-import math
-
-m, g, cd = 68.1, 9.81, 0.25
-tm = np.linspace(0, 20, 11)
-v = math.sqrt(m * g / cd) * np.tanh(math.sqrt(cd * g / m) * tm)
-
-plt.plot(tm, v)
-plt.xlabel('Time (s)')
-plt.ylabel('Velocity (m/s)')
-plt.title('Bungee Jumper Velocity')
-plt.grid(True)
-plt.show()
-```
-
-### 5.2 범례가 있는 다중 곡선
+**Matplotlib**은 Python의 표준 그래프 라이브러리이다. `pyplot` 모듈은 MATLAB과 유사한 인터페이스를 제공한다.
 
 같은 그래프에서 서로 다른 시나리오를 비교하려면, `plt.plot()`을 여러 번 호출하고 `label`과 `plt.legend()`를 사용한다:
 
@@ -428,7 +375,7 @@ x[[1, 2]]  [ 2 | 3 ]               copy: values are copied into a new buffer
 
 *그림 1. 기본 슬라이싱으로 만든 뷰와 팬시 인덱싱으로 만든 복사본*
 
-> **참고:** 이 구분은 과학 계산에서 매우 중요하다. 실수로 뷰를 수정하면 원본 데이터가 변경된다. 독립적인 복사본이 필요할 때는 `.copy()`를 명시적으로 사용하라: `y = x[1:3].copy()`.
+이 구분은 과학 계산에서 매우 중요하다. 실수로 뷰를 수정하면 원본 데이터가 변경된다. 독립적인 복사본이 필요할 때는 `.copy()`를 명시적으로 사용하라: `y = x[1:3].copy()`.
 
 ---
 

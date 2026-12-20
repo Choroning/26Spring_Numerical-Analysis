@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 6
 
@@ -29,10 +29,9 @@
   - [3.9 Graphical Interpretation of Fixed-Point Iteration](#39-graphical-interpretation-of-fixed-point-iteration)
   - [3.10 Rate of Convergence and Error Estimation](#310-rate-of-convergence-and-error-estimation)
 - [4. The Wegstein Method](#4-the-wegstein-method)
-  - [4.1 Motivation from False Position](#41-motivation-from-false-position)
-  - [4.2 Geometric Idea](#42-geometric-idea)
-  - [4.3 Derivation](#43-derivation)
-  - [4.4 General Formula](#44-general-formula)
+  - [4.1 Geometric Idea](#41-geometric-idea)
+  - [4.2 Derivation](#42-derivation)
+  - [4.3 General Formula](#43-general-formula)
 - [5. Newton-Raphson Method](#5-newton-raphson-method)
   - [5.1 Geometric Derivation](#51-geometric-derivation)
   - [5.2 Two-Step Approach](#52-two-step-approach)
@@ -71,12 +70,12 @@
 ## 1. Objectives
 
 - Understand the **fixed-point iteration**.
-- Implement the **Wegstein method**.
+- Understand the **Wegstein method** and its relation to the secant method.
 - Understand the quadratically convergent **Newton-Raphson method**.
 - Understand the **secant method**.
 - Understand **Brent's method**.
 
-> **Note:** **Connection to Chapter 5.** This chapter builds on Chapter 5 (Roots: Bracketing Methods), which covered bisection and false position. The concepts of bracketing, error tolerance, and iterative convergence from Chapter 5 are directly extended here.
+**Connection to Chapter 5.** This chapter builds on Chapter 5 (Roots: Bracketing Methods), which covered bisection and false position. The concepts of bracketing, error tolerance, and iterative convergence from Chapter 5 are directly extended here.
 
 ---
 
@@ -272,7 +271,7 @@ x = -\ln(x) = g(x)
 
 **Why it diverges:** $`g(x) = -\ln(x)`$, so $`g'(x) = -1/x`$. At the root $`x^* \approx 0.5671`$, $`|g'(x^*)| = 1/0.5671 \approx 1.763 > 1`$.
 
-> **Note:** **Choice of rearrangement.** The same root can be found by one rearrangement of $`f(x) = 0`$ but not another. The choice of $`g(x)`$ critically determines convergence.
+**Choice of rearrangement.** The same root can be found by one rearrangement of $`f(x) = 0`$ but not another. The choice of $`g(x)`$ critically determines convergence.
 
 ### 3.8 Example 6.1: Cycling Case
 
@@ -343,30 +342,13 @@ With $`q = 0.567`$, $`q/(1 - q) \approx 1.31`$, so if the difference of two succ
 
 ## 4. The Wegstein Method
 
-### 4.1 Motivation from False Position
+### 4.1 Geometric Idea
 
-Recall that in the **false position method** (Chapter 5), a straight line between two guesses on $`f(x)`$ crossed the x-axis to produce the next estimate.
+In the **false position method** (Chapter 5), the line through two guesses on $`f(x)`$ crossed the x-axis to produce the next estimate. The Wegstein method applies the same linear interpolation idea to the function $`g(x)`$ instead of $`f(x)`$: the line through the two points $`(x_0, g(x_0))`$ and $`(x_1, g(x_1))`$ on the curve $`y = g(x)`$ **intersects the line $`y = x`$**, and that intersection gives the next estimate $`x_2`$.
 
-The Wegstein method applies a similar linear interpolation idea, but to the function $`g(x)`$ instead of $`f(x)`$.
+### 4.2 Derivation
 
-### 4.2 Geometric Idea
-
-In the Wegstein method, a straight line between two guesses on the curve $`y = g(x)`$ **intersects with the line $`y = x`$** to determine the next estimate of the solution.
-
-Given two points $`(x_0, g(x_0))`$ and $`(x_1, g(x_1))`$ on the curve $`g(x)`$, proceed as follows.
-- Draw a straight line through these two points.
-- Find where this line intersects $`y = x`$.
-- That intersection gives the next estimate $`x_2`$.
-
-### 4.3 Derivation
-
-The slope of the line through $`(x_0, g(x_0))`$ and $`(x_1, g(x_1))`$ equals the slope through the two points $`(x_1, g(x_1))`$ and $`(x_2, g(x_2))`$ on the same line. Here $`g(x_2)`$ denotes not the value of the curve $`g`$ but the height of this line at $`x_2`$.
-
-```math
-\text{slope} = \frac{g(x_1) - g(x_0)}{x_1 - x_0} = \frac{g(x_2) - g(x_1)}{x_2 - x_1}
-```
-
-Since the intersection is on the line $`y = x`$, this height is $`g(x_2) = x_2`$. Therefore:
+Writing the height of this line at the intersection $`x_2`$ as $`g(x_2)`$, the slopes over two intervals of the same line are equal. Here $`g(x_2)`$ denotes not the value of the curve $`g`$ but the height of the line, and since the intersection is on $`y = x`$, $`g(x_2) = x_2`$.
 
 ```math
 \frac{g(x_1) - g(x_0)}{x_1 - x_0} = \frac{x_2 - g(x_1)}{x_2 - x_1}
@@ -375,14 +357,10 @@ Since the intersection is on the line $`y = x`$, this height is $`g(x_2) = x_2`$
 Cross-multiplying and solving for $`x_2`$ gives the following.
 
 ```math
-x_2(g(x_1) - g(x_0)) - x_1(g(x_1) - g(x_0)) = (x_1 - x_0)x_2 - g(x_1)(x_1 - x_0)
-```
-
-```math
 x_2 = \frac{x_1 g(x_0) - x_0 g(x_1)}{x_1 - x_0 - g(x_1) + g(x_0)}
 ```
 
-### 4.4 General Formula
+### 4.3 General Formula
 
 The general Wegstein iteration formula is:
 
@@ -394,25 +372,9 @@ The general Wegstein iteration formula is:
 
 > **Note:** **Relation to false position and the secant method.** The Wegstein method is essentially the false position idea (Chapter 5) applied to $`g(x)`$ intersecting $`y = x`$ rather than $`f(x)`$ intersecting $`y = 0`$. Since it keeps no bracket and always uses the last two estimates, however, its formula reduces to the secant method (Section 6.1) applied to $`F(x) = x - g(x)`$.
 
-```python
-def wegstein(g, x0, x1, tol=1e-6, max_iter=100):
-    """Wegstein method for solving x = g(x)"""
-    for i in range(max_iter):
-        g0, g1 = g(x0), g(x1)
-        denom = x1 - x0 - g1 + g0
-        if abs(denom) < 1e-15:
-            print("Denominator near zero")
-            return x1
-        x_new = (x1 * g0 - x0 * g1) / denom
-        if abs(x_new - x1) < tol:
-            print(f"Converged in {i+1} iterations: x* = {x_new:.6f}")
-            return x_new
-        x0, x1 = x1, x_new
-    print("Did not converge")
-    return x1
-```
+An implementation therefore only needs to pass $`F(x) = x - g(x)`$ to the secant code of Section 6.1. Stopping when the denominator $`x_i - x_{i-1} - g(x_i) + g(x_{i-1})`$ is close to zero is also the same as in the secant method.
 
-For example, applying it to $`g(x) = e^{-x}`$ with $`x_0 = 0`$ and $`x_1 = 1`$ converges to `x* = 0.567143` in 5 iterations, and applying it with $`x_0 = 0.5`$ and $`x_1 = 0.6`$ to $`g(x) = -\ln x`$, for which fixed-point iteration diverged, converges to the same root in 4 iterations.
+For example, applying it to $`g(x) = e^{-x}`$ with $`x_0 = 0`$ and $`x_1 = 1`$ gives $`g(0) = 1`$ and $`g(1) = e^{-1} = 0.367879`$, so the first iteration is $`x_2 = \frac{1 \cdot 1 - 0 \cdot 0.367879}{1 - 0 - 0.367879 + 1} = \frac{1}{1.632121} = 0.612700`$. The next iterates are $`x_3 = 0.563838`$, $`x_4 = 0.567170`$, and $`x_5 = 0.567143`$, and the iteration converges to `x* = 0.567143` in 5 iterations. Applying it with $`x_0 = 0.5`$ and $`x_1 = 0.6`$ to $`g(x) = -\ln x`$, for which fixed-point iteration diverged, converges to the same root in 4 iterations.
 
 > **Note:** **Wegstein's method and library routines.** The method comes from a technique for accelerating the convergence of iterative processes that J. H. Wegstein published in 1958 [1]. The root finder of SciPy, `scipy.optimize.root_scalar`, has no Wegstein method [2], but as the note above shows, using `secant` on $`F(x) = x - g(x)`$ gives the same method.
 
@@ -733,7 +695,7 @@ Substituting into the Newton-Raphson formula gives the following.
 
 where $`\delta x_i`$ is a small perturbation (e.g., $`\delta x_i = \epsilon \cdot x_i`$ for some small $`\epsilon`$).
 
-> **Note:** **Advantage.** It requires only **one** initial guess (like Newton-Raphson) and avoids computing the analytic derivative. The perturbation $`\delta x_i`$ controls the finite difference step size.
+**Advantage.** It requires only **one** initial guess (like Newton-Raphson) and avoids computing the analytic derivative. The perturbation $`\delta x_i`$ controls the finite difference step size.
 
 ```python
 def modified_secant(f, x0, delta=1e-4, tol=1e-6, max_iter=100):
@@ -909,7 +871,7 @@ print(root)  # 1.0
 - `b`: the upper (right) end of the bracket, $`x_u`$.
 - As in bisection, $`f(x_l) \cdot f(x_u) < 0`$ is required.
 
-> **Note:** **Practical view.** In real-world applications where a sign-changing bracket is available, Brent's method is usually preferred over pure bisection, Newton-Raphson, or secant methods because of its combination of reliability and speed.
+**Practical view.** In real-world applications where a sign-changing bracket is available, Brent's method is usually preferred over pure bisection, Newton-Raphson, or secant methods because of its combination of reliability and speed.
 
 ### 8.3 Steps of Brent's Method
 

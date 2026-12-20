@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 2
 
@@ -33,8 +33,6 @@
   - [4.2 Banker's Rounding](#42-bankers-rounding)
   - [4.3 Application: Bungee Jumper Velocity](#43-application-bungee-jumper-velocity)
 - [5. Visualization with Matplotlib](#5-visualization-with-matplotlib)
-  - [5.1 Basic Line Plot](#51-basic-line-plot)
-  - [5.2 Multiple Curves with Legend](#52-multiple-curves-with-legend)
 - [6. Views vs. Copies in NumPy](#6-views-vs-copies-in-numpy)
   - [6.1 Views (Slicing)](#61-views-slicing)
   - [6.2 Copies (Fancy Indexing)](#62-copies-fancy-indexing)
@@ -113,13 +111,10 @@ NumPy provides several functions for creating arrays:
 | `np.zeros(shape)` | Array of zeros | `np.zeros((3, 4))` |
 | `np.ones(shape)` | Array of ones | `np.ones((2, 3))` |
 | `np.eye(n)` | Identity matrix ($`n \times n`$) | `np.eye(3)` |
-| `np.arange(start, stop, step)` | Evenly spaced values (stop excluded) | `np.arange(0, 1, 0.1)` |
-| `np.linspace(start, stop, n)` | $`n`$ evenly spaced values (stop included) | `np.linspace(0, 1, 11)` |
-| `np.logspace(start, stop, n)` | Log-spaced values from $`10^{\text{start}}`$ to $`10^{\text{stop}}`$ | `np.logspace(-1, 2, 4)` |
 
 *Table 1. NumPy array creation functions*
 
-> **Note:** `np.matrix` is no longer recommended (deprecated); always use `np.array` instead. 2D arrays perform matrix multiplication with the `@` operator, and the other matrix operations are provided by the functions in `np.linalg`.
+`np.matrix` is no longer recommended (deprecated); always use `np.array` instead. 2D arrays perform matrix multiplication with the `@` operator, and the other matrix operations are provided by the functions in `np.linalg`.
 
 ```python
 import numpy as np
@@ -185,20 +180,7 @@ x = np.logspace(1, 6, 6, base=2.0)  # [2, 4, 8, 16, 32, 64]
 
 ### 3.1 Arithmetic Operators and Precedence
 
-Python provides the following arithmetic operators:
-
-| Operator | Description | Example | Result |
-|:---------|:-----------|:--------|:-------|
-| `+` | Addition | `3 + 2` | `5` |
-| `-` | Subtraction | `3 - 2` | `1` |
-| `*` | Multiplication (element-wise for arrays) | `3 * 2` | `6` |
-| `/` | Division | `7 / 2` | `3.5` |
-| `//` | Floor division | `7 // 2` | `3` |
-| `%` | Modulus (remainder) | `7 % 2` | `1` |
-| `**` | Exponentiation | `2 ** 3` | `8` |
-| `@` | Matrix multiplication | `A @ B` | Matrix product |
-
-*Table 2. Python arithmetic operators*
+Python's arithmetic operators are `+`, `-`, `*` (elementwise for arrays), `/` (division, `7 / 2` gives `3.5`), `//` (floor division, `7 // 2` gives `3`), `%` (modulus), `**` (exponentiation), and `@` (matrix multiplication).
 
 **Operator precedence** follows standard mathematical convention (PEMDAS). An important subtlety is that **exponentiation is right-to-left associative**:
 
@@ -260,21 +242,7 @@ print(A.T)
 
 ### 4.1 Common Built-in Functions
 
-Python provides several built-in functions that are essential for everyday computation:
-
-| Function | Description | Example |
-|:---------|:-----------|:--------|
-| `abs(x)` | Absolute value (or magnitude for complex) | `abs(-6 + 4j)` → `7.211...` |
-| `round(x, n)` | Round to $`n`$ decimal places | `round(3.14159, 2)` → `3.14` |
-| `min(...)` | Minimum value | `min(3, 1, 4)` → `1` |
-| `max(...)` | Maximum value | `max(3, 1, 4)` → `4` |
-| `len(x)` | Length of a sequence | `len([1, 2, 3])` → `3` |
-| `type(x)` | Type of an object | `type(3.14)` → `<class 'float'>` |
-| `float(x)` | Convert to float | `float('3.14')` → `3.14` |
-| `int(x)` | Convert to integer (truncates) | `int(3.7)` → `3` |
-| `help(x)` | Display documentation | `help(abs)` |
-
-*Table 3. Common Python built-in functions*
+Python provides the built-in functions `abs`, `round`, `min`, `max`, `len`, `type`, `float`, `int`, and `help` for everyday computation. `int` converts to an integer by truncating the fractional part, so `int(3.7)` gives `3`, and `abs` returns the magnitude of a complex number:
 
 ```python
 print(abs(-6 + 4j))  # 7.211102550927978 (magnitude: sqrt(36 + 16))
@@ -293,7 +261,7 @@ print(round(2.5))     # 2 (rounds to nearest even)
 print(round(3.5))     # 4 (rounds to nearest even)
 ```
 
-> **Note:** Python uses banker's rounding (round half to even), so `round(0.5) = 0` and `round(1.5) = 2`. This minimizes cumulative rounding bias in statistical computations.
+Python uses banker's rounding (round half to even), so `round(0.5) = 0` and `round(1.5) = 2`. This minimizes cumulative rounding bias in statistical computations.
 
 ### 4.3 Application: Bungee Jumper Velocity
 
@@ -324,28 +292,7 @@ The `np.tanh()` function operates element-wise on the entire `tm` array, produci
 
 ## 5. Visualization with Matplotlib
 
-### 5.1 Basic Line Plot
-
-**Matplotlib** is the standard plotting library for Python. The `pyplot` module provides a MATLAB-like interface for creating visualizations:
-
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-import math
-
-m, g, cd = 68.1, 9.81, 0.25
-tm = np.linspace(0, 20, 11)
-v = math.sqrt(m * g / cd) * np.tanh(math.sqrt(cd * g / m) * tm)
-
-plt.plot(tm, v)
-plt.xlabel('Time (s)')
-plt.ylabel('Velocity (m/s)')
-plt.title('Bungee Jumper Velocity')
-plt.grid(True)
-plt.show()
-```
-
-### 5.2 Multiple Curves with Legend
+**Matplotlib** is the standard plotting library for Python. The `pyplot` module provides a MATLAB-like interface for creating visualizations.
 
 To compare different scenarios on the same plot, call `plt.plot()` multiple times and use `label` with `plt.legend()`:
 
@@ -428,7 +375,7 @@ x[[1, 2]]  [ 2 | 3 ]               copy: values are copied into a new buffer
 
 *Figure 1. A view created by basic slicing and a copy created by fancy indexing*
 
-> **Note:** This distinction is critical in scientific computing. Modifying a view accidentally changes the original data. Use `.copy()` explicitly when you need an independent copy: `y = x[1:3].copy()`.
+This distinction is critical in scientific computing. Modifying a view accidentally changes the original data. Use `.copy()` explicitly when you need an independent copy: `y = x[1:3].copy()`.
 
 ---
 

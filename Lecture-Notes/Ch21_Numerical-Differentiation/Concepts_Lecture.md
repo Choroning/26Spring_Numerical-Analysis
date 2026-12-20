@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 21
 
@@ -135,7 +135,7 @@ where $`k`$ is the thermal conductivity. The negative sign indicates that heat f
 - A **positive slope** ($`\partial T / \partial x > 0`$) drives a **negative heat flux** (heat flows in the $`-x`$ direction).
 - A **negative slope** ($`\partial T / \partial x < 0`$) drives a **positive heat flux** (heat flows in the $`+x`$ direction).
 
-> **Note:** **Direction of heat flow.** Heat always flows opposite to the temperature gradient. This is a direct physical application of the derivative concept.
+**Direction of heat flow.** Heat always flows opposite to the temperature gradient. This is a direct physical application of the derivative concept.
 
 ---
 
@@ -558,7 +558,7 @@ Compute $`16 \times (\text{first}) - (\text{second})`$:
 
 This is now **$`O(h^6)`$** accurate. In principle the process can be continued, each level eliminating the next even power of $`h`$.
 
-> **Note:** **General pattern.** Richardson extrapolation is a systematic way to accelerate convergence. At each level, the leading error term is cancelled by combining estimates at two different step sizes. For the central difference, whose errors contain only even powers of $`h`$, the $`n`$th level uses the ratio $`4^n`$: the weights are $`\frac{4^n}{4^n - 1}`$ and $`\frac{-1}{4^n - 1}`$.
+**General pattern.** Richardson extrapolation is a systematic way to accelerate convergence. At each level, the leading error term is cancelled by combining estimates at two different step sizes. For the central difference, whose errors contain only even powers of $`h`$, the $`n`$th level uses the ratio $`4^n`$: the weights are $`\frac{4^n}{4^n - 1}`$ and $`\frac{-1}{4^n - 1}`$.
 
 Figure 3 shows how two levels of extrapolation are built from central differences with step sizes $`h`$, $`2h`$, and $`4h`$. The `richardson_diff` function in Section 10.2 computes this table.
 
@@ -650,7 +650,7 @@ The derivative at any point $`x`$ is then:
 f'(x) = y_0 \cdot \frac{2x - x_1 - x_2}{(x_0 - x_1)(x_0 - x_2)} + y_1 \cdot \frac{2x - x_0 - x_2}{(x_1 - x_0)(x_1 - x_2)} + y_2 \cdot \frac{2x - x_0 - x_1}{(x_2 - x_0)(x_2 - x_1)}
 ```
 
-> **Note:** **Relation to equally spaced data.** This approach works for any spacing of the data points. When the points happen to be equally spaced (i.e., $`x_1 - x_0 = x_2 - x_1 = h`$), substituting $`x = x_1`$ into the formula above recovers the standard central difference formula $`f'(x_1) \approx (y_2 - y_0)/(2h)`$.
+**Relation to equally spaced data.** This approach works for any spacing of the data points. When the points happen to be equally spaced (i.e., $`x_1 - x_0 = x_2 - x_1 = h`$), substituting $`x = x_1`$ into the formula above recovers the standard central difference formula $`f'(x_1) \approx (y_2 - y_0)/(2h)`$.
 
 ### 6.3 Differentiating Noisy Data
 
@@ -962,7 +962,7 @@ Its main features are:
 - **JAX** (Python, by Google)
 - **Zygote** (Julia)
 
-> **Note:** **Automatic versus numerical differentiation.** Automatic differentiation is fundamentally different from numerical differentiation. Numerical differentiation approximates derivatives using finite differences and therefore suffers from truncation and roundoff errors. AD instead computes derivatives to the accuracy of machine epsilon by systematically applying the chain rule through every operation in the program.
+> **Note:** **Automatic versus numerical differentiation.** Automatic differentiation is fundamentally different from numerical differentiation. Numerical differentiation approximates derivatives using finite differences and therefore suffers from truncation and roundoff errors. AD instead computes derivatives to the accuracy of machine epsilon by systematically applying the chain rule through every operation in the program. The principles and costs of forward and reverse mode are covered in Chapter 25.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4
 
@@ -542,6 +542,8 @@ print(s32, s64, math.fsum(float(v) for v in x))
 ```
 
 단정밀도로 저장된 0.1은 0.100000001490116이므로, 저장된 값들의 정확한 합은 10000.000149이다. 배정밀도 누산기는 이 값을 정확히 내지만(`math.fsum`은 반올림 오차 없이 합을 구하는 함수이다), 단정밀도 누산기는 9998.557로 상대 오차가 약 $`1.4 \times 10^{-4}`$이다. 합이 커질수록 단정밀도에서 인접한 수의 간격이 커져, 매번 더하는 작은 값 0.1의 상당 부분이 반올림으로 사라지기 때문이다(6.2절). 입력은 낮은 정밀도로 저장하더라도 곱과 합은 높은 정밀도로 계산하는 이 방식을 **확장 정밀도 누산(extended-precision accumulation)** 이라고 하며, 내적처럼 많은 항을 더하는 계산에서 반올림 오차의 누적을 줄이는 기본 방법이다.
+
+> **보충:** **저정밀도 형식과 혼합 정밀도.** 기계학습은 16비트 형식을 많이 쓴다. IEEE 반정밀도(`float16`)는 가수가 10비트여서 머신 엡실론이 $`2^{-10} \approx 9.77 \times 10^{-4}`$이고 최댓값이 65504이며, `np.finfo(np.float16)`로 확인할 수 있다 [3]. `bfloat16`은 `float32`와 동적 범위가 같고 메모리는 절반만 쓰며, `float32`로 바꿀 때 가수 비트에 0을 16개 채우므로 [6] 가수가 7비트, 머신 엡실론이 $`2^{-7} \approx 7.8 \times 10^{-3}`$이다. 위 실험에서 누산기를 `float16`으로 두고 덧셈 결과를 매번 `float16`으로 반올림하면 합이 256에서 더 늘지 않는다. 256 근처에서 인접한 `float16` 수의 간격이 0.25여서 더하는 0.1이 반올림으로 사라지기 때문이다(6.2절). 그래서 혼합 정밀도 학습은 가중치, 활성값, 기울기를 반정밀도로 저장하되, 내적의 부분곱은 단정밀도 값에 누적하고 가중치의 단정밀도 사본을 따로 두어 갱신을 누적한다 [7].
 
 ---
 
@@ -1370,3 +1372,5 @@ h_vals, errors = step_size_analysis(f, df_true, 0.5)
 3. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
 4. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
 5. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+6. Google Cloud, "Improve your model's performance with bfloat16," *Cloud TPU Documentation*. [Online]. Available: https://docs.cloud.google.com/tpu/docs/bfloat16
+7. P. Micikevicius, S. Narang, J. Alben, G. Diamos, E. Elsen, D. Garcia, B. Ginsburg, M. Houston, O. Kuchaiev, G. Venkatesh, and H. Wu, "Mixed precision training," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2018. [Online]. Available: https://arxiv.org/abs/1710.03740

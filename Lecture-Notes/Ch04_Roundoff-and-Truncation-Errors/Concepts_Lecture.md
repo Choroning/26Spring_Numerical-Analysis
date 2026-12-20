@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4
 
@@ -542,6 +542,8 @@ print(s32, s64, math.fsum(float(v) for v in x))
 ```
 
 The value 0.1 stored in single precision is 0.100000001490116, so the exact sum of the stored values is 10000.000149. The double-precision accumulator gives this value exactly (`math.fsum` computes a sum without roundoff error), whereas the single-precision accumulator gives 9998.557, a relative error of about $`1.4 \times 10^{-4}`$. As the sum grows, the spacing between adjacent single-precision numbers grows, so a large part of the small value 0.1 added each time is lost to rounding (Section 6.2). Computing products and sums in higher precision even when the inputs are stored in lower precision is called **extended-precision accumulation**, and it is a basic way to reduce the accumulation of roundoff error in computations that add many terms, such as inner products.
+
+> **Supplement:** **Low-precision formats and mixed precision.** Machine learning makes heavy use of 16-bit formats. IEEE half precision (`float16`) has a 10-bit mantissa, so its machine epsilon is $`2^{-10} \approx 9.77 \times 10^{-4}`$ and its largest value is 65504, which can be checked with `np.finfo(np.float16)` [3]. `bfloat16` has the same dynamic range as `float32` and uses half the memory, and converting it to `float32` pads 16 zeros into the mantissa bits [6], so its mantissa has 7 bits and its machine epsilon is $`2^{-7} \approx 7.8 \times 10^{-3}`$. If the experiment above keeps the accumulator in `float16` and rounds the sum to `float16` after every addition, the sum stops growing at 256. Near 256 the spacing of adjacent `float16` numbers is 0.25, so each added 0.1 is lost to rounding (Section 6.2). Mixed precision training therefore stores weights, activations, and gradients in half precision, but accumulates the partial products of dot products into a single-precision value and keeps a separate single-precision copy of the weights to accumulate the updates [7].
 
 ---
 
@@ -1370,3 +1372,5 @@ Running this code prints `Optimal h ≈ 1.00e-08, min error ≈ 8.89e-09`. Among
 3. NumPy Developers, "numpy.finfo," *NumPy Reference*. [Online]. Available: https://numpy.org/doc/stable/reference/generated/numpy.finfo.html
 4. Python Software Foundation, "Floating-Point Arithmetic: Issues and Limitations," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/tutorial/floatingpoint.html
 5. D. Goldberg, "What every computer scientist should know about floating-point arithmetic," *ACM Computing Surveys*, vol. 23, no. 1, pp. 5-48, 1991. [Online]. Available: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+6. Google Cloud, "Improve your model's performance with bfloat16," *Cloud TPU Documentation*. [Online]. Available: https://docs.cloud.google.com/tpu/docs/bfloat16
+7. P. Micikevicius, S. Narang, J. Alben, G. Diamos, E. Elsen, D. Garcia, B. Ginsburg, M. Houston, O. Kuchaiev, G. Venkatesh, and H. Wu, "Mixed precision training," in *Proc. Int. Conf. Learning Representations (ICLR)*, 2018. [Online]. Available: https://arxiv.org/abs/1710.03740

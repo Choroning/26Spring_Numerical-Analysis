@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -93,6 +93,8 @@
 | 15주차 | 6/9 | 미분방정식의 풀이 (24장) | N27_Ch23-StiffODE<br>N28_Ch24-BVP |
 | 16주차 | 6/16 | 기말고사 | - |
 
+`Ch25`\~`Ch26`은 수업에서 다루지 않은 자동 미분, 그리고 경사 하강법의 변형과 quasi-Newton 방법을 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+
 ---
 
 <br>
@@ -104,3 +106,4 @@
 | 교재 | S. C. Chapra and D. E. Clough, *Applied Numerical Methods with Python for Engineers and Scientists*. New York, NY, USA: McGraw-Hill, 2022. |
 | 강의자료 | 교재 저자(Chapra, Clough)의 슬라이드를 바탕으로 한 교수자 제공 슬라이드와 온라인 강의 영상 |
 | 실습 자료 | 교수자가 배포한 Jupyter 노트북 실습 자료(Lab01~Lab15) |
+| 보충 단원 참고 자료 | 25장: A. G. Baydin, B. A. Pearlmutter, A. A. Radul, and J. M. Siskind, "Automatic differentiation in machine learning: A survey," *Journal of Machine Learning Research*, vol. 18, no. 153, pp. 1-43, 2018.<br>26장: L. Bottou, F. E. Curtis, and J. Nocedal, "Optimization methods for large-scale machine learning," arXiv:1606.04838v3, 2018. |

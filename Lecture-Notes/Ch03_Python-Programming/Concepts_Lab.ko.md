@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 3
 
@@ -40,7 +40,7 @@
   - [6.1 람다 함수](#61-람다-함수)
   - [6.2 클로저와 고차 함수](#62-클로저와-고차-함수)
   - [6.3 functools.partial](#63-functoolspartial)
-  - [6.4 zip, filter, 컴프리헨션](#64-zip-filter-컴프리헨션)
+  - [6.4 컴프리헨션](#64-컴프리헨션)
 - [7. 예외 처리](#7-예외-처리)
 - [8. 데코레이터](#8-데코레이터)
 - [9. OOP 기초](#9-oop-기초)
@@ -53,6 +53,7 @@
   - [11.3 대용량 데이터를 위한 배치 제너레이터](#113-대용량-데이터를-위한-배치-제너레이터)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -89,7 +90,7 @@ v = math.sqrt(m * g / cd) * math.tanh(math.sqrt(cd * g / m) * t)
 print(f'velocity = {v:.4f} m/s')  # velocity = 33.1022 m/s
 ```
 
-> **참고:** `scipy.constants`는 완전한 정밀도의 물리 상수를 제공한다. `pc.g`는 표준 중력 가속도($`9.80665`$ m/s$`^2`$)를 제공하며, 이는 일반적으로 사용되는 근사값 $`9.81`$ m/s$`^2`$와 약간 다르다.
+`scipy.constants`는 완전한 정밀도의 물리 상수를 제공한다. `pc.g`는 표준 중력 가속도($`9.80665`$ m/s$`^2`$)를 제공하며, 이는 일반적으로 사용되는 근사값 $`9.81`$ m/s$`^2`$와 약간 다르다.
 
 ### 1.2 함수로 리팩토링
 
@@ -147,7 +148,7 @@ print(f'n={count}, mean={mean:.2f}, std={std:.2f}')
 # n=5, mean=3.38, std=1.61
 ```
 
-> **참고:** 표준 편차 공식의 분모에 $`n-1`$을 사용하는 것(Bessel 보정, Bessel's Correction)은 모집단 표준 편차가 아닌 **표본(Sample)** 표준 편차를 계산하기 때문이다. 실제 모집단 평균 대신 표본 평균을 사용하면 편차의 제곱합이 작게 나오는데, $`n-1`$로 나누면 분산 추정의 이 편향이 보정되어 표본 분산이 불편 추정량이 된다. 그 제곱근인 표본 표준 편차에는 작은 편향이 남는다.
+표준 편차 공식의 분모에 $`n-1`$을 사용하는 것(Bessel 보정, Bessel's Correction)은 모집단 표준 편차가 아닌 **표본(Sample)** 표준 편차를 계산하기 때문이다. 실제 모집단 평균 대신 표본 평균을 사용하면 편차의 제곱합이 작게 나오는데, $`n-1`$로 나누면 분산 추정의 이 편향이 보정되어 표본 분산이 불편 추정량이 된다. 그 제곱근인 표본 표준 편차에는 작은 편향이 남는다.
 
 ---
 
@@ -257,7 +258,7 @@ def outer():
 outer()
 ```
 
-> **참고:** `global`과 `nonlocal`의 과도한 사용은 코드를 이해하고 디버깅하기 어렵게 만든다. 값을 인수로 전달하고 결과를 반환하는 것이 좋다.
+`global`과 `nonlocal`의 과도한 사용은 코드를 이해하고 디버깅하기 어렵게 만든다. 값을 인수로 전달하고 결과를 반환하는 것이 좋다.
 
 ---
 
@@ -403,7 +404,7 @@ print(data['time'])        # access by name
 print(data['temperature'])
 ```
 
-> **참고:** 바이너리 파일(`.npy`, `.npz`)은 사람이 읽을 수 없지만, 텍스트 파일보다 훨씬 빠르고 컴팩트하다. 다른 도구(Excel, R 등)와의 상호 운용이 필요할 때는 텍스트 형식을, Python 워크플로우 내의 중간 결과에는 바이너리 형식을 사용하라.
+바이너리 파일(`.npy`, `.npz`)은 사람이 읽을 수 없지만, 텍스트 파일보다 훨씬 빠르고 컴팩트하다. 다른 도구(Excel, R 등)와의 상호 운용이 필요할 때는 텍스트 형식을, Python 워크플로우 내의 중간 결과에는 바이너리 형식을 사용하라.
 
 ---
 
@@ -526,13 +527,7 @@ f1 = lambda x, y: x ** 2 + y ** 2
 print(f1(3, 4))  # 25
 ```
 
-람다는 다른 함수에 직접 전달되는 짧은 일회용 함수로 가장 유용하다:
-
-```python
-data = [(1, 'b'), (3, 'a'), (2, 'c')]
-sorted_data = sorted(data, key=lambda item: item[1])
-print(sorted_data)  # [(3, 'a'), (1, 'b'), (2, 'c')]
-```
+람다는 `sorted(data, key=lambda item: item[1])`처럼 다른 함수에 직접 전달되는 짧은 일회용 함수로 가장 유용하다. 이 식은 튜플의 리스트 `data`를 각 튜플의 둘째 원소를 기준으로 정렬한다.
 
 ### 6.2 클로저와 고차 함수
 
@@ -585,49 +580,17 @@ print(cube(5))    # 125
 
 이는 함수의 시그니처를 다른 함수가 기대하는 것과 맞추어야 할 때 유용하다. 예를 들어, ODE 풀이기가 `f(t, y)`를 기대하지만 함수에 추가 매개변수가 있는 경우, `partial`로 그 추가 매개변수를 고정할 수 있다.
 
-### 6.4 zip, filter, 컴프리헨션
+### 6.4 컴프리헨션
 
-**`zip`** 은 여러 이터러블의 요소를 쌍으로 묶는다:
-
-```python
-names = ['Alice', 'Bob']
-scores = [95, 87]
-
-for name, score in zip(names, scores):
-    print(f'{name}: {score}')
-# Alice: 95
-# Bob: 87
-```
-
-**`filter`** 는 조건을 만족하는 요소를 선택한다:
+**컴프리헨션(Comprehensions)** 은 반복 가능한 객체로부터 리스트, 딕셔너리, 집합을 한 식으로 만드는 구문으로, `map`과 `filter`의 간결한 대안이다. 여러 시퀀스의 원소를 쌍으로 묶는 `zip`과 함께 자주 쓴다:
 
 ```python
-def even(x):
-    return x % 2 == 0
-
-print(list(filter(even, range(10))))  # [0, 2, 4, 6, 8]
+squares = [x ** 2 for x in range(10)]           # map
+evens = [x for x in range(10) if x % 2 == 0]    # filter
+d = {n: s for n, s in zip(['Alice', 'Bob'], [95, 87])}
+print(evens)  # [0, 2, 4, 6, 8]
+print(d)      # {'Alice': 95, 'Bob': 87}
 ```
-
-**컴프리헨션(Comprehensions)** 은 `map`과 `filter`의 간결하고 파이썬다운 대안이다:
-
-```python
-# List comprehension (replaces map + filter)
-squares = [x ** 2 for x in range(10)]
-# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
-
-evens = [x for x in range(10) if x % 2 == 0]
-# [0, 2, 4, 6, 8]
-
-# Dictionary comprehension
-d = {name: score for name, score in zip(names, scores)}
-# {'Alice': 95, 'Bob': 87}
-
-# Set comprehension
-unique_remainders = {x % 3 for x in range(10)}
-# {0, 1, 2}
-```
-
-> **참고:** 현대 Python에서는 `map`과 `filter`보다 컴프리헨션이 일반적으로 선호되는데, 가독성이 더 높기 때문이다. 다만 `map(str, data)`처럼 내장 함수를 적용할 때는 `map`이 약간 더 빠를 수 있고, 람다를 넘기면 함수 호출 비용 때문에 대체로 컴프리헨션보다 느리다.
 
 ---
 
@@ -686,37 +649,7 @@ finally:
 
 ## 8. 데코레이터
 
-**데코레이터(Decorator)** 는 다른 함수를 받아 동작을 확장하고 수정된 함수를 반환하는 함수이다. 데코레이터는 `@` 구문을 사용한다:
-
-```python
-def simple_decorator(func):
-    def wrapper(*args, **kwargs):
-        print(f'Calling {func.__name__}...')
-        result = func(*args, **kwargs)
-        print(f'{func.__name__} finished.')
-        return result
-    return wrapper
-
-@simple_decorator
-def greet(name):
-    print(f'Hello, {name}!')
-
-greet('Alice')
-# Output:
-# Calling greet...
-# Hello, Alice!
-# greet finished.
-```
-
-`greet` 위의 `@simple_decorator` 구문은 다음과 동일하다:
-
-```python
-greet = simple_decorator(greet)
-```
-
-> **[프로그래밍언어]** **문법적 설탕(syntactic sugar)** 은 언어가 표현할 수 있는 것을 늘리지 않고 기존 구문을 더 짧게 쓰게 해 주는 구문이다. 데코레이터는 고차 함수에 함수를 넘기고 그 결과로 이름을 다시 묶는 `func = decorator(func)`를 함수 정의 위의 `@decorator` 한 줄로 쓰게 해 주므로, 웹 프레임워크(Flask 라우트), 테스팅, 로깅처럼 여러 함수에 같은 동작을 덧붙이는 곳에서 널리 사용된다.
-
-실용적인 예시로, 실행 시간을 측정하는 데코레이터는 다음과 같다:
+**데코레이터(Decorator)** 는 다른 함수를 받아 동작을 확장하고 수정된 함수를 반환하는 함수이다. 데코레이터는 `@` 구문을 사용한다. 실용적인 예시로, 실행 시간을 측정하는 데코레이터는 다음과 같다:
 
 ```python
 import time
@@ -737,6 +670,14 @@ def slow_function():
 
 slow_function()  # slow_function took 1.00XXs
 ```
+
+`slow_function` 위의 `@timer` 구문은 다음과 동일하다:
+
+```python
+slow_function = timer(slow_function)
+```
+
+> **[프로그래밍언어]** **문법적 설탕(syntactic sugar)** 은 언어가 표현할 수 있는 것을 늘리지 않고 기존 구문을 더 짧게 쓰게 해 주는 구문이다. 데코레이터는 고차 함수에 함수를 넘기고 그 결과로 이름을 다시 묶는 `func = decorator(func)`를 함수 정의 위의 `@decorator` 한 줄로 쓰게 해 주므로, 웹 프레임워크(Flask 라우트), 테스팅, 로깅처럼 여러 함수에 같은 동작을 덧붙이는 곳에서 널리 사용된다.
 
 ---
 
@@ -777,7 +718,7 @@ print(str(s))   # Alice: avg=91.7
 
 ### 9.2 데이터클래스
 
-`@dataclass` 데코레이터(Python 3.7+)는 `__init__`, `__repr__`, 동등 비교 메서드 `__eq__`를 자동으로 생성하여 보일러플레이트를 제거한다. 대소 비교 메서드는 `@dataclass(order=True)`로 지정해야 생성된다:
+`@dataclass` 데코레이터(Python 3.7+)는 `__init__`, `__repr__`, 동등 비교 메서드 `__eq__`를 자동으로 생성하여 보일러플레이트를 제거한다. 대소 비교 메서드는 `@dataclass(order=True)`로 지정해야 생성된다. `@property` 데코레이터는 메서드를 읽기 전용 속성으로 바꾸어 괄호 없이 접근할 수 있게 한다:
 
 ```python
 from dataclasses import dataclass
@@ -791,40 +732,10 @@ class Student:
     def average(self):
         return sum(self.scores) / len(self.scores)
 
-    @property
-    def grade(self):
-        avg = self.average
-        if avg >= 90:
-            return 'A'
-        elif avg >= 80:
-            return 'B'
-        elif avg >= 70:
-            return 'C'
-        else:
-            return 'F'
+s = Student('Alice', [95, 88, 92])
+print(s)  # Student(name='Alice', scores=[95, 88, 92])
+print(f'{s.average:.1f}')  # 91.7
 ```
-
-`@property` 데코레이터는 메서드를 읽기 전용 속성으로 변환하여, 괄호 없이 접근할 수 있게 한다:
-
-```python
-students = [
-    Student('Alice', [95, 88, 92]),
-    Student('Bob', [72, 85, 68]),
-]
-
-for s in students:
-    print(f'{s.name}: avg={s.average:.1f}, grade={s.grade}')
-# Alice: avg=91.7, grade=A
-# Bob: avg=75.0, grade=C
-
-# Sort by average (descending)
-ranked = sorted(students, key=lambda s: s.average, reverse=True)
-print(ranked)
-# [Student(name='Alice', scores=[95, 88, 92]),
-#  Student(name='Bob', scores=[72, 85, 68])]
-```
-
-> **참고:** 데이터클래스는 현대 Python에서 단순한 데이터 보유 클래스를 만드는 데 선호되는 방법이다. 수동으로 `__init__`을 작성하는 것에 비해 보일러플레이트를 줄이고 코드를 더 깔끔하고 오류가 적게 만든다.
 
 ---
 
@@ -832,41 +743,23 @@ print(ranked)
 
 ## 10. 타입 힌트
 
-**타입 힌트(Type Hints)**(PEP 484)는 함수 매개변수와 반환값의 예상 타입을 문서화한다. 실행 시점에 타입을 강제하지는 않지만 더 나은 IDE 지원, 문서화, 정적 분석을 가능하게 한다:
+**타입 힌트(Type Hints)**(PEP 484)는 함수 매개변수와 반환값의 예상 타입을 문서화한다. 실행 시점에 타입을 강제하지는 않지만 IDE 지원, 문서화, 정적 분석을 돕는다. Python 3.9부터는 `list[int]`처럼 내장 타입에 바로 요소 타입을 쓰고, 3.10부터는 `int | None`처럼 `|`로 여러 타입을 묶는다 [1]:
 
 ```python
-from typing import List, Optional, Tuple
+import random
 
-def train_test_split_idx(
-    n: int,
-    train_ratio: float = 0.8,
-    seed: Optional[int] = None
-) -> Tuple[List[int], List[int]]:
-    """Split indices into train and test sets.
+def split_idx(n: int, ratio: float = 0.8,
+              seed: int | None = None
+              ) -> tuple[list[int], list[int]]:
+    """Shuffle 0..n-1 and split into train and test indices."""
+    rng = random.Random(seed)
+    idx = list(range(n))
+    rng.shuffle(idx)
+    k = int(n * ratio)
+    return idx[:k], idx[k:]
 
-    Parameters:
-        n: total number of samples
-        train_ratio: fraction of data for training (default 0.8)
-        seed: random seed for reproducibility (None = no seed)
-
-    Returns:
-        Tuple of (train_indices, test_indices)
-    """
-    import random
-    if seed is not None:
-        random.seed(seed)
-    indices = list(range(n))
-    random.shuffle(indices)
-    split = int(n * train_ratio)
-    return indices[:split], indices[split:]
-```
-
-사용법은 다음과 같다:
-
-```python
-train_idx, test_idx = train_test_split_idx(100, train_ratio=0.7, seed=42)
-print(f'Train: {len(train_idx)} samples, Test: {len(test_idx)} samples')
-# Train: 70 samples, Test: 30 samples
+train_idx, test_idx = split_idx(100, ratio=0.7, seed=42)
+print(len(train_idx), len(test_idx))  # 70 30
 ```
 
 주요 타입 힌트는 다음과 같다:
@@ -874,15 +767,15 @@ print(f'Train: {len(train_idx)} samples, Test: {len(test_idx)} samples')
 | 힌트 | 의미 |
 |:-----|:--------|
 | `int`, `float`, `str` | 기본 타입 |
-| `List[int]` | 정수 리스트 |
-| `Tuple[int, float]` | 특정 요소 타입의 튜플 |
-| `Optional[int]` | `int` 또는 `None` |
-| `Dict[str, float]` | 문자열 키와 실수 값의 딕셔너리 |
-| `Callable[[int], float]` | `int`를 받아 `float`를 반환하는 함수 |
+| `list[int]` | 정수 리스트 |
+| `tuple[int, float]` | 특정 요소 타입의 튜플 |
+| `int \| None` | `int` 또는 `None` |
+| `dict[str, float]` | 문자열 키와 실수 값의 딕셔너리 |
+| `Callable[[int], float]` | `int`를 받아 `float`를 반환하는 함수(`collections.abc`에서 임포트) |
 
 *표 4. 주요 타입 힌트와 의미*
 
-> **참고:** Python 3.9+부터는 `typing`에서 임포트하는 대신 내장 타입을 직접 사용할 수 있다(`list[int]`, `tuple[int, float]`). Python 3.10+부터는 `X | None`이 `Optional[X]`를 대체한다.
+예전 코드의 `List[int]`, `Tuple[int, float]`, `Dict[str, float]`, `Optional[int]`, `typing.Callable`은 위 표의 표기와 같은 뜻이다. 이 가운데 `List`, `Tuple`, `Dict`, `typing.Callable`은 Python 3.9에서 폐기 예정(deprecated)이 되었지만 경고 없이 계속 동작하며, 제거 시점은 정해지지 않았다 [1].
 
 ---
 
@@ -953,20 +846,6 @@ for batch in batch_generator(data, 30):
 
 > **[프로그래밍언어]** **지연 평가(lazy evaluation)** 는 식의 값을 실제로 필요해질 때까지 계산하지 않는 평가 전략이다. 제너레이터는 이 전략을 반복에 적용하여 `yield`에서 실행을 멈추고 다음 값에 필요한 상태만 유지하므로, 사용 가능한 RAM보다 큰 데이터셋도 한 부분씩 처리할 수 있다.
 
-또 다른 실용적인 예시로, 대용량 파일 전체를 메모리에 로드하지 않고 한 줄씩 읽는 제너레이터는 다음과 같다:
-
-```python
-def read_large_file(filepath):
-    """Yield lines from a large file one at a time."""
-    with open(filepath, 'r') as f:
-        for line in f:
-            yield line.strip()
-
-# Process a 10GB file without running out of memory
-# for line in read_large_file('huge_data.txt'):
-#     process(line)
-```
-
 ---
 
 <br>
@@ -984,7 +863,7 @@ def read_large_file(filepath):
 | 예외 | `try`/`except`/`else`/`finally`로 오류를 처리한다. |
 | 데코레이터 | `@decorator`는 `func = decorator(func)`의 문법적 설탕이다. |
 | OOP | `__init__`으로 객체를 초기화하고, `@dataclass`와 `@property`로 보일러플레이트를 줄인다. |
-| 타입 힌트 | `int`, `List[int]`, `Optional[...]`, `Tuple[...]`로 예상 타입을 문서화하며, 실행 시점에 강제되지는 않는다. |
+| 타입 힌트 | `int`, `list[int]`, `int \| None`, `tuple[...]`로 예상 타입을 문서화하며, 실행 시점에 강제되지는 않는다. |
 | 제너레이터 | `yield`를 사용한 지연 평가로 메모리 효율적인 반복을 제공한다. |
 
 ---
@@ -1037,3 +916,11 @@ def read_large_file(filepath):
    4, 4, 2이다. 시작 인덱스가 0, 4, 8이므로 `data[0:4]`, `data[4:8]`, `data[8:12]`가 생성되며, 마지막 슬라이스는 배열 끝에서 잘려 원소가 2개이다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. Python Software Foundation, "typing: Support for type hints," *Python 3 Documentation*. [Online]. Available: https://docs.python.org/3/library/typing.html

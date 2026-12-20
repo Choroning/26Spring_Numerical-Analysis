@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 12
 
@@ -406,15 +406,7 @@ Since $`\tilde{D}`$ is diagonal, its inverse is obtained directly from the recip
 
 ### 5.4 Jacobi Iteration Example
 
-The system of Example 12.1 is solved by the Jacobi method from the same initial guess $`\{x\}^0 = \{0, 0, 0\}`$. In the first iteration all previous values are zero, so $`x_1^1 = 7.85/3 = 2.616667`$, $`x_2^1 = -19.3/7 = -2.757143`$, and $`x_3^1 = 71.4/10 = 7.14`$. Unlike the Gauss-Seidel method, $`x_2^1`$ does not use $`x_1^1`$, so $`x_2^1`$ is not $`-2.794524`$. The second iteration uses only the values of the first iteration.
-
-```math
-x_1^2 = \frac{7.85 + 0.1(-2.757143) + 0.2(7.14)}{3} = 3.000762, \quad x_2^2 = \frac{-19.3 - 0.1(2.616667) + 0.3(7.14)}{7} = -2.488524
-```
-
-```math
-x_3^2 = \frac{71.4 - 0.3(2.616667) + 0.2(-2.757143)}{10} = 7.006357
-```
+The system of Example 12.1 is solved by the Jacobi method from the same initial guess $`\{x\}^0 = \{0, 0, 0\}`$. In the first iteration all previous values are zero, so $`x_1^1 = 7.85/3 = 2.616667`$, $`x_2^1 = -19.3/7 = -2.757143`$, and $`x_3^1 = 71.4/10 = 7.14`$. Unlike the Gauss-Seidel method, $`x_2^1`$ does not use $`x_1^1`$, so $`x_2^1`$ is not $`-2.794524`$. From the second iteration on, too, only the values of the previous iteration are used.
 
 Continuing the iteration and comparing the maximum error from the true solution $`(3,\ -2.5,\ 7)`$ with that of the Gauss-Seidel method gives the following.
 
@@ -503,111 +495,25 @@ Moving the terms with superscript new to the left and those with old to the righ
 
 ### 6.5 Example 12.2: Relaxation with lambda = 1.2
 
-**Given:** $`\lambda = 1.2`$, $`\varepsilon_s = 10\%`$
-
-**Original system:**
+Solve the following system with $`\lambda = 1.2`$ and the stopping criterion $`\varepsilon_s = 10\%`$.
 
 ```math
--3x_1 + 12x_2 = 9
+-3x_1 + 12x_2 = 9, \qquad 10x_1 - 2x_2 = 8
 ```
 
-```math
-10x_1 - 2x_2 = 8
-```
-
-**Step 1 (swap rows):** Swap the two rows to obtain diagonal dominance.
-
-```math
-10x_1 - 2x_2 = 8
-```
-
-```math
--3x_1 + 12x_2 = 9
-```
-
-After swapping, $`|10| > |-2|`$ and $`|12| > |-3|`$, so the system is now diagonally dominant.
-
-Solving each equation for its unknown on the diagonal:
+In this order the system is not diagonally dominant, so swap the two rows to write $`10x_1 - 2x_2 = 8`$ and $`-3x_1 + 12x_2 = 9`$. Then $`|10| > |-2|`$ and $`|12| > |-3|`$, so the system is diagonally dominant. Solving each equation for its unknown on the diagonal gives the following Gauss-Seidel updates.
 
 ```math
 x_1^{j} = \frac{8 + 2x_2^{j-1}}{10}, \quad x_2^{j} = \frac{9 + 3x_1^{j}}{12}
 ```
 
-**Iteration 1** (initial guess $`x_1^0 = 0`$, $`x_2^0 = 0`$):
+Iteration 1 starts from the initial guess $`x_1^0 = x_2^0 = 0`$. Applying the relaxation of Section 6.1 to the Gauss-Seidel value $`x_1^1 = 0.8`$ gives $`x_1^{\text{new}} = 1.2(0.8) + (-0.2)(0) = 0.96`$. As in Section 6.3, this relaxed value is used to compute $`x_2^1 = (9 + 3(0.96))/12 = 0.99`$, and relaxing again gives $`x_2^{\text{new}} = 1.2(0.99) + (-0.2)(0) = 1.188`$. Continuing the same updates, the values after relaxation and the approximate relative errors $`\varepsilon_{a,i} = |(x_i^{\text{new}} - x_i^{\text{old}})/x_i^{\text{new}}| \times 100\%`$ are as follows.
 
-Gauss-Seidel step:
+- Iteration 1: $`(x_1, x_2) = (0.96,\ 1.188)`$
+- Iteration 2: $`(x_1, x_2) = (1.05312,\ 0.978336)`$, $`\varepsilon_{a,1} = 8.84\%`$, $`\varepsilon_{a,2} = 21.43\%`$
+- Iteration 3: $`(x_1, x_2) = (0.984177,\ 0.999586)`$, $`\varepsilon_{a,1} = 7.01\%`$, $`\varepsilon_{a,2} = 2.13\%`$
 
-```math
-x_1^1 = \frac{8 + 2(0)}{10} = 0.8
-```
-
-Apply relaxation:
-
-```math
-x_1^{\text{new}} = \lambda \cdot x_1^1 + (1-\lambda) \cdot x_1^0 = 1.2(0.8) + (-0.2)(0) = 0.96
-```
-
-Gauss-Seidel step (using relaxed $`x_1^{\text{new}} = 0.96`$):
-
-```math
-x_2^1 = \frac{9 + 3(0.96)}{12} = 0.99
-```
-
-Apply relaxation:
-
-```math
-x_2^{\text{new}} = 1.2(0.99) + (-0.2)(0) = 1.188
-```
-
-**Iteration 2** (using the relaxed values from iteration 1, $`x_1 = 0.96`$, $`x_2 = 1.188`$):
-
-Gauss-Seidel step:
-
-```math
-x_1^2 = \frac{8 + 2(1.188)}{10} = 1.0376
-```
-
-Apply relaxation:
-
-```math
-x_1^{\text{new}} = 1.2(1.0376) + (-0.2)(0.96) = 1.05312
-```
-
-Gauss-Seidel step:
-
-```math
-x_2^2 = \frac{9 + 3(1.05312)}{12} = 1.01328
-```
-
-Apply relaxation:
-
-```math
-x_2^{\text{new}} = 1.2(1.01328) + (-0.2)(1.188) = 0.978336
-```
-
-Relative errors:
-
-```math
-\varepsilon_{a,1} = \left|\frac{1.05312 - 0.96}{1.05312}\right| \times 100\% = 8.84\%
-```
-
-```math
-\varepsilon_{a,2} = \left|\frac{0.978336 - 1.188}{0.978336}\right| \times 100\% = 21.43\%
-```
-
-Since $`\varepsilon_{a,2} > \varepsilon_s = 10\%`$, we continue iterating.
-
-**Iteration 3** (values after relaxation):
-
-```math
-x_1^3 = 0.984177, \quad \varepsilon_{a,1} = 7.01\%
-```
-
-```math
-x_2^3 = 0.999586, \quad \varepsilon_{a,2} = 2.13\%
-```
-
-Both errors are below $`10\%`$, so the iteration stops. The true solution is $`x_1 = 1`$, $`x_2 = 1`$.
+At iteration 2, $`\varepsilon_{a,2} > \varepsilon_s = 10\%`$, so the iteration continues, and at iteration 3 both errors fall below $`10\%`$ and the iteration stops. The true solution is $`x_1 = 1`$, $`x_2 = 1`$. That $`x_1`$ moves through 0.96, 1.053, and 0.984 on both sides of the true value is because over-relaxation with $`\lambda > 1`$ steps one stride beyond the Gauss-Seidel value.
 
 ### 6.6 Relaxation Factor and Convergence Rate
 
@@ -766,6 +672,8 @@ Given $`A\mathbf{v} = \lambda\mathbf{v}`$ where $`\mathbf{v}`$ is an eigenvector
 Therefore $`(1 - \lambda)`$ is an eigenvalue of $`[I - A]`$ with the same eigenvector $`\mathbf{v}`$.
 
 **Consequence:** Without preconditioning, all eigenvalues of $`A`$ must be inside a unit circle centered at $`1`$ in the complex plane for the iteration to converge.
+
+> **Supplement:** **Krylov subspace methods and the conjugate gradient method.** The iteration of Eq. (3) is a stationary iteration that uses the same $`P`$ and the same update rule at every step. The **conjugate gradient method (CG)**, widely used for large sparse linear systems, chooses a new update direction and step length at every iteration within the Krylov subspace $`\mathrm{span}\{\mathbf{r}_0, A\mathbf{r}_0, \ldots, A^{k-1}\mathbf{r}_0\}`$ built by repeatedly multiplying the residual by $`A`$, and it is used when $`A`$ is symmetric positive definite [2]. SciPy's `scipy.sparse.linalg.cg` also accepts $`A`$ as a linear operator that computes the product $`A\mathbf{x}`$ instead of a matrix, and its preconditioner `M` takes a symmetric positive definite matrix that approximates $`A^{-1}`$. A good preconditioner makes the condition number of `M @ A` smaller than that of $`A`$ and reduces the number of iterations needed to reach a given tolerance [2]. Since the $`P`$ of Section 7.1 approximates $`A`$, `M` corresponds to multiplying by $`P^{-1}`$, that is, to solving a linear system with $`P`$.
 
 ---
 
@@ -1154,3 +1062,4 @@ The following mistakes are common when using iterative methods.
 ## References
 
 1. SciPy Developers, "scipy.optimize.root," *SciPy Documentation*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root.html
+2. SciPy Developers, "scipy.sparse.linalg.cg," *SciPy Documentation*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html

@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -93,6 +93,8 @@
 | W15 | 6/9 | Solving differential equations (Chapter 24) | N27_Ch23-StiffODE<br>N28_Ch24-BVP |
 | W16 | 6/16 | Final exam | - |
 
+`Ch25`-`Ch26` are supplementary units on automatic differentiation and on gradient descent variants and quasi-Newton methods, which the course did not cover, so they correspond to no week in the progress table above.
+
 ---
 
 <br>
@@ -104,3 +106,4 @@
 | Textbook | S. C. Chapra and D. E. Clough, *Applied Numerical Methods with Python for Engineers and Scientists*. New York, NY, USA: McGraw-Hill, 2022. |
 | Lecture slides | Slides provided by the instructor, based on the slides by the textbook authors (Chapra and Clough), and online video lectures |
 | Lab materials | Jupyter notebook lab materials distributed by the instructor (Lab01-Lab15) |
+| Supplementary-Unit Reference | Chapter 25: A. G. Baydin, B. A. Pearlmutter, A. A. Radul, and J. M. Siskind, "Automatic differentiation in machine learning: A survey," *Journal of Machine Learning Research*, vol. 18, no. 153, pp. 1-43, 2018.<br>Chapter 26: L. Bottou, F. E. Curtis, and J. Nocedal, "Optimization methods for large-scale machine learning," arXiv:1606.04838v3, 2018. |

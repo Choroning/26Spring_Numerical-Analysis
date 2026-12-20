@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 2
 
@@ -543,31 +543,7 @@ NumPy 문서는 선형대수에서도 `np.matrix` 대신 일반 배열을 쓰라
 
 ## 4. 유용한 NumPy/SciPy 함수
 
-다음 함수들은 이후의 수치 계산 전반에서 자주 사용된다.
-
-**배열 생성:**
-
-| 함수 | 설명 | 예시 |
-|:---------|:-----------|:--------|
-| `np.linspace(start, stop, num)` | 균등 간격 점 | `np.linspace(0, 1, 5)` $`\to`$ `[0, 0.25, 0.5, 0.75, 1]` |
-| `np.arange(start, stop, step)` | 스텝 크기로 균등 간격 | `np.arange(0, 1, 0.2)` $`\to`$ `[0, 0.2, 0.4, 0.6, 0.8]` |
-| `np.zeros(n)` | 0 배열 | `np.zeros(3)` $`\to`$ `[0, 0, 0]` |
-| `np.ones(n)` | 1 배열 | `np.ones(3)` $`\to`$ `[1, 1, 1]` |
-| `np.eye(n)` | $`n \times n`$ 단위 행렬 | `np.eye(3)` $`\to`$ $`I_3`$ |
-
-*표 8. NumPy의 배열 생성 함수*
-
-**선형대수 (`np.linalg`):**
-
-| 함수 | 설명 |
-|:---------|:-----------|
-| `np.linalg.solve(A, b)` | $`Ax = b`$에서 $`x`$ 구하기 |
-| `np.linalg.inv(A)` | $`A^{-1}`$ (역행렬) 계산 |
-| `np.linalg.det(A)` | $`\det(A)`$ (행렬식) 계산 |
-| `np.linalg.norm(x)` | 벡터/행렬 노름 계산 |
-| `np.linalg.eig(A)` | 고유값과 고유벡터 계산 |
-
-*표 9. np.linalg의 선형대수 함수*
+다음 함수들은 이후의 수치 계산 전반에서 자주 사용된다. 배열은 `np.linspace`, `np.arange`, `np.zeros`, `np.ones`, `np.eye`로 만들고, 선형대수 계산은 `np.linalg`의 `solve`($`Ax = b`$의 해), `inv`(역행렬), `det`(행렬식), `norm`(노름), `eig`(고유값과 고유벡터)로 한다.
 
 ```python
 A = np.array([[2, 1],
@@ -618,7 +594,7 @@ SciPy는 기능별 하위 패키지로 나뉘며, 이후 장의 방법 대부분
 | `scipy.fft` | 고속 Fourier 변환 | 16장 |
 | `scipy.constants` | 물리 상수(`g`, `c` 등) | 전반 |
 
-*표 10. SciPy의 주요 하위 패키지*
+*표 8. SciPy의 주요 하위 패키지*
 
 `math`의 함수는 배열을 받지 못한다. 번지 점프 속도 식을 시각 배열에 한꺼번에 적용하려고 `math.tanh(t)`를 쓰면 `TypeError`가 나므로, 배열에는 `np.tanh` 같은 NumPy의 범용 함수(3.4절)를 써야 한다. 각도와 로그를 다루는 함수에도 주의할 점이 있다.
 
@@ -651,37 +627,7 @@ TypeError: only length-1 arrays can be converted to Python scalars
 
 ## 5. Matplotlib을 이용한 그래프
 
-Matplotlib은 Python의 표준 그래프 라이브러리이다. `pyplot` 인터페이스는 MATLAB과 유사한 플로팅 명령을 제공한다:
-
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-
-x = np.linspace(0, 2 * np.pi, 100)
-y = np.sin(x)
-
-plt.plot(x, y)
-plt.xlabel('x')
-plt.ylabel('sin(x)')
-plt.title('Sine Function')
-plt.grid(True)
-plt.show()
-```
-
-같은 그림에 여러 곡선을 그릴 수 있다:
-
-```python
-plt.plot(x, np.sin(x), label='sin(x)')
-plt.plot(x, np.cos(x), label='cos(x)')
-plt.xlabel('x')
-plt.ylabel('y')
-plt.title('Trigonometric Functions')
-plt.legend()
-plt.grid(True)
-plt.show()
-```
-
-일반적인 커스터마이징에는 선 스타일(`'-'`, `'--'`, `':'`), 색상(`'r'`, `'b'`, `'g'`), 마커(`'o'`, `'s'`, `'^'`)가 포함된다.
+Matplotlib은 Python의 표준 그래프 라이브러리이다. `pyplot` 인터페이스는 MATLAB과 유사한 플로팅 명령(`plt.plot`, `plt.xlabel`, `plt.title`, `plt.legend`, `plt.grid`, `plt.show`)을 제공하며, 선 그래프와 범례를 그리는 기본 사용법은 2장 실습 5절에서 다룬다.
 
 그림이 여러 개의 축(그래프 영역)을 가지면 **객체 지향 인터페이스**가 더 명확하다. `fig, ax = plt.subplots()`는 그림 객체 `fig`와 축 객체 `ax`를 만들고, 이후의 명령은 `ax.plot`, `ax.set_xlabel`처럼 어느 축에 그릴지 밝혀 쓴다. 수치해석에서는 오차를 그릴 때가 많으며, 오차는 여러 자릿수에 걸쳐 변하므로 축의 눈금을 로그로 바꾸어야 한다. 다음 코드는 오차가 $`h`$와 $`h^2`$에 비례하는 두 경우를 세 가지 축으로 그린다.
 

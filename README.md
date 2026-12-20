@@ -22,7 +22,7 @@ This repository archives lecture notes and coursework for the Numerical Analysis
 <br><a name="about-this-repository"></a>
 ## 📝 About This Repository
 
-- `Lecture-Notes/` holds lecture notes that follow the textbook's chapter numbers (`Ch##`), and some chapters also hold lab notes.
+- `Lecture-Notes/` holds lecture notes that follow the textbook's chapter numbers (`Ch##`), and some chapters also hold lab notes. `Ch25` is a supplementary unit on automatic differentiation, which the course did not cover. `Ch26` is a supplementary unit on gradient descent variants and quasi-Newton methods, which the course did not cover; it continues the steepest descent method of Chapter 7.
 - `Coursework/` holds the handouts and explanations of the 12 weekly assignments, along with the distributed blank lab notebooks and the completed notebooks (Jupyter).
 - Every note comes as an English (`.md`) and Korean (`.ko.md`) pair.
 

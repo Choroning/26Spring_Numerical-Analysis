@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 13
 
@@ -45,10 +45,6 @@
   - [6.2 주기적 해의 제안](#62-주기적-해의-제안)
   - [6.3 2차 시스템의 특성 방정식](#63-2차-시스템의-특성-방정식)
 - [7. 예제 13.3: 결합 시스템의 거동](#7-예제-133-결합-시스템의-거동)
-  - [7.1 고유값 계산](#71-고유값-계산)
-  - [7.2 고유벡터 계산](#72-고유벡터-계산)
-  - [7.3 주파수와 일반해](#73-주파수와-일반해)
-  - [7.4 초기 조건 적용](#74-초기-조건-적용)
 - [8. 물리적 설정: 질량-스프링 시스템](#8-물리적-설정-질량-스프링-시스템)
   - [8.1 두 질량, 세 스프링 시스템](#81-두-질량-세-스프링-시스템)
   - [8.2 질량-스프링 시스템의 고유값 공식](#82-질량-스프링-시스템의-고유값-공식)
@@ -642,125 +638,27 @@ $`\omega^2 = -\lambda`$로 표현하면 다음과 같다.
 
 ## 7. 예제 13.3: 결합 시스템의 거동
 
-### 7.1 고유값 계산
-
-주어진 시스템은 다음과 같다.
+다음 결합 시스템의 거동을 구한다.
 
 ```math
-\frac{d^2 y_1}{dt^2} = -5y_1 + 2y_2, \qquad \frac{d^2 y_2}{dt^2} = 2y_1 - 2y_2
+\frac{d^2 y_1}{dt^2} = -5y_1 + 2y_2, \qquad \frac{d^2 y_2}{dt^2} = 2y_1 - 2y_2, \qquad A = \begin{bmatrix} -5 & 2 \\ 2 & -2 \end{bmatrix}
 ```
 
-행렬 형태는 다음과 같다.
+2.3절의 절차대로 특성 방정식 $`(5 + \lambda)(2 + \lambda) - 4 = \lambda^2 + 7\lambda + 6 = (\lambda + 6)(\lambda + 1) = 0`$을 풀면 고유값은 $`\lambda_1 = -1`$, $`\lambda_2 = -6`$이다. $`(A - \lambda I)\{x\} = \{0\}`$은 $`\lambda_1 = -1`$에서 $`2x_1 - x_2 = 0`$, $`\lambda_2 = -6`$에서 $`x_1 + 2x_2 = 0`$이 되므로 고유벡터는 $`\{x\}_1 = \{1,\ 2\}^T`$, $`\{x\}_2 = \{2,\ -1\}^T`$이다. 6.2절의 $`\omega^2 = -\lambda`$에서 각주파수는 $`\omega_1 = 1`$, $`\omega_2 = \sqrt{6}`$이다.
 
-```math
-\frac{d^2}{dt^2}\begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix} = \underbrace{\begin{bmatrix} -5 & 2 \\ 2 & -2 \end{bmatrix}}_{A}\begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix}
-```
-
-특성 방정식은 다음과 같다.
-
-```math
-\begin{vmatrix} -5 - \lambda & 2 \\ 2 & -2 - \lambda \end{vmatrix} = (5 + \lambda)(2 + \lambda) - 4 = \lambda^2 + 7\lambda + 6 = (\lambda + 6)(\lambda + 1) = 0
-```
-
-```math
-\therefore \lambda_1 = -1, \quad \lambda_2 = -6
-```
-
-### 7.2 고유벡터 계산
-
-**$`\lambda_1 = -1`$의 경우:**
-
-```math
-\begin{bmatrix} -5 + 1 & 2 \\ 2 & -2 + 1 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix} \quad \Rightarrow \quad -4x_1 + 2x_2 = 0 \quad \Rightarrow \quad 2x_1 - x_2 = 0
-```
-
-$`x_1 = 1`$, $`x_2 = 2`$로 놓으면 고유벡터는 다음과 같다.
-
-```math
-\{x\}_1 = \begin{Bmatrix} 1 \\ 2 \end{Bmatrix}
-```
-
-**$`\lambda_2 = -6`$의 경우:**
-
-```math
-\begin{bmatrix} -5 + 6 & 2 \\ 2 & -2 + 6 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix} \quad \Rightarrow \quad x_1 + 2x_2 = 0
-```
-
-$`x_2 = -1`$, $`x_1 = 2`$로 놓으면 고유벡터는 다음과 같다.
-
-```math
-\{x\}_2 = \begin{Bmatrix} 2 \\ -1 \end{Bmatrix}
-```
-
-### 7.3 주파수와 일반해
-
-고유값에서 $`\omega^2 = -\lambda`$를 구한다.
-
-```math
-\omega_1^2 = 1 \quad \Rightarrow \quad \omega_1 = \pm 1
-```
-
-```math
-\omega_2^2 = 6 \quad \Rightarrow \quad \omega_2 = \pm \sqrt{6}
-```
-
-해의 거동은 다음과 같다.
-
-```math
-\{x\}_1 e^{\pm it} = \{x\}_1 (\cos t \pm i\sin t)
-```
-
-```math
-\{x\}_2 e^{\pm i\sqrt{6}t} = \{x\}_2 (\cos\sqrt{6}t \pm i\sin\sqrt{6}t)
-```
-
-일반해는 다음과 같다.
+해는 두 모드 $`\{x\}_1 e^{\pm it}`$와 $`\{x\}_2 e^{\pm i\sqrt{6}t}`$의 결합이므로 일반해는 다음과 같다.
 
 ```math
 \mathbf{y} = C_1 \{x\}_1 e^{+it} + C_2 \{x\}_2 e^{+i\sqrt{6}t} + C_3 \{x\}_1 e^{-it} + C_4 \{x\}_2 e^{-i\sqrt{6}t}
 ```
 
-시간 도함수는 다음과 같다.
-
-```math
-\dot{\mathbf{y}} = iC_1 \{x\}_1 e^{+it} + i\sqrt{6}C_2 \{x\}_2 e^{+i\sqrt{6}t} - iC_3 \{x\}_1 e^{-it} - i\sqrt{6}C_4 \{x\}_2 e^{-i\sqrt{6}t}
-```
-
-### 7.4 초기 조건 적용
-
-주어진 초기 조건은 다음과 같다.
-
-```math
-\mathbf{y}(t=0) = \begin{Bmatrix} 1 \\ -1 \end{Bmatrix}, \quad \dot{\mathbf{y}}(t=0) = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-$`t = 0`$에서 속도는 $`i(C_1 - C_3)\{x\}_1 + i\sqrt{6}(C_2 - C_4)\{x\}_2 = \{0\}`$이고 두 고유벡터는 선형독립이므로, $`C_1 = C_3`$이고 $`C_2 = C_4`$이어야 한다. $`\tilde{C}_1 = C_1 = C_3`$, $`\tilde{C}_2 = C_2 = C_4`$로 놓는다.
-
-$`t = 0`$을 위치 방정식에 대입하면 $`\mathbf{y}(0) = 2\tilde{C}_1\{x\}_1 + 2\tilde{C}_2\{x\}_2`$이다.
-
-$`y_1`$에서: $`1 = 2\tilde{C}_1 + 4\tilde{C}_2`$
-
-$`y_2`$에서: $`-1 = 4\tilde{C}_1 - 2\tilde{C}_2`$
-
-두 번째 방정식에 2를 곱해 첫 번째 방정식과 나란히 쓰면 다음과 같다.
-
-```math
--2 = 8\tilde{C}_1 - 4\tilde{C}_2
-```
-
-```math
-1 = 2\tilde{C}_1 + 4\tilde{C}_2
-```
-
-두 식을 더하면 $`-1 = 10\tilde{C}_1`$이므로 $`\tilde{C}_1 = -\frac{1}{10}`$이다.
-
-이를 $`1 = 2(-\frac{1}{10}) + 4\tilde{C}_2`$에 대입하면 $`\tilde{C}_2 = \frac{1}{4}(1 + \frac{1}{5}) = \frac{3}{10}`$이다.
-
-**최종 해:** $`e^{it} + e^{-it} = 2\cos t`$를 이용하면 다음과 같다.
+초기 조건 $`\mathbf{y}(0) = \{1,\ -1\}^T`$, $`\dot{\mathbf{y}}(0) = \{0,\ 0\}^T`$를 적용한다. 초기 속도 $`i(C_1 - C_3)\{x\}_1 + i\sqrt{6}(C_2 - C_4)\{x\}_2`$가 0이고 두 고유벡터가 선형독립이므로 $`C_1 = C_3`$, $`C_2 = C_4`$이어야 하며, $`e^{it} + e^{-it} = 2\cos t`$에 의해 사인 성분 없이 코사인만 남는다. 초기 위치 $`2C_1\{x\}_1 + 2C_2\{x\}_2 = \{1,\ -1\}^T`$를 풀면 $`C_1 = -\frac{1}{10}`$, $`C_2 = \frac{3}{10}`$이고, 최종 해는 다음과 같다.
 
 ```math
 \begin{Bmatrix} y_1 \\ y_2 \end{Bmatrix} = -\frac{1}{5}\begin{Bmatrix} 1 \\ 2 \end{Bmatrix}\cos(t) + \frac{3}{5}\begin{Bmatrix} 2 \\ -1 \end{Bmatrix}\cos(\sqrt{6}\,t)
 ```
+
+초기 위치 $`\{1,\ -1\}^T`$이 두 고유벡터의 선형 결합 $`-\frac{1}{5}\{x\}_1 + \frac{3}{5}\{x\}_2`$로 쓰이고 두 계수가 모두 0이 아니므로 운동은 느린 진동($`\omega = 1`$)과 빠른 진동($`\omega = \sqrt{6}`$)이 겹친 모양이 된다. 초기 위치가 한 고유벡터의 배수였다면 그 모드 하나만 나타난다.
 
 ---
 
@@ -842,81 +740,24 @@ M^{-1}K = \begin{bmatrix} 400/40 & -200/40 \\ -200/20 & 400/20 \end{bmatrix} = \
 
 ## 9. 예제 13.4: 질량-스프링 시스템
 
-주어진 조건은 $`m_1 = m_2 = 40`$ kg, $`k = 200`$ N/m이다.
-
-**고유값 계산:**
+주어진 조건은 $`m_1 = m_2 = 40`$ kg, $`k = 200`$ N/m이다. 8.1절의 행렬은 $`A = \begin{bmatrix} -10 & 5 \\ 5 & -10 \end{bmatrix}`$이고, 8.2절의 공식에 대입하면 고유값은 다음과 같다.
 
 ```math
-\lambda = -\frac{k}{m_1 m_2}(m_1 + m_2) \pm \frac{k}{m_1 m_2}\sqrt{m_2^2 + m_1^2 - m_1 m_2}
+\lambda = -\frac{200}{1600}(80) \pm \frac{1}{8}\sqrt{1600} = -10 \pm 5, \qquad \lambda_1 = -5, \quad \lambda_2 = -15
 ```
 
-```math
-= -\frac{200}{1600}(80) \pm \frac{1}{8}\sqrt{1600}
-```
+$`\omega^2 = -\lambda`$이므로 $`\omega_1 = \sqrt{5}`$, $`\omega_2 = \sqrt{15}`$이고, $`\omega = 2\pi f`$에서 진동수는 $`f_1 = \sqrt{5}/(2\pi)`$, $`f_2 = \sqrt{15}/(2\pi)`$이다. $`(A - \lambda I)\{x\} = \{0\}`$은 $`\lambda_1 = -5`$에서 $`-x_1 + x_2 = 0`$, $`\lambda_2 = -15`$에서 $`x_1 + x_2 = 0`$이 되므로 고유벡터는 다음과 같다.
 
-```math
-= -10 \pm 5
-```
+- $`\{x\}_1 = \{1,\ 1\}^T`$: 두 질량이 **같은 방향**으로 움직인다(동위상 모드).
+- $`\{x\}_2 = \{1,\ -1\}^T`$: 두 질량이 **반대 방향**으로 움직인다(역위상 모드).
 
-```math
-\therefore \lambda_1 = -5, \quad \lambda_2 = -15
-```
-
-**주파수:**
-
-```math
-\omega^2 = -\lambda \quad \Rightarrow \quad \omega_1 = \sqrt{5}, \quad f_1 = \frac{\sqrt{5}}{2\pi}
-```
-
-```math
-\omega_2 = \sqrt{15}, \quad f_2 = \frac{\sqrt{15}}{2\pi}
-```
-
-여기서 $`\omega = 2\pi f`$이다.
-
-**고유벡터:**
-
-$`\lambda_1 = -5`$의 경우, $`A = \begin{bmatrix} -10 & 5 \\ 5 & -10 \end{bmatrix}`$에서 다음을 얻는다.
-
-```math
-\begin{bmatrix} -10 - (-5) & 5 \\ 5 & -10 - (-5) \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{bmatrix} -5 & 5 \\ 5 & -5 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-```math
--x_1 + x_2 = 0 \quad \Rightarrow \quad \{x\}_1 = \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}
-```
-
-두 질량이 **같은 방향**으로 움직인다(동위상 모드).
-
-$`\lambda_2 = -15`$의 경우는 다음과 같다.
-
-```math
-\begin{bmatrix} -10 + 15 & 5 \\ 5 & -10 + 15 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{bmatrix} 5 & 5 \\ 5 & 5 \end{bmatrix}\begin{Bmatrix} x_1 \\ x_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}
-```
-
-```math
-x_1 + x_2 = 0 \quad \Rightarrow \quad \{x\}_2 = \begin{Bmatrix} 1 \\ -1 \end{Bmatrix}
-```
-
-두 질량이 **반대 방향**으로 움직인다(역위상 모드).
-
-**일반해:**
+일반해는 다음과 같고, 계수 $`C_1, C_2, C_3, C_4`$는 초기 조건으로 정해진다.
 
 ```math
 \mathbf{y} = C_1 \{x\}_1 \cos\sqrt{5}\,t + C_2 \{x\}_1 \sin\sqrt{5}\,t + C_3 \{x\}_2 \cos\sqrt{15}\,t + C_4 \{x\}_2 \sin\sqrt{15}\,t
 ```
 
-계수 $`C_1, C_2, C_3, C_4`$는 초기 조건으로 정해진다.
-
-각 성분으로 전개하면 다음과 같다.
-
-```math
-y_1 = C_1 \cdot 1 \cdot \cos\sqrt{5}\,t + C_2 \cdot 1 \cdot \sin\sqrt{5}\,t + C_3 \cdot 1 \cdot \cos\sqrt{15}\,t + C_4 \cdot 1 \cdot \sin\sqrt{15}\,t
-```
-
-```math
-y_2 = C_1 \cdot 1 \cdot \cos\sqrt{5}\,t + C_2 \cdot 1 \cdot \sin\sqrt{5}\,t + C_3 \cdot (-1) \cdot \cos\sqrt{15}\,t + C_4 \cdot (-1) \cdot \sin\sqrt{15}\,t
-```
+동위상 모드에서는 가운데 스프링이 늘거나 줄지 않아 양 끝 스프링만 복원력을 주므로 $`\omega^2 = k/m = 5`$로 진동수가 낮다. 역위상 모드에서는 가운데 스프링이 두 배로 변형되어 복원력이 커지므로 $`\omega^2 = 3k/m = 15`$로 진동수가 높다.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 10
 
@@ -32,14 +32,8 @@
 - [3. Storage Efficiency](#3-storage-efficiency)
 - [4. Forward Substitution](#4-forward-substitution)
 - [5. Back Substitution](#5-back-substitution)
-- [6. Example 10.1: LU Decomposition (Complete Step-by-Step)](#6-example-101-lu-decomposition-complete-step-by-step)
-  - [6.1 Problem Setup](#61-problem-setup)
-  - [6.2 Step 1: First Column of L and First Row of U](#62-step-1-first-column-of-l-and-first-row-of-u)
-  - [6.3 Step 2: Second Column of L and Second Row of U](#63-step-2-second-column-of-l-and-second-row-of-u)
-  - [6.4 Result](#64-result)
+- [6. Example 10.1: LU Decomposition](#6-example-101-lu-decomposition)
 - [7. Example 10.2: Solving with LU](#7-example-102-solving-with-lu)
-  - [7.1 Forward Substitution](#71-forward-substitution)
-  - [7.2 Back Substitution](#72-back-substitution)
 - [8. LU with Pivoting: PA = LU](#8-lu-with-pivoting-pa--lu)
   - [8.1 Why Pivoting is Needed](#81-why-pivoting-is-needed)
   - [8.2 The Permutation Matrix P](#82-the-permutation-matrix-p)
@@ -295,66 +289,21 @@ The cost of back substitution is also $`O(n^2)`$, similar to forward substitutio
 
 <br>
 
-## 6. Example 10.1: LU Decomposition (Complete Step-by-Step)
+## 6. Example 10.1: LU Decomposition
 
-### 6.1 Problem Setup
-
-Decompose the following matrix into $`A = LU`$:
+Decompose into $`A = LU`$ the coefficient matrix of the textbook system that Section 8 of Chapter 8 solved by naive Gauss elimination.
 
 ```math
 A = \begin{bmatrix} 3 & -0.1 & -0.2 \\ 0.1 & 7 & -0.3 \\ 0.3 & -0.2 & 10 \end{bmatrix}
 ```
 
-### 6.2 Step 1: First Column of L and First Row of U
-
-The first row of $`U`$ is identical to the first row of $`A`$:
-
-```math
-U_{1,:} = \begin{bmatrix} 3 & -0.1 & -0.2 \end{bmatrix}
-```
-
-Compute the elimination factors for the first column:
-
-```math
-f_{21} = \frac{a_{21}}{a_{11}} = \frac{0.1}{3} = 0.0333\overline{3}
-```
-
-```math
-f_{31} = \frac{a_{31}}{a_{11}} = \frac{0.3}{3} = 0.1
-```
-
-Eliminate the first column, computing the remaining entries after the first elimination step:
-
-- $`a'_{22} = 7 - (0.0333\overline{3})(-0.1) = 7.00333\overline{3}`$
-- $`a'_{23} = -0.3 - (0.0333\overline{3})(-0.2) = -0.29333\overline{3}`$
-- $`a'_{32} = -0.2 - (0.1)(-0.1) = -0.19`$
-- $`a'_{33} = 10 - (0.1)(-0.2) = 10.02`$
-
-### 6.3 Step 2: Second Column of L and Second Row of U
-
-The second row of $`U`$ is:
-
-```math
-U_{2,:} = \begin{bmatrix} 0 & 7.00333 & -0.29333 \end{bmatrix}
-```
-
-Compute the elimination factor for the second column:
-
-```math
-f_{32} = \frac{a'_{32}}{a'_{22}} = \frac{-0.19}{7.00333} = -0.02713
-```
-
-Eliminate the second column:
-
-- $`a''_{33} = 10.02 - (-0.02713)(-0.29333) = 10.02 - 0.00796 = 10.0120`$
-
-### 6.4 Result
+The computation that the decomposition needs is exactly the forward elimination of Sections 8.2 and 8.3 of Chapter 8. The multipliers used to eliminate column 1, $`f_{21} = 0.1/3 = 0.0333\overline{3}`$ and $`f_{31} = 0.3/3 = 0.1`$, and the multiplier used to eliminate column 2, $`f_{32} = -0.19/7.00333 = -0.02713`$, become the entries of $`L`$ below the diagonal by Section 2.1, and the coefficient matrix left at the end of the elimination becomes $`U`$.
 
 ```math
 L = \begin{bmatrix} 1 & 0 & 0 \\ 0.0333 & 1 & 0 \\ 0.1 & -0.02713 & 1 \end{bmatrix}, \quad U = \begin{bmatrix} 3 & -0.1 & -0.2 \\ 0 & 7.00333 & -0.29333 \\ 0 & 0 & 10.0120 \end{bmatrix}
 ```
 
-Verification: multiplying $`LU`$ reproduces the original matrix $`A`$.
+$`U`$ equals the last augmented matrix of Section 8.3 of Chapter 8 with its right-hand-side column removed. Multiplying $`LU`$ reproduces the original matrix $`A`$, as in the verification of Section 2.3.
 
 ---
 
@@ -362,61 +311,13 @@ Verification: multiplying $`LU`$ reproduces the original matrix $`A`$.
 
 ## 7. Example 10.2: Solving with LU
 
-Using the $`L`$ and $`U`$ from Example 10.1, solve $`Ax = b`$ where:
-
-```math
-b = \begin{bmatrix} 7.85 \\ -19.3 \\ 71.4 \end{bmatrix}
-```
-
-### 7.1 Forward Substitution
-
-Solve $`Ld = b`$:
-
-```math
-d_1 = b_1 = 7.85
-```
-
-```math
-d_2 = b_2 - L_{21} \, d_1 = -19.3 - (0.0333\overline{3})(7.85) = -19.3 - 0.2617 = -19.5617
-```
-
-```math
-d_3 = b_3 - L_{31} \, d_1 - L_{32} \, d_2 = 71.4 - (0.1)(7.85) - (-0.02713)(-19.5617)
-```
-
-```math
-= 71.4 - 0.785 - 0.5307 = 70.0843
-```
-
-> **Note:** The last digits vary slightly with how many decimal places are carried through the intermediate calculations. For example, rounding $`L_{32}`$ to $`-0.0271`$ gives $`d_3 \approx 70.0849`$. With full precision, $`d_3 \approx 70.0843`$.
-
-### 7.2 Back Substitution
-
-Solve $`Ux = d`$:
-
-```math
-x_3 = \frac{d_3}{U_{33}} = \frac{70.0843}{10.0120} = 7.00003
-```
-
-```math
-x_2 = \frac{d_2 - U_{23} \, x_3}{U_{22}} = \frac{-19.5617 - (-0.29333)(7.00003)}{7.00333} = \frac{-19.5617 + 2.05332}{7.00333} = \frac{-17.50838}{7.00333} = -2.50001
-```
-
-```math
-x_1 = \frac{d_1 - U_{12} \, x_2 - U_{13} \, x_3}{U_{11}} = \frac{7.85 - (-0.1)(-2.50001) - (-0.2)(7.00003)}{3}
-```
-
-```math
-= \frac{7.85 - 0.25000 + 1.40001}{3} = \frac{9.00001}{3} = 3.00000
-```
-
-**Final solution:**
+Using the $`L`$ and $`U`$ of Example 10.1, solve $`Ax = b`$ for the right-hand side $`b = (7.85,\ -19.3,\ 71.4)^T`$. Solving $`Ld = b`$ by the forward substitution of Section 4 gives $`d = (7.85,\ -19.5617,\ 70.0843)^T`$, which equals the right-hand-side column of the augmented matrix at the end of the forward elimination in Section 8.3 of Chapter 8. LU factorization splits the work that forward elimination did on the coefficient matrix and the right-hand side together into two steps, the decomposition and the forward substitution. Solving $`Ux = d`$ by the back substitution of Section 5 gives the following solution.
 
 ```math
 x_1 = 3.00000, \quad x_2 = -2.50001, \quad x_3 = 7.00003
 ```
 
-This matches the solution obtained by direct Gaussian elimination in Chapter 8, confirming the equivalence of the two approaches. The small deviations from the exact values $`(3, -2.5, 7)`$ are due to roundoff in the intermediate calculations.
+This matches the solution obtained by direct Gauss elimination in Chapter 8 to within rounding error. The small deviations from the exact values $`(3, -2.5, 7)`$ come from rounding the intermediate results to about five decimal places, and the last digits vary slightly with the number of digits carried. For example, rounding $`L_{32}`$ to $`-0.0271`$ gives $`d_3 \approx 70.0849`$. Code that performs the same computation in double precision is in Section 11.2.
 
 ---
 

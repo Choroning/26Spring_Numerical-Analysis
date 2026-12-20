@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 18
 
@@ -30,8 +30,7 @@
 - [4. Quadratic Spline](#4-quadratic-spline)
   - [4.1 General Form](#41-general-form)
   - [4.2 Deriving the Conditions](#42-deriving-the-conditions)
-  - [4.3 Example 18.2: Quadratic Spline](#43-example-182-quadratic-spline)
-  - [4.4 Numerical Solution of Example 18.2 and the Limits of Quadratic Splines](#44-numerical-solution-of-example-182-and-the-limits-of-quadratic-splines)
+  - [4.3 Example 18.2: Computing a Quadratic Spline and Its Limits](#43-example-182-computing-a-quadratic-spline-and-its-limits)
 - [5. Cubic Spline](#5-cubic-spline)
   - [5.1 General Form](#51-general-form)
   - [5.2 Deriving the Conditions (i-iv)](#52-deriving-the-conditions-i-iv)
@@ -276,110 +275,11 @@ S_1(x) = f_1 + b_1(x - x_1)
 
 This closes the system and allows sequential computation of all coefficients.
 
-### 4.3 Example 18.2: Quadratic Spline
+### 4.3 Example 18.2: Computing a Quadratic Spline and Its Limits
 
-**Given:** 4 data points $`(x_1, f_1),\, (x_2, f_2),\, (x_3, f_3),\, (x_4, f_4)`$
+The quadratic spline is computed for the same data as Example 18.3, $`x = (3, 4.5, 7, 9)`$ and $`f = (2.5, 1, 2.5, 0.5)`$. Four points give three intervals, and with $`a_i = f_i`$ the six unknowns are $`b_1, c_1, b_2, c_2, b_3, c_3`$. The six equations are the three $`C^0`$ continuity conditions of Section 4.2 ($`f_{i+1} - f_i = b_ih_i + c_ih_i^2`$), the two $`C^1`$ continuity conditions ($`b_i + 2c_ih_i = b_{i+1}`$), and the extra condition $`c_1 = 0`$, with spacings $`h_1 = 1.5`$, $`h_2 = 2.5`$, $`h_3 = 2`$.
 
-- 3 intervals
-- $`3 \times 3 = 9`$ unknowns (but $`a_i = f_i`$ reduces it to 6)
-
-**Three spline functions (after applying $`a_i = f_i`$):**
-
-```math
-S_1(x) = f_1 + b_1(x - x_1) + c_1(x - x_1)^2
-```
-
-```math
-S_2(x) = f_2 + b_2(x - x_2) + c_2(x - x_2)^2
-```
-
-```math
-S_3(x) = f_3 + b_3(x - x_3) + c_3(x - x_3)^2
-```
-
-**From $`C^0`$ continuity (condition ii):**
-
-```math
-f_2 - f_1 = b_1 h_1 + c_1 h_1^2
-```
-
-```math
-f_3 - f_2 = b_2 h_2 + c_2 h_2^2
-```
-
-```math
-f_4 - f_3 = b_3 h_3 + c_3 h_3^2
-```
-
-**From $`C^1`$ continuity (condition iii):**
-
-```math
-b_1 + 2c_1 h_1 - b_2 = 0
-```
-
-```math
-b_2 + 2c_2 h_2 - b_3 = 0
-```
-
-**From extra condition (iv):**
-
-```math
-c_1 = 0
-```
-
-This gives **6 equations in 6 unknowns** ($`b_1, c_1, b_2, c_2, b_3, c_3`$).
-
-**Matrix / vector form:**
-
-```math
-\begin{pmatrix} f_2 - f_1 \\ f_3 - f_2 \\ f_4 - f_3 \\ 0 \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} h_1 & h_1^2 & 0 & 0 & 0 & 0 \\ 0 & 0 & h_2 & h_2^2 & 0 & 0 \\ 0 & 0 & 0 & 0 & h_3 & h_3^2 \\ 1 & 2h_1 & -1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 2h_2 & -1 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} b_1 \\ c_1 \\ b_2 \\ c_2 \\ b_3 \\ c_3 \end{pmatrix}
-```
-
-> **Note:** This is a linear system $`\mathbf{A}\mathbf{x} = \mathbf{b}`$ that can be solved using any standard technique (Gaussian elimination, LU decomposition, etc.).
-
-### 4.4 Numerical Solution of Example 18.2 and the Limits of Quadratic Splines
-
-The quadratic spline is computed for the same data as Example 18.3, $`x = (3, 4.5, 7, 9)`$ and $`f = (2.5, 1, 2.5, 0.5)`$. The spacings are $`h_1 = 1.5`$, $`h_2 = 2.5`$, $`h_3 = 2`$. Starting from $`c_1 = 0`$, the six equations of Section 4.3 can be solved one after another from the left.
-
-1. Since $`c_1 = 0`$, the first $`C^0`$ condition gives $`b_1 = (f_2 - f_1)/h_1 = (1 - 2.5)/1.5 = -1`$.
-2. The $`C^1`$ condition at $`x_2`$ gives $`b_2 = b_1 + 2c_1h_1 = -1`$.
-3. The second $`C^0`$ condition $`f_3 - f_2 = b_2h_2 + c_2h_2^2`$ reads $`1.5 = -2.5 + 6.25c_2`$, so $`c_2 = 0.64`$.
-4. The $`C^1`$ condition at $`x_3`$ gives $`b_3 = b_2 + 2c_2h_2 = -1 + 3.2 = 2.2`$.
-5. The third $`C^0`$ condition $`f_4 - f_3 = b_3h_3 + c_3h_3^2`$ reads $`-2 = 4.4 + 4c_3`$, so $`c_3 = -1.6`$.
-
-The point $`x = 5`$ lies in the second interval, so $`S_2(5) = 1 + (-1)(0.5) + 0.64(0.5)^2 = 0.66`$.
-
-```python
-import numpy as np
-
-x = np.array([3.0, 4.5, 7.0, 9.0])
-f = np.array([2.5, 1.0, 2.5, 0.5])
-h = np.diff(x)                       # h1, h2, h3
-
-# Quadratic spline: c1 = 0, then march left to right
-b = np.zeros(3); c = np.zeros(3)
-b[0] = (f[1] - f[0]) / h[0]          # C0 on interval 1 with c1 = 0
-for i in range(1, 3):
-    b[i] = b[i-1] + 2.0 * c[i-1] * h[i-1]                # C1 at x_{i+1}
-    c[i] = (f[i+1] - f[i] - b[i] * h[i]) / h[i]**2       # C0 on interval i+1
-for i in range(3):
-    print(f"S_{i+1}: a = {f[i]:.2f}, b = {b[i]:.4f}, c = {c[i]:.4f}")
-
-t = 5.0                              # lies in interval 2, [4.5, 7]
-print("quadratic S(5) = %.4f" % (f[1] + b[1]*(t - x[1]) + c[1]*(t - x[1])**2))
-print("linear    S(5) = %.4f" % np.interp(t, x, f))
-```
-
-```text
-S_1: a = 2.50, b = -1.0000, c = 0.0000
-S_2: a = 1.00, b = -1.0000, c = 0.6400
-S_3: a = 2.50, b = 2.2000, c = -1.6000
-quadratic S(5) = 0.6600
-linear    S(5) = 1.3000
-```
-
-- The computation of `b[0]` is step 1 above. Because $`c_1 = 0`$ is fixed, the slope of the first interval equals the slope between the two points.
-- In the loop, the first line uses the $`C^1`$ condition to find the slope of the next interval, and the second line uses the $`C^0`$ condition to find the next $`c_i`$. The six equations can be solved by substitution from left to right, without a matrix solve, because $`c_1 = 0`$ fixes the starting point.
+The six equations could be solved as a matrix system, but because $`c_1 = 0`$ fixes the starting point, they are solved by substitution alone from the left. The first $`C^0`$ condition gives $`b_1 = (1 - 2.5)/1.5 = -1`$, and using the $`C^1`$ and $`C^0`$ conditions in turn then gives $`b_2 = -1`$, $`c_2 = 0.64`$, $`b_3 = 2.2`$, and $`c_3 = -1.6`$. Since $`x = 5`$ lies in the second interval, $`S_2(5) = 1 + (-1)(0.5) + 0.64(0.5)^2 = 0.66`$, while the linear spline gives 1.30 at the same point.
 
 The result shows the weakness of the quadratic spline. The first interval is a straight line because of $`c_1 = 0`$, and its slope $`-1`$ is carried to the right by the $`C^1`$ conditions, producing in the third interval a peak far outside the data range (maximum about 3.26) (Figure 3). Because the extra condition is placed only at the left end, the result is not left-right symmetric, and reversing the data gives a different curve. For these reasons quadratic splines are rarely used in practice, and the cubic spline, with one condition at each end, is the standard.
 
@@ -1012,6 +912,7 @@ Common mistakes with splines are the following.
 - Passing unsorted data. `CubicSpline` raises an error unless the knots are strictly increasing.
 - Using `'clamped'` without knowing the end slopes. SciPy's `'clamped'` sets the slopes to zero, so if the true slopes are nonzero, errors appear near the ends. Without information about the ends, the default not-a-knot is a reasonable choice.
 - Evaluating the spline outside the data range. By default `CubicSpline` extrapolates by extending the cubics of the end intervals [1], and the risks of polynomial extrapolation seen in Chapter 17 apply as they are.
+
 ### 5.10 Shape-Preserving Piecewise Cubic Hermite Interpolation
 
 The cubic spline gains $`C^2`$ continuity at a price: where the data change abruptly, it can produce oscillations beyond the data range (overshoot). Interpolating the monotone step-like data $`x = (0, 1, 2, 3, 4, 5)`$, $`y = (0, 0, 0, 1, 1, 1)`$ with the not-a-knot cubic spline gives a minimum of $`-0.1283`$ and a maximum of $`1.1283`$, which is unacceptable for quantities that must stay in range, such as concentrations or probabilities (Figure 6).
@@ -1255,7 +1156,7 @@ Despite its name, bilinear interpolation is not a linear function. Expanding the
 
 *Table 7. Properties of each spline type*
 
-The criteria for choosing a method are as follows. With few data points, where staying monotone and within the data range matters, the linear spline is safe. When a smooth curve and derivatives are needed, use a cubic spline, choosing the clamped condition if the end slopes are known and the not-a-knot condition otherwise. The quadratic spline is rarely used because of the asymmetry and oscillation shown in Section 4.4.
+The criteria for choosing a method are as follows. With few data points, where staying monotone and within the data range matters, the linear spline is safe. When a smooth curve and derivatives are needed, use a cubic spline, choosing the clamped condition if the end slopes are known and the not-a-knot condition otherwise. The quadratic spline is rarely used because of the asymmetry and oscillation shown in Section 4.3.
 
 ---
 
