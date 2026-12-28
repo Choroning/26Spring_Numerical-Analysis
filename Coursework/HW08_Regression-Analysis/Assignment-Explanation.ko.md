@@ -1,4 +1,4 @@
-# HW8 과제 해설 — 회귀 분석
+# HW8 과제 해설 — 회귀분석
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
