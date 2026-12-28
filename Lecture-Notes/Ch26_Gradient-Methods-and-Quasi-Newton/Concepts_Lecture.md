@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-20
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Express the convergence condition and convergence rate of fixed-step gradient descent on a quadratic function through the eigenvalues and condition number of the Hessian matrix

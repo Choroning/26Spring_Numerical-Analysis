@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 1
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 17, 18
 

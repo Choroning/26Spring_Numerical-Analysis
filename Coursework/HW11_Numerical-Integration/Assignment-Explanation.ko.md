@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 19, 20
 
@@ -124,7 +124,7 @@ Composite Trapezoidal Rule:
 
 비율은 4에 다가가며, 이는 오차가 $`h^2`$에 비례한다는 이론과 맞는다. 노트북의 수렴 연구 셀이 $`n = 2`$부터 $`256`$까지의 오차로 구한 로그-로그 기울기도 $`-1.98`$로 $`-2`$에 가깝다.
 
-**오차 추정식과의 비교.** 19장 강의 노트의 오차 추정식은 $`E_a \approx -\frac{b-a}{12}\,\overline{f''}\,h^2`$이고, 평균 2계도함수는 $`\overline{f''} = \frac{f'(b) - f'(a)}{b - a}`$이다. $`f'(x) = 25 - 400x + 2025x^2 - 3600x^3 + 2000x^4`$에서 $`f'(0) = 25`$, $`f'(0.8) = -23`$이므로 $`\overline{f''} = -48/0.8 = -60`$이고, $`E_a \approx \frac{0.8}{12} \times 60 \times h^2 = 4h^2`$이다. 표 3에서 $`n`$이 커질수록 실제 오차는 $`4h^2`$에 가까워지며, $`n = 64`$에서는 유효 숫자 4자리까지 같다.
+**오차 추정식과의 비교.** 19장 강의 노트의 오차 추정식은 $`E_a \approx -\frac{b-a}{12}\,\overline{f''}\,h^2`$이고, 평균 2계도함수는 $`\overline{f''} = \frac{f'(b) - f'(a)}{b - a}`$이다. $`f'(x) = 25 - 400x + 2025x^2 - 3600x^3 + 2000x^4`$에서 $`f'(0) = 25`$, $`f'(0.8) = -23`$이므로 $`\overline{f''} = -48/0.8 = -60`$이고, $`E_a \approx \frac{0.8}{12} \times 60 \times h^2 = 4h^2`$이다. 표 3에서 $`n`$이 커질수록 실제 오차는 $`4h^2`$에 가까워지며, $`n = 64`$에서는 유효숫자 4자리까지 같다.
 
 > **참고:** 표 3의 실제 오차는 모든 $`n`$에서 반올림 오차 범위 안에서 $`4h^2 - \frac{8}{3}h^4`$과 일치한다. [20장 강의 노트](../../Lecture-Notes/Ch20_Numerical-Integration-of-Functions/Concepts_Lecture.ko.md)의 2.2절이 제시하는 오차 전개 $`I = I_h + Ch^2 + Dh^4 + O(h^6)`$에서 $`C = 4`$, $`D = -8/3`$이고 $`h^6`$ 이상의 항이 나타나지 않는 경우에 해당한다. 비율이 4보다 작은 쪽에서 4에 다가가는 것은 부호가 반대인 $`h^4`$ 항 때문이며, $`n`$이 작을 때 이 항의 비중이 크다.
 

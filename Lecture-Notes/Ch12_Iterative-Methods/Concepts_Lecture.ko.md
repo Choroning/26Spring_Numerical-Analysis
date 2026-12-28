@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 12
 
@@ -750,7 +750,7 @@ def jacobi(A, b, x0=None, tol=1e-6, max_iter=100):
 
 ### 8.3 완화법 (SOR)
 
-각 원소의 Gauss-Seidel 값 `x_gs`를 구한 뒤 이전 값 `x_old[i]`와 가중 평균한다. 예제 12.2에 `lam=1.2`, `tol=10`을 적용하면 3번 반복 후 $`[0.98417664, 0.99958579]`$를 얻으며, 6.5절의 손 계산과 일치한다.
+각 원소의 Gauss-Seidel 값 `x_gs`를 구한 뒤 이전 값 `x_old[i]`와 가중평균한다. 예제 12.2에 `lam=1.2`, `tol=10`을 적용하면 3번 반복 후 $`[0.98417664, 0.99958579]`$를 얻으며, 6.5절의 손 계산과 일치한다.
 
 ```python
 def sor(A, b, lam=1.2, x0=None, tol=1e-6, max_iter=100):
@@ -947,7 +947,7 @@ $`k`$번째 보정량은 바로 앞 반복값 $`\mathbf{x}^{(k-1)}`$의 실제 �
 1. **대각 우위를 확인하지 않고 반복을 시작하는 실수.** 예제 12.2처럼 행의 순서만 바꾸어도 대각 우위가 되는 경우가 있으므로, 반복 전에 행 순서를 점검한다.
 2. **대각 우위가 아니면 반드시 발산한다고 생각하는 실수.** 대각 우위는 충분조건일 뿐이다. 수렴의 필요충분조건은 $`\rho(M) < 1`$이다.
 3. **Gauss-Seidel 방법과 Jacobi 방법을 구현에서 뒤바꾸는 실수.** 새 값을 별도 배열에 모아 두었다가 한꺼번에 바꾸면 Gauss-Seidel 코드가 사실상 Jacobi 방법이 되고, 같은 배열을 제자리에서 갱신하면 Jacobi 코드가 Gauss-Seidel 방법이 된다.
-4. **해의 성분이 0에 가까울 때 상대 오차로 판정하는 실수.** $`\varepsilon_{a,i}`$의 분모 $`x_i^j`$가 0에 가까우면 판정이 의미를 잃는다. 이런 경우에는 절대 오차나 벡터 노름의 상대 변화 $`\|\mathbf{x}^{j} - \mathbf{x}^{j-1}\|/\|\mathbf{x}^{j}\|`$를 쓴다.
+4. **해의 성분이 0에 가까울 때 상대 오차로 판정하는 실수.** $`\varepsilon_{a,i}`$의 분모 $`x_i^j`$가 0에 가까우면 판정이 의미를 잃는다. 이런 경우에는 절대오차나 벡터 노름의 상대 변화 $`\|\mathbf{x}^{j} - \mathbf{x}^{j-1}\|/\|\mathbf{x}^{j}\|`$를 쓴다.
 5. **반복 횟수의 상한을 두지 않는 실수.** 발산하거나 매우 느리게 수렴하면 반복이 끝나지 않으므로 `max_iter`를 두고 그 도달 여부를 알린다.
 6. **완화 계수를 $`0 < \lambda < 2`$ 밖에서 고르는 실수.** 이 범위 밖에서는 SOR이 수렴하지 않으며, 범위 안이라도 최적값에서 멀면 6.6절처럼 수렴이 크게 느려진다.
 7. **Newton-Raphson법에서 우변의 부호를 빠뜨리는 실수.** 갱신식은 $`J\,\Delta\mathbf{x} = -\mathbf{f}`$이다. 부호를 빠뜨리면 해에서 멀어지는 방향으로 이동한다.
@@ -965,7 +965,7 @@ $`k`$번째 보정량은 바로 앞 반복값 $`\mathbf{x}^{(k-1)}`$의 실제 �
 | Gauss-Seidel (행렬) | 행렬 형식은 $`[\tilde{L} + \tilde{D}]\{x\}^j = \{b\} - [\tilde{U}]\{x\}^{j-1}`$이며 전진 대입으로 푼다. |
 | Jacobi | $`x_i^j = \frac{1}{a_{ii}}\left(b_i - \sum_{k \neq i} a_{ik} x_k^{j-1}\right)`$로 갱신하며, 모든 값을 이전 반복에서 가져오므로 병렬 계산이 가능하다. |
 | Jacobi (행렬) | 행렬 형식은 $`[\tilde{D}]\{x\}^j = \{b\} - [\tilde{L} + \tilde{U}]\{x\}^{j-1}`$이다. |
-| 완화법 (SOR) | $`x_i^{\text{new}} = \lambda \, x_i^{\text{GS}} + (1-\lambda) \, x_i^{\text{old}}`$로 Gauss-Seidel 값과 이전 값을 가중 평균하며, $`0 < \lambda < 1`$은 부족 완화, $`1 < \lambda < 2`$는 과완화이다. |
+| 완화법 (SOR) | $`x_i^{\text{new}} = \lambda \, x_i^{\text{GS}} + (1-\lambda) \, x_i^{\text{old}}`$로 Gauss-Seidel 값과 이전 값을 가중평균하며, $`0 < \lambda < 1`$은 부족 완화, $`1 < \lambda < 2`$는 과완화이다. |
 | 완화법 (행렬) | 행렬 형식은 $`[\tilde{D} + \lambda\tilde{L}]\{x\}^{\text{new}} = \lambda\{b\} - (\lambda[\tilde{U}] + (\lambda-1)[\tilde{D}])\{x\}^{\text{old}}`$이다. |
 | 대각 우위 | 모든 행에서 $`\vert a_{ii}\vert > \sum_{j \neq i} \vert a_{ij}\vert`$이면 Gauss-Seidel 방법과 Jacobi 방법이 수렴하며, 이 조건은 충분조건이지만 필요조건은 아니다. |
 | 수렴 판정 기준 | 모든 $`i`$에 대해 $`\varepsilon_{a,i} = \left\vert\frac{x_i^j - x_i^{j-1}}{x_i^j}\right\vert \times 100\% \leq \varepsilon_s`$이면 반복을 멈춘다. |
@@ -1006,7 +1006,7 @@ $`k`$번째 보정량은 바로 앞 반복값 $`\mathbf{x}^{(k-1)}`$의 실제 �
    <details>
    <summary>정답</summary>
 
-   $`\tilde{D}^{-1}A = \begin{bmatrix} 1 & 1/4 \\ 2/5 & 1 \end{bmatrix}`$이므로 $`M = \begin{bmatrix} 0 & -1/4 \\ -2/5 & 0 \end{bmatrix}`$이다. 특성 방정식 $`\mu^2 - 1/10 = 0`$에서 고유값은 $`\mu = \pm 1/\sqrt{10} \approx \pm 0.316`$이므로 $`\rho(M) \approx 0.316 < 1`$이고 반복은 수렴한다. 오차는 대략 반복마다 0.316배로 줄어든다. 이 행렬은 대각 우위($`4 > 1`$, $`5 > 2`$)이므로 3.1절의 결과와도 일치한다.
+   $`\tilde{D}^{-1}A = \begin{bmatrix} 1 & 1/4 \\ 2/5 & 1 \end{bmatrix}`$이므로 $`M = \begin{bmatrix} 0 & -1/4 \\ -2/5 & 0 \end{bmatrix}`$이다. 특성방정식 $`\mu^2 - 1/10 = 0`$에서 고유값은 $`\mu = \pm 1/\sqrt{10} \approx \pm 0.316`$이므로 $`\rho(M) \approx 0.316 < 1`$이고 반복은 수렴한다. 오차는 대략 반복마다 0.316배로 줄어든다. 이 행렬은 대각 우위($`4 > 1`$, $`5 > 2`$)이므로 3.1절의 결과와도 일치한다.
 
    </details>
 

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 23
 
@@ -774,7 +774,7 @@ $`h = 0.1`$은 양적 안정 한계의 50배이지만 후진 Euler는 안정하�
 \mathbf{G}(\mathbf{y}_{n+1}) = \mathbf{y}_{n+1} - \mathbf{y}_n - h\,\mathbf{f}(t_{n+1}, \mathbf{y}_{n+1}) = \mathbf{0}
 ```
 
-$`\mathbf{f} = A\mathbf{y}`$처럼 선형이면 이 식은 연립 일차방정식 $`(I - hA)\mathbf{y}_{n+1} = \mathbf{y}_n`$이 되어 8장에서 11장의 방법으로 푼다. 비선형이면 6장의 Newton-Raphson법을 연립방정식으로 확장하여 쓴다. $`\mathbf{G}`$의 Jacobian 행렬은 $`I - hJ`$($`J = \partial\mathbf{f}/\partial\mathbf{y}`$)이므로 반복은 다음과 같다.
+$`\mathbf{f} = A\mathbf{y}`$처럼 선형이면 이 식은 연립일차방정식 $`(I - hA)\mathbf{y}_{n+1} = \mathbf{y}_n`$이 되어 8장에서 11장의 방법으로 푼다. 비선형이면 6장의 Newton-Raphson법을 연립방정식으로 확장하여 쓴다. $`\mathbf{G}`$의 Jacobian 행렬은 $`I - hJ`$($`J = \partial\mathbf{f}/\partial\mathbf{y}`$)이므로 반복은 다음과 같다.
 
 ```text
 procedure BackwardEulerStep(f, J, t_n, y_n, h)
@@ -803,7 +803,7 @@ procedure BackwardEulerStep(f, J, t_n, y_n, h)
 
 ### 5.9 음적 방법의 안정 영역과 A-안정성
 
-22장 8.8절의 양적 RK 방법은 안정 영역이 원점 근처의 유한한 영역이었다. 음적 방법의 안정 영역은 훨씬 넓다. 모델 문제 $`y' = \lambda y`$에 적용하면 후진 Euler는 $`y_{n+1} = \frac{1}{1 - z}y_n`$, 사다리꼴 방법은 $`y_{n+1} = \frac{1 + z/2}{1 - z/2}y_n`$ ($`z = \lambda h`$)이고, BDF2는 특성 방정식 $`\left(\frac{3}{2} - z\right)r^2 - 2r + \frac{1}{2} = 0`$의 두 근 $`r`$이 모두 $`|r| \le 1`$이어야 안정하다.
+22장 8.8절의 양적 RK 방법은 안정 영역이 원점 근처의 유한한 영역이었다. 음적 방법의 안정 영역은 훨씬 넓다. 모델 문제 $`y' = \lambda y`$에 적용하면 후진 Euler는 $`y_{n+1} = \frac{1}{1 - z}y_n`$, 사다리꼴 방법은 $`y_{n+1} = \frac{1 + z/2}{1 - z/2}y_n`$ ($`z = \lambda h`$)이고, BDF2는 특성방정식 $`\left(\frac{3}{2} - z\right)r^2 - 2r + \frac{1}{2} = 0`$의 두 근 $`r`$이 모두 $`|r| \le 1`$이어야 안정하다.
 
 > **용어 정의:** **A-안정성(A-stability)** 은 왼쪽 반평면 $`\mathrm{Re}(z) < 0`$ 전체가 안정 영역에 포함되는 성질이다. A-안정인 방법은 $`\mathrm{Re}(\lambda) < 0`$인 모든 감쇠 성분에 대해 스텝 크기와 관계없이 안정하다.
 

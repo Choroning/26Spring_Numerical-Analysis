@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 10, 11
 
@@ -11,7 +11,7 @@
 > 2. 전진 대입과 후진 대입으로 LU 분해된 시스템을 풀고, 한 번의 분해로 여러 우변을 풀 수 있다
 > 3. Cholesky 분해로 대칭 양정치 시스템을 풀고 결과를 직접 풀이와 비교해 검증할 수 있다
 > 4. LU 분해로 역행렬의 열을 하나씩 구할 수 있다
-> 5. 조건수로 악조건 시스템을 진단하고 잃는 유효 숫자의 개수를 어림할 수 있다
+> 5. 조건수로 악조건 시스템을 진단하고 잃는 유효숫자의 개수를 어림할 수 있다
 
 ---
 
@@ -80,7 +80,7 @@ LU 분해와 전진 대입, 후진 대입, 피봇팅을 적용한 LU, Cholesky �
 3. **문제 3:** 한 번 분해한 `lu_K`로 세 하중 케이스를 풀어야 하며, 결합 하중의 해가 두 하중의 해의 합과 같아야 한다.
 4. **문제 4:** 주석의 지시대로 `forward_sub`와 `backward_sub`로 두 삼각 시스템을 풀어야 하고, 이어지는 셀이 결과를 `np.linalg.solve`와 비교한다.
 5. **문제 5:** `A_inv`의 $`j`$번째 열은 $`A\mathbf{x}_j = \mathbf{e}_j`$의 해여야 하며, 분해는 반복문 밖에서 한 번만 한다.
-6. **문제 6:** 조건수, 잃는 유효 숫자의 개수, 해를 주석의 지시대로 구해야 하며, 결과로 시스템을 진단하고 해결책을 생각한다.
+6. **문제 6:** 조건수, 잃는 유효숫자의 개수, 해를 주석의 지시대로 구해야 하며, 결과로 시스템을 진단하고 해결책을 생각한다.
 
 ---
 
@@ -312,7 +312,7 @@ $`AA^{-1} - I`$의 최대 성분이 $`2.2 \times 10^{-16}`$으로 머신 엡실�
 
 ### 8.1 풀이 방법
 
-빈칸 사이의 번호 매긴 주석이 지시하는 순서대로 `np.linalg.cond`로 2-노름 조건수를 구하고, 경험 규칙 "$`\kappa \approx 10^k`$이면 약 $`k`$자리를 잃는다"에 따라 $`\log_{10}\kappa`$의 정수 부분을 잃는 유효 숫자의 개수로 삼은 뒤, `np.linalg.solve`로 해를 구한다. 조건수와 오차 한계는 [11장 강의 노트](../../Lecture-Notes/Ch11_Matrix-Inverse-and-Condition/Concepts_Lecture.ko.md)의 7~9절과 [11장 실습 노트](../../Lecture-Notes/Ch11_Matrix-Inverse-and-Condition/Concepts_Lab.ko.md)의 2절에서 다룬다.
+빈칸 사이의 번호 매긴 주석이 지시하는 순서대로 `np.linalg.cond`로 2-노름 조건수를 구하고, 경험 규칙 "$`\kappa \approx 10^k`$이면 약 $`k`$자리를 잃는다"에 따라 $`\log_{10}\kappa`$의 정수 부분을 잃는 유효숫자의 개수로 삼은 뒤, `np.linalg.solve`로 해를 구한다. 조건수와 오차 한계는 [11장 강의 노트](../../Lecture-Notes/Ch11_Matrix-Inverse-and-Condition/Concepts_Lecture.ko.md)의 7~9절과 [11장 실습 노트](../../Lecture-Notes/Ch11_Matrix-Inverse-and-Condition/Concepts_Lab.ko.md)의 2절에서 다룬다.
 
 ### 8.2 작성한 코드
 

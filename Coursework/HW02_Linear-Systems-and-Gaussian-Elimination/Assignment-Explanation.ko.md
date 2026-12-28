@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 8, 9
 
@@ -54,7 +54,7 @@
 
 *표 1. 과제를 이루는 네 빈칸*
 
-확대 행렬, 질량-스프링 시스템의 강성 행렬, 단순 Gauss 소거법은 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)와 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)에, 부분 피봇팅과 Thomas 알고리즘은 [9장 강의 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lecture.ko.md)와 [9장 실습 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lab.ko.md)에 정리되어 있다. 이 문서는 풀이에 필요한 범위만 다시 설명한다.
+확대 행렬, 질량-스프링 시스템의 강성행렬, 단순 Gauss 소거법은 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)와 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)에, 부분 피봇팅과 Thomas 알고리즘은 [9장 강의 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lecture.ko.md)와 [9장 실습 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lab.ko.md)에 정리되어 있다. 이 문서는 풀이에 필요한 범위만 다시 설명한다.
 
 ---
 
@@ -77,7 +77,7 @@
 
 ### 3.1 풀이 방법
 
-행렬 `A`의 $`i`$번째 행은 질량 $`m_i`$의 힘의 평형식이고, 그 식의 우변은 질량 $`m_i`$에 작용하는 외력 $`F_i`$이다. 따라서 우변 벡터는 외력을 질량의 번호 순서대로 늘어놓은 $`[F_1, F_2, F_3]`$이다. 순서가 어긋나면 힘이 다른 질량의 평형식에 들어가 다른 시스템을 풀게 된다. 강성 행렬의 유도는 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)의 2.11절과 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)의 2절에서 다룬다.
+행렬 `A`의 $`i`$번째 행은 질량 $`m_i`$의 힘의 평형식이고, 그 식의 우변은 질량 $`m_i`$에 작용하는 외력 $`F_i`$이다. 따라서 우변 벡터는 외력을 질량의 번호 순서대로 늘어놓은 $`[F_1, F_2, F_3]`$이다. 순서가 어긋나면 힘이 다른 질량의 평형식에 들어가 다른 시스템을 풀게 된다. 강성행렬의 유도는 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)의 2.11절과 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)의 2절에서 다룬다.
 
 ### 3.2 작성한 코드
 
@@ -253,7 +253,7 @@ $$
 
 *표 2. 내부 절점 3개로 푼 1차원 정상상태 열전도의 온도*
 
-내부 절점이 6개, 15개인 경우도 선형 분포와의 차이가 $`3 \times 10^{-14}`$ 이하이다. 선형 함수는 2계 차분 $`T_{i-1} - 2T_i + T_{i+1}`$을 정확히 0으로 만들므로, 이 문제에서는 이산화 오차 없이 절점 값이 엄밀해와 같아야 하고 실제로 그렇다. 또한 이 행렬은 내부 행에서 $`|f_i| = |e_i| + |g_i|`$여서 엄격한 대각 우위가 아니지만, 전진 소거 뒤의 대각 성분은 $`f_k = -(k+2)/(k+1)`$, 곧 $`-2, -1.5, -1.333, \ldots`$로 0이 되지 않으므로 피봇팅 없이 풀 수 있다.
+내부 절점이 6개, 15개인 경우도 선형 분포와의 차이가 $`3 \times 10^{-14}`$ 이하이다. 선형함수는 2계 차분 $`T_{i-1} - 2T_i + T_{i+1}`$을 정확히 0으로 만들므로, 이 문제에서는 이산화 오차 없이 절점 값이 엄밀해와 같아야 하고 실제로 그렇다. 또한 이 행렬은 내부 행에서 $`|f_i| = |e_i| + |g_i|`$여서 엄격한 대각 우위가 아니지만, 전진 소거 뒤의 대각 성분은 $`f_k = -(k+2)/(k+1)`$, 곧 $`-2, -1.5, -1.333, \ldots`$로 0이 되지 않으므로 피봇팅 없이 풀 수 있다.
 
 노트북 4.3절 다음의 셀은 같은 삼중대각 시스템을 Thomas 알고리즘과 `np.linalg.solve`로 풀어 시간을 비교한다. 완성한 노트북의 출력은 다음과 같다.
 

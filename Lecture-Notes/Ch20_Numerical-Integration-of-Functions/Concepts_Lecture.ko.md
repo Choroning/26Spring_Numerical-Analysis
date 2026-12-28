@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 20
 
@@ -88,7 +88,7 @@ Romberg 적분은 **Richardson 외삽법(Richardson Extrapolation)** 을 사용�
 
 **Richardson 외삽법**은 **주도적 오차항을 제거하여 수치 근사의 정확도를 향상시키는** 기법이다.
 
-> **용어 정의:** **Richardson 외삽법(Richardson extrapolation)** 은 오차가 $`h`$의 거듭제곱으로 전개되는 근사값 두 개를 서로 다른 스텝 크기로 계산하고, 주도 오차항이 상쇄되도록 두 값을 선형 결합하여 더 높은 차수의 근사값을 얻는 방법이다.
+> **용어 정의:** **Richardson 외삽법(Richardson extrapolation)** 은 오차가 $`h`$의 거듭제곱으로 전개되는 근사값 두 개를 서로 다른 스텝 크기로 계산하고, 주도 오차항이 상쇄되도록 두 값을 선형결합하여 더 높은 차수의 근사값을 얻는 방법이다.
 
 스텝 크기 $`h`$와 $`n`$개의 세그먼트를 사용하여 적분 $`I`$를 근사할 때, $`h = \frac{b - a}{n}`$:
 
@@ -533,7 +533,7 @@ I \approx (b - a) \frac{f(b) + f(a)}{2} = \frac{b - a}{2} f(a) + \frac{b - a}{2}
 I \approx c_0 f(a) + c_1 f(b)
 ```
 
-사다리꼴 법칙이 **상수 함수와 선형 함수에 대해 정확**하다는 것을 알고 있다. 이 조건들을 사용하여 $`c_0`$와 $`c_1`$을 결정한다:
+사다리꼴 법칙이 **상수 함수와 선형함수에 대해 정확**하다는 것을 알고 있다. 이 조건들을 사용하여 $`c_0`$와 $`c_1`$을 결정한다:
 
 **i)** $`f(x) = 1`$로 놓으면:
 
@@ -955,7 +955,7 @@ $`\int_0^1 e^x\,dx`$에 3점 공식을 손으로 적용하는 과정은 다음�
 
 > **참고:** **가중 Gauss 구적법.** 3.7절의 증명은 Legendre 다항식의 직교성만 사용하므로, 정해진 가중 함수 $`w(x)`$에 대해 직교하는 다항식의 근을 절점으로 잡으면 $`\int w(x)f(x)\,dx \approx \sum_i c_i f(x_i)`$가 차수 $`2n - 1`$ 이하의 다항식 $`f`$에서 정확한 공식을 얻는다. $`w(x) = e^{-x}`$로 $`[0, \infty)`$의 적분을 다루는 Gauss-Laguerre 공식(`np.polynomial.laguerre.laggauss`)과 $`w(x) = e^{-x^2}`$로 $`(-\infty, \infty)`$의 적분을 다루는 Gauss-Hermite 공식(`np.polynomial.hermite.hermgauss`)이 대표적이다. 가중 함수는 공식 안에 들어 있으므로 $`f`$만 계산하면 된다.
 >
-> 예를 들어 3점 Gauss-Laguerre 공식은 $`\int_0^\infty e^{-x}x^5\,dx = 5! = 120`$을 정확히 주고, 다항식이 아닌 $`f = 1/(1 + x)`$에서도 $`n = 2, 4, 8, 16`$일 때 오차가 $`2.5 \times 10^{-2}`$, $`3.0 \times 10^{-3}`$, $`1.3 \times 10^{-4}`$, $`1.4 \times 10^{-6}`$으로 줄어든다(참값은 지수 적분 $`E_1`$로 나타낸 $`e\,E_1(1) \approx 0.596347`$). 확률 변수 $`X \sim N(\mu, \sigma^2)`$의 기댓값은 $`x = \mu + \sqrt{2}\sigma t`$로 치환하면 $`E[g(X)] = \frac{1}{\sqrt{\pi}}\int e^{-t^2}g(\mu + \sqrt{2}\sigma t)\,dt`$가 되어 Gauss-Hermite 공식에 맞고, 8점 공식은 $`X \sim N(0, 1)`$에서 $`E[\cos X] = e^{-1/2}`$를 $`1.5 \times 10^{-9}`$의 오차로 준다. 무한 구간을 잘라 Gauss-Legendre 공식을 쓰는 방법과 달리 꼬리의 오차를 따로 다룰 필요가 없지만, $`f`$가 무한대에서 빠르게 커지거나 진동하면 5.3절의 `quad`처럼 적응적 방법을 쓰는 편이 안전하다.
+> 예를 들어 3점 Gauss-Laguerre 공식은 $`\int_0^\infty e^{-x}x^5\,dx = 5! = 120`$을 정확히 주고, 다항식이 아닌 $`f = 1/(1 + x)`$에서도 $`n = 2, 4, 8, 16`$일 때 오차가 $`2.5 \times 10^{-2}`$, $`3.0 \times 10^{-3}`$, $`1.3 \times 10^{-4}`$, $`1.4 \times 10^{-6}`$으로 줄어든다(참값은 지수 적분 $`E_1`$로 나타낸 $`e\,E_1(1) \approx 0.596347`$). 확률변수 $`X \sim N(\mu, \sigma^2)`$의 기댓값은 $`x = \mu + \sqrt{2}\sigma t`$로 치환하면 $`E[g(X)] = \frac{1}{\sqrt{\pi}}\int e^{-t^2}g(\mu + \sqrt{2}\sigma t)\,dt`$가 되어 Gauss-Hermite 공식에 맞고, 8점 공식은 $`X \sim N(0, 1)`$에서 $`E[\cos X] = e^{-1/2}`$를 $`1.5 \times 10^{-9}`$의 오차로 준다. 무한 구간을 잘라 Gauss-Legendre 공식을 쓰는 방법과 달리 꼬리의 오차를 따로 다룰 필요가 없지만, $`f`$가 무한대에서 빠르게 커지거나 진동하면 5.3절의 `quad`처럼 적응적 방법을 쓰는 편이 안전하다.
 
 <br>
 
@@ -1073,7 +1073,7 @@ uniform Simpson n = 16384: error = +3.9e-08, evaluations = 16385
 
 ### 5.3 SciPy의 quad
 
-실무에서는 SciPy의 `scipy.integrate.quad`를 쓴다. `quad`는 Fortran 라이브러리 QUADPACK을 사용하며, 유한 구간에서는 구간을 적응적으로 나누고 외삽을 결합하는 루틴을, 무한 구간에서는 구간을 유한 구간으로 변환하는 루틴을 쓴다. 반환값은 적분값과 그 절대 오차의 추정값이고, 허용 오차의 기본값은 절대 오차와 상대 오차 모두 $`1.49 \times 10^{-8}`$이다[1].
+실무에서는 SciPy의 `scipy.integrate.quad`를 쓴다. `quad`는 Fortran 라이브러리 QUADPACK을 사용하며, 유한 구간에서는 구간을 적응적으로 나누고 외삽을 결합하는 루틴을, 무한 구간에서는 구간을 유한 구간으로 변환하는 루틴을 쓴다. 반환값은 적분값과 그 절대오차의 추정값이고, 허용 오차의 기본값은 절대오차와 상대 오차 모두 $`1.49 \times 10^{-8}`$이다[1].
 
 ```python
 import numpy as np

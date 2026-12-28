@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 12
 
@@ -90,7 +90,7 @@ Jacobi 반복법과 Gauss-Seidel 방법, 행렬 분할, 대각 우위, 완화법
 
 ### 3.1 풀이 방법
 
-`np.tril(A, k)`는 $`k`$번째 대각선과 그 아래만 남기고, `np.triu(A, k)`는 $`k`$번째 대각선과 그 위만 남긴다. 주대각선이 $`k = 0`$이므로, 대각선 바로 아래부터 남기는 `np.tril(A, -1)`이 엄밀 하삼각 부분 $`L`$, 대각선 바로 위부터 남기는 `np.triu(A, 1)`이 엄밀 상삼각 부분 $`U`$이다. 대각 부분은 배포된 코드가 `np.diag(np.diag(A))`로 구해 두었다. 안쪽 `np.diag`가 대각 성분의 벡터를 꺼내고, 바깥쪽 `np.diag`가 그 벡터로 대각 행렬을 만든다. 행렬 분할은 [12장 강의 노트](../../Lecture-Notes/Ch12_Iterative-Methods/Concepts_Lecture.ko.md)의 4.1절에서 다룬다.
+`np.tril(A, k)`는 $`k`$번째 대각선과 그 아래만 남기고, `np.triu(A, k)`는 $`k`$번째 대각선과 그 위만 남긴다. 주대각선이 $`k = 0`$이므로, 대각선 바로 아래부터 남기는 `np.tril(A, -1)`이 엄밀 하삼각 부분 $`L`$, 대각선 바로 위부터 남기는 `np.triu(A, 1)`이 엄밀 상삼각 부분 $`U`$이다. 대각 부분은 배포된 코드가 `np.diag(np.diag(A))`로 구해 두었다. 안쪽 `np.diag`가 대각 성분의 벡터를 꺼내고, 바깥쪽 `np.diag`가 그 벡터로 대각행렬을 만든다. 행렬 분할은 [12장 강의 노트](../../Lecture-Notes/Ch12_Iterative-Methods/Concepts_Lecture.ko.md)의 4.1절에서 다룬다.
 
 > **주의:** 여기의 $`L`$과 $`U`$는 HW3의 LU 분해에 나오는 $`L`$, $`U`$와 다른 대상이다. LU 분해는 곱 $`A = LU`$이고 $`L`$의 대각이 1이지만, 행렬 분할은 합 $`A = D + L + U`$이고 $`L`$과 $`U`$의 대각은 0이다.
 
