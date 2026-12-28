@@ -33,6 +33,7 @@
 - **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** Third-year students
 - **Prerequisites:** Linear Algebra, Discrete Mathematics, Python (recommended)
+- **Credits:** 3 credits (3 hours per week)
 - **Class Times:** Tuesday 11:00 ~ 11:50 (in-person class)
 - **Class Format:** Lectures are given in English, and each week consists of 2 hours of online lectures and 1 hour of in-person class. The online lectures are given as video lectures provided by the instructor.
 - **Course Website:** LMS (announcements, lecture slides, and assignments)
