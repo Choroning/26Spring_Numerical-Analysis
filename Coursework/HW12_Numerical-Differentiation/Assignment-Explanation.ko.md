@@ -2,12 +2,12 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 4, 21
 
 > **학습 목표:**
-> 1. 두 Taylor 전개를 빼서 1계도함수의 중심 차분 공식을 세우고 함수로 구현할 수 있다
+> 1. 두 Taylor 전개를 빼서 1계 도함수의 중심 차분 공식을 세우고 함수로 구현할 수 있다
 > 2. 구현한 함수의 결과를 손 계산과 전진, 후진 차분의 평균으로 검증할 수 있다
 > 3. 스텝 크기를 줄일 때의 오차 비율로 전진, 후진 차분은 $`O(h)`$, 중심 차분은 $`O(h^2)`$임을 확인할 수 있다
 > 4. 기준 함수에서 중심 차분의 오차를 Taylor 전개의 항으로 정확히 설명할 수 있다
@@ -18,7 +18,7 @@
 ## 목차
 
 - [1. 과제 개요](#1-과제-개요)
-- [2. 요구사항](#2-요구사항)
+- [2. 요구 사항](#2-요구-사항)
 - [3. 문제: 중심 차분 함수](#3-문제-중심-차분-함수)
   - [3.1 풀이 방법](#31-풀이-방법)
   - [3.2 작성한 코드](#32-작성한-코드)
@@ -33,7 +33,7 @@
 
 > **풀어 보기:** 이 문서는 정답과 풀이를 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-과제는 교수자가 배포한 실습 노트북 `Lab13-diff.ipynb`의 빈칸 한 곳을 채워 실행하는 것이다. 노트북은 기준 함수와 Taylor 전개 복습, 전진, 후진, 중심 차분, 고차 스텐실과 Richardson 외삽법, 2계도함수와 혼합 편도함수, 스텝 크기 선택과 복소 스텝 방법, 다변수 미분, FEM 도함수 복원, 공학 응용의 여덟 부분으로 이루어지며, 빈칸은 2.1절의 함수 `central_diff` 안에 있다. 나머지 코드 셀은 Exercise 셀까지 모두 코드가 채워진 채 배포되었다. 문제 원문은 [과제 안내문](Original/Assignment.ko.md)에, 배포된 빈 노트북은 [Original/Lab13-diff.ipynb](Original/Lab13-diff.ipynb)에, 빈칸을 채워 실행한 노트북은 [Solution/Lab13-diff_Completed.ipynb](Solution/Lab13-diff_Completed.ipynb)에 있다.
+과제는 교수자가 배포한 실습 노트북 `Lab13-diff.ipynb`의 빈칸 한 곳을 채워 실행하는 것이다. 노트북은 기준 함수와 Taylor 전개 복습, 전진, 후진, 중심 차분, 고차 스텐실과 Richardson 외삽법, 2계 도함수와 혼합 편도함수, 스텝 크기 선택과 복소 스텝 방법, 다변수 미분, FEM 도함수 복원, 공학 응용의 여덟 부분으로 이루어지며, 빈칸은 2.1절의 함수 `central_diff` 안에 있다. 나머지 코드 셀은 Exercise 셀까지 모두 코드가 채워진 채 배포되었다. 문제 원문은 [과제 안내문](Original/Assignment.ko.md)에, 배포된 빈 노트북은 [Original/Lab13-diff.ipynb](Original/Lab13-diff.ipynb)에, 빈칸을 채워 실행한 노트북은 [Solution/Lab13-diff_Completed.ipynb](Solution/Lab13-diff_Completed.ipynb)에 있다.
 
 | 문제 | 노트북 절 | 채울 빈칸 |
 |:-----|:-----|:-----|
@@ -47,11 +47,11 @@
 
 <br>
 
-## 2. 요구사항
+## 2. 요구 사항
 
 빈칸을 채운 노트북은 다음 요구를 만족해야 한다. 셀의 나머지 코드는 배포된 그대로 두고 빈칸만 채운다.
 
-1. **공식:** `cdiff`는 점 `x`에서 스텝 크기 `h`로 구한 1계도함수의 중심 차분 근사값이어야 한다. 같은 셀의 `forward_diff`와 `backward_diff`처럼 인자로 받은 `func`, `x`, `h`만 쓴다.
+1. **공식:** `cdiff`는 점 `x`에서 스텝 크기 `h`로 구한 1계 도함수의 중심 차분 근사값이어야 한다. 같은 셀의 `forward_diff`와 `backward_diff`처럼 인자로 받은 `func`, `x`, `h`만 쓴다.
 2. **출력:** 셀이 $`x_0 = 0.5`$에서 여섯 가지 스텝 크기로 출력하는 비교표가 배포 노트북에 실린 출력과 같아야 한다.
 3. **재사용:** 노트북의 뒤쪽 셀들이 이 함수를 수렴 그래프, Exercise 2.1, Richardson 외삽법, 스텝 크기 분석, 복소 스텝 방법과의 비교에 다시 쓰므로, 임의의 함수와 점, 스텝 크기에서 동작해야 한다.
 

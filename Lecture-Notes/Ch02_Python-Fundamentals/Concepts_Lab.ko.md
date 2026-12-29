@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 >
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 2
 
@@ -331,7 +331,7 @@ plt.show()
 
 ### 6.1 뷰 (슬라이싱)
 
-**기본 슬라이싱**(예: `x[1:3]`)을 사용하여 배열의 부분집합을 만들면, NumPy는 동일한 기본 메모리를 가리키는 창인 **뷰(View)** 를 반환한다. 뷰의 변경은 원본 배열에 영향을 준다:
+**기본 슬라이싱**(예: `x[1:3]`)을 사용하여 배열의 부분 집합을 만들면, NumPy는 동일한 기본 메모리를 가리키는 창인 **뷰(View)** 를 반환한다. 뷰의 변경은 원본 배열에 영향을 준다:
 
 ```python
 import numpy as np

@@ -9,7 +9,7 @@
 > **학습 목표:**
 > 1. 내장 RK 방법(RKF45)으로 국소 오차를 추정하고 스텝 크기를 조정할 수 있다
 > 2. 예측-교정법에서 도함수 없이 교정자 오차를 추정할 수 있다
-> 3. 강성 미분방정식을 식별할 수 있다
+> 3. 강성 미분 방정식을 식별할 수 있다
 > 4. 강성 시스템에 음적 방법을 적용할 수 있다
 > 5. 양적 방법과 음적 방법의 풀이 성능을 비교할 수 있다
 > 6. Jacobian 행렬의 고유값으로 강성을 판별하고 solve_ivp의 BDF와 Radau 방법으로 강성 문제를 풀 수 있다
@@ -240,7 +240,7 @@ s = \left(\frac{\varepsilon_s}{2 \, e_{n+1}}\right)^{1/4} \approx 0.84 \left(\fr
 h^{\text{new}} = s \cdot h
 ```
 
-> **참고:** **클램핑의 역할.** 클램핑 $`0.25 \leq s \leq 4`$는 한 스텝에서 스텝 크기가 4배를 넘게 줄어들거나 늘어나는 것을 막는다. 이 안전장치는 스텝 크기 제어의 진동적 거동을 피하고 매끄러운 적응을 보장한다.
+> **참고:** **클램핑의 역할.** 클램핑 $`0.25 \leq s \leq 4`$는 한 스텝에서 스텝 크기가 4배를 넘게 줄어들거나 늘어나는 것을 막는다. 이 안전 장치는 스텝 크기 제어의 진동적 거동을 피하고 매끄러운 적응을 보장한다.
 
 **각 스텝에서의 결정 로직:**
 - $`e_{n+1} > \varepsilon_s`$이면 스텝을 **기각**하고, $`h`$를 줄여 스텝을 **재실행**한다.
@@ -604,7 +604,7 @@ t = 1.0: predictor = 1.641381
 
 ### 5.2 예제: 효소 동역학 (Michaelis-Menten)
 
-화학 과정은 화학 종의 농도에 의존하며 미분방정식으로 기술할 수 있다. 화학 반응은 보통 **비선형**이며 종종 **다른 시간 척도**에서 발생한다.
+화학 과정은 화학 종의 농도에 의존하며 미분 방정식으로 기술할 수 있다. 화학 반응은 보통 **비선형**이며 종종 **다른 시간 척도**에서 발생한다.
 
 단일 기질 효소 반응 (Michaelis-Menten 동역학):
 
@@ -619,7 +619,7 @@ E + S \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} ES \overset{k_2}{\lon
 
 기질 $`S`$가 효소 $`E`$와 결합하여 효소-기질 복합체 $`ES`$를 형성하며, 이는 **해리**(속도 $`k_{-1}`$의 역반응)되거나 $`E`$와 생성물 $`P`$를 형성하는 **진행**(속도 $`k_2`$의 정반응)이 가능하다.
 
-물질 손실이 없으므로(보존 법칙), 시스템은 **비선형 특이 섭동 미분방정식(nonlinear singular perturbed differential equations)** 으로 쓸 수 있다:
+물질 손실이 없으므로(보존 법칙), 시스템은 **비선형 특이 섭동 미분 방정식(nonlinear singular perturbed differential equations)** 으로 쓸 수 있다:
 
 ```math
 y'(t) = -y(t) + (\mu + y(t)) \, z(t)
@@ -774,7 +774,7 @@ $`h = 0.1`$은 양적 안정 한계의 50배이지만 후진 Euler는 안정하�
 \mathbf{G}(\mathbf{y}_{n+1}) = \mathbf{y}_{n+1} - \mathbf{y}_n - h\,\mathbf{f}(t_{n+1}, \mathbf{y}_{n+1}) = \mathbf{0}
 ```
 
-$`\mathbf{f} = A\mathbf{y}`$처럼 선형이면 이 식은 연립일차방정식 $`(I - hA)\mathbf{y}_{n+1} = \mathbf{y}_n`$이 되어 8장에서 11장의 방법으로 푼다. 비선형이면 6장의 Newton-Raphson법을 연립방정식으로 확장하여 쓴다. $`\mathbf{G}`$의 Jacobian 행렬은 $`I - hJ`$($`J = \partial\mathbf{f}/\partial\mathbf{y}`$)이므로 반복은 다음과 같다.
+$`\mathbf{f} = A\mathbf{y}`$처럼 선형이면 이 식은 연립 일차 방정식 $`(I - hA)\mathbf{y}_{n+1} = \mathbf{y}_n`$이 되어 8장에서 11장의 방법으로 푼다. 비선형이면 6장의 Newton-Raphson법을 연립 방정식으로 확장하여 쓴다. $`\mathbf{G}`$의 Jacobian 행렬은 $`I - hJ`$($`J = \partial\mathbf{f}/\partial\mathbf{y}`$)이므로 반복은 다음과 같다.
 
 ```text
 procedure BackwardEulerStep(f, J, t_n, y_n, h)
@@ -803,7 +803,7 @@ procedure BackwardEulerStep(f, J, t_n, y_n, h)
 
 ### 5.9 음적 방법의 안정 영역과 A-안정성
 
-22장 8.8절의 양적 RK 방법은 안정 영역이 원점 근처의 유한한 영역이었다. 음적 방법의 안정 영역은 훨씬 넓다. 모델 문제 $`y' = \lambda y`$에 적용하면 후진 Euler는 $`y_{n+1} = \frac{1}{1 - z}y_n`$, 사다리꼴 방법은 $`y_{n+1} = \frac{1 + z/2}{1 - z/2}y_n`$ ($`z = \lambda h`$)이고, BDF2는 특성방정식 $`\left(\frac{3}{2} - z\right)r^2 - 2r + \frac{1}{2} = 0`$의 두 근 $`r`$이 모두 $`|r| \le 1`$이어야 안정하다.
+22장 8.8절의 양적 RK 방법은 안정 영역이 원점 근처의 유한한 영역이었다. 음적 방법의 안정 영역은 훨씬 넓다. 모델 문제 $`y' = \lambda y`$에 적용하면 후진 Euler는 $`y_{n+1} = \frac{1}{1 - z}y_n`$, 사다리꼴 방법은 $`y_{n+1} = \frac{1 + z/2}{1 - z/2}y_n`$ ($`z = \lambda h`$)이고, BDF2는 특성 방정식 $`\left(\frac{3}{2} - z\right)r^2 - 2r + \frac{1}{2} = 0`$의 두 근 $`r`$이 모두 $`|r| \le 1`$이어야 안정하다.
 
 > **용어 정의:** **A-안정성(A-stability)** 은 왼쪽 반평면 $`\mathrm{Re}(z) < 0`$ 전체가 안정 영역에 포함되는 성질이다. A-안정인 방법은 $`\mathrm{Re}(\lambda) < 0`$인 모든 감쇠 성분에 대해 스텝 크기와 관계없이 안정하다.
 

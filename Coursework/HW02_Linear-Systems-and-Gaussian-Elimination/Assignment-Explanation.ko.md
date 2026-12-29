@@ -1,4 +1,4 @@
-# HW2 과제 해설 — 연립방정식과 Gauss 소거법
+# HW2 과제 해설 — 연립 방정식과 Gauss 소거법
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
@@ -7,17 +7,17 @@
 > Applied Numerical Methods with Python for Engineers and Scientists, Chapra and Clough, Ch 8, 9
 
 > **학습 목표:**
-> 1. 힘의 평형식에서 연립방정식의 우변 벡터를 행의 순서에 맞게 구성하고 잔차로 해를 검증할 수 있다
+> 1. 힘의 평형식에서 연립 방정식의 우변 벡터를 행의 순서에 맞게 구성하고 잔차로 해를 검증할 수 있다
 > 2. 확대 행렬에서 전진 소거와 후진 대입을 구현하고 손으로 추적한 결과와 비교할 수 있다
 > 3. 피봇이 0인 시스템에서 단순 소거법이 실패하는 과정을 설명하고 행 교환을 구현할 수 있다
-> 4. 삼중대각 시스템을 푸는 Thomas 알고리즘의 전진 소거를 구현하고 열전도 문제로 검증할 수 있다
+> 4. 삼중 대각 시스템을 푸는 Thomas 알고리즘의 전진 소거를 구현하고 열전도 문제로 검증할 수 있다
 
 ---
 
 ## 목차
 
 - [1. 과제 개요](#1-과제-개요)
-- [2. 요구사항](#2-요구사항)
+- [2. 요구 사항](#2-요구-사항)
 - [3. 문제 1: 질량-스프링 시스템의 우변 벡터](#3-문제-1-질량-스프링-시스템의-우변-벡터)
   - [3.1 풀이 방법](#31-풀이-방법)
   - [3.2 작성한 코드](#32-작성한-코드)
@@ -43,7 +43,7 @@
 
 > **풀어 보기:** 이 문서는 정답과 풀이를 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-과제는 교수자가 배포한 실습 노트북 `Lab03-LinearSystem.ipynb`의 빈칸 4곳을 채워 실행하는 것이다. 노트북은 $`A\mathbf{x} = \mathbf{b}`$의 설정과 풀이, 단순 Gauss 소거법, 부분 피봇팅, 삼중대각 시스템과 Thomas 알고리즘의 네 부분으로 이루어지며, 각 부분에 빈칸이 하나씩 있다. 문제 원문은 [과제 안내문](Original/Assignment.ko.md)에, 배포된 빈 노트북은 [Original/Lab03-LinearSystem.ipynb](Original/Lab03-LinearSystem.ipynb)에, 빈칸을 채워 실행한 노트북은 [Solution/Lab03-LinearSystem_Completed.ipynb](Solution/Lab03-LinearSystem_Completed.ipynb)에 있다.
+과제는 교수자가 배포한 실습 노트북 `Lab03-LinearSystem.ipynb`의 빈칸 4곳을 채워 실행하는 것이다. 노트북은 $`A\mathbf{x} = \mathbf{b}`$의 설정과 풀이, 단순 Gauss 소거법, 부분 피봇팅, 삼중 대각 시스템과 Thomas 알고리즘의 네 부분으로 이루어지며, 각 부분에 빈칸이 하나씩 있다. 문제 원문은 [과제 안내문](Original/Assignment.ko.md)에, 배포된 빈 노트북은 [Original/Lab03-LinearSystem.ipynb](Original/Lab03-LinearSystem.ipynb)에, 빈칸을 채워 실행한 노트북은 [Solution/Lab03-LinearSystem_Completed.ipynb](Solution/Lab03-LinearSystem_Completed.ipynb)에 있다.
 
 | 문제 | 노트북 절 | 채울 빈칸 |
 |:-----|:-----|:-----|
@@ -54,13 +54,13 @@
 
 *표 1. 과제를 이루는 네 빈칸*
 
-확대 행렬, 질량-스프링 시스템의 강성행렬, 단순 Gauss 소거법은 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)와 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)에, 부분 피봇팅과 Thomas 알고리즘은 [9장 강의 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lecture.ko.md)와 [9장 실습 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lab.ko.md)에 정리되어 있다. 이 문서는 풀이에 필요한 범위만 다시 설명한다.
+확대 행렬, 질량-스프링 시스템의 강성 행렬, 단순 Gauss 소거법은 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)와 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)에, 부분 피봇팅과 Thomas 알고리즘은 [9장 강의 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lecture.ko.md)와 [9장 실습 노트](../../Lecture-Notes/Ch09_Gauss-Elimination/Concepts_Lab.ko.md)에 정리되어 있다. 이 문서는 풀이에 필요한 범위만 다시 설명한다.
 
 ---
 
 <br>
 
-## 2. 요구사항
+## 2. 요구 사항
 
 빈칸을 채운 노트북은 다음 요구를 만족해야 한다. 각 셀의 나머지 코드(시험 셀, 출력 형식, 그림)는 배포된 그대로 두고 빈칸만 채운다.
 
@@ -77,7 +77,7 @@
 
 ### 3.1 풀이 방법
 
-행렬 `A`의 $`i`$번째 행은 질량 $`m_i`$의 힘의 평형식이고, 그 식의 우변은 질량 $`m_i`$에 작용하는 외력 $`F_i`$이다. 따라서 우변 벡터는 외력을 질량의 번호 순서대로 늘어놓은 $`[F_1, F_2, F_3]`$이다. 순서가 어긋나면 힘이 다른 질량의 평형식에 들어가 다른 시스템을 풀게 된다. 강성행렬의 유도는 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)의 2.11절과 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)의 2절에서 다룬다.
+행렬 `A`의 $`i`$번째 행은 질량 $`m_i`$의 힘의 평형식이고, 그 식의 우변은 질량 $`m_i`$에 작용하는 외력 $`F_i`$이다. 따라서 우변 벡터는 외력을 질량의 번호 순서대로 늘어놓은 $`[F_1, F_2, F_3]`$이다. 순서가 어긋나면 힘이 다른 질량의 평형식에 들어가 다른 시스템을 풀게 된다. 강성 행렬의 유도는 [8장 강의 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lecture.ko.md)의 2.11절과 [8장 실습 노트](../../Lecture-Notes/Ch08_Linear-Algebraic-Equations/Concepts_Lab.ko.md)의 2절에서 다룬다.
 
 ### 3.2 작성한 코드
 
@@ -225,7 +225,7 @@ $`k = 1`$의 피봇 2.4는 0이 아닌데도 교환이 일어난다. 부분 피�
 
 ### 6.1 풀이 방법
 
-삼중대각 행렬에서는 피봇 행 $`k-1`$의 0이 아닌 성분이 대각 성분 $`f_{k-1}`$과 위 대각 성분 $`g_{k-1}`$뿐이다. 따라서 행 $`k`$의 아래 대각 성분 $`e_k`$를 소거하는 Gauss 소거는 소거 계수 $`e_k / f_{k-1}`$를 구한 뒤 대각 성분과 우변 두 곳만 갱신하면 된다.
+삼중 대각 행렬에서는 피봇 행 $`k-1`$의 0이 아닌 성분이 대각 성분 $`f_{k-1}`$과 위 대각 성분 $`g_{k-1}`$뿐이다. 따라서 행 $`k`$의 아래 대각 성분 $`e_k`$를 소거하는 Gauss 소거는 소거 계수 $`e_k / f_{k-1}`$를 구한 뒤 대각 성분과 우변 두 곳만 갱신하면 된다.
 
 $$
 f_k \leftarrow f_k - \frac{e_k}{f_{k-1}} g_{k-1}, \qquad r_k \leftarrow r_k - \frac{e_k}{f_{k-1}} r_{k-1}
@@ -253,9 +253,9 @@ $$
 
 *표 2. 내부 절점 3개로 푼 1차원 정상상태 열전도의 온도*
 
-내부 절점이 6개, 15개인 경우도 선형 분포와의 차이가 $`3 \times 10^{-14}`$ 이하이다. 선형함수는 2계 차분 $`T_{i-1} - 2T_i + T_{i+1}`$을 정확히 0으로 만들므로, 이 문제에서는 이산화 오차 없이 절점 값이 엄밀해와 같아야 하고 실제로 그렇다. 또한 이 행렬은 내부 행에서 $`|f_i| = |e_i| + |g_i|`$여서 엄격한 대각 우위가 아니지만, 전진 소거 뒤의 대각 성분은 $`f_k = -(k+2)/(k+1)`$, 곧 $`-2, -1.5, -1.333, \ldots`$로 0이 되지 않으므로 피봇팅 없이 풀 수 있다.
+내부 절점이 6개, 15개인 경우도 선형 분포와의 차이가 $`3 \times 10^{-14}`$ 이하이다. 선형 함수는 2계 차분 $`T_{i-1} - 2T_i + T_{i+1}`$을 정확히 0으로 만들므로, 이 문제에서는 이산화 오차 없이 절점 값이 엄밀해와 같아야 하고 실제로 그렇다. 또한 이 행렬은 내부 행에서 $`|f_i| = |e_i| + |g_i|`$여서 엄격한 대각 우위가 아니지만, 전진 소거 뒤의 대각 성분은 $`f_k = -(k+2)/(k+1)`$, 곧 $`-2, -1.5, -1.333, \ldots`$로 0이 되지 않으므로 피봇팅 없이 풀 수 있다.
 
-노트북 4.3절 다음의 셀은 같은 삼중대각 시스템을 Thomas 알고리즘과 `np.linalg.solve`로 풀어 시간을 비교한다. 완성한 노트북의 출력은 다음과 같다.
+노트북 4.3절 다음의 셀은 같은 삼중 대각 시스템을 Thomas 알고리즘과 `np.linalg.solve`로 풀어 시간을 비교한다. 완성한 노트북의 출력은 다음과 같다.
 
 ```text
      n    Thomas (s)    Full Gauss (s)     Speedup
